@@ -170,22 +170,6 @@
 }
 
 \makeatletter
-\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
-\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
-\definecolor{quarto-callout-color}{HTML}{909090}
-\definecolor{quarto-callout-note-color}{HTML}{0758E5}
-\definecolor{quarto-callout-important-color}{HTML}{CC1914}
-\definecolor{quarto-callout-warning-color}{HTML}{EB9113}
-\definecolor{quarto-callout-tip-color}{HTML}{00A047}
-\definecolor{quarto-callout-caution-color}{HTML}{FC5300}
-\definecolor{quarto-callout-color-frame}{HTML}{acacac}
-\definecolor{quarto-callout-note-color-frame}{HTML}{4582ec}
-\definecolor{quarto-callout-important-color-frame}{HTML}{d9534f}
-\definecolor{quarto-callout-warning-color-frame}{HTML}{f0ad4e}
-\definecolor{quarto-callout-tip-color-frame}{HTML}{02b875}
-\definecolor{quarto-callout-caution-color-frame}{HTML}{fd7e14}
-\makeatother
-\makeatletter
 \@ifpackageloaded{bookmark}{}{\usepackage{bookmark}}
 \makeatother
 \makeatletter
@@ -1945,57 +1929,26 @@ tingkat signifikansi, \emph{p-value}, dan kesalahan Tipe I dan II.
 \section{Interpretasi Pemahaman
 Pribadi}\label{interpretasi-pemahaman-pribadi}
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Data individu di populasi dan di satu sampel bentuknya bisa miring
-  atau tidak beraturan, sedangkan distribusi sampling adalah sebaran
-  nilai rata-rata (\(\bar{x}\)) jika pengambilan sampel dilakukan
-  berkali-kali.
-\item
-  Melalui Central Limit Theorem (CLT), sebaran nilai rata-rata sampel
-  akan cenderung membentuk kurva lonceng (normal) apabila ukuran
-  sampelnya cukup besar (umumnya \(n \ge 30\)), meskipun bentuk data
-  aslinya menceng.
-\item
-  Standard Deviation (SD) mengukur keragaman data antarindividu yang
-  nilainya relatif tetap walau sampel ditambah, sedangkan Standard Error
-  (SE) mengukur ketepatan rata-rata sampel terhadap populasi yang
-  nilainya mengecil seiring bertambahnya sampel (\(1/\sqrt{n}\)).
-\item
-  Karena SE berbanding terbalik dengan akar ukuran sampel, memperkecil
-  tingkat melesetnya tebakan menjadi setengah kali lipat membutuhkan
-  jumlah sampel empat kali lebih banyak.
-\item
-  Untuk variabel kategorik biner seperti ya atau tidak, distribusi
-  proporsi sampel (\(\hat{p}\)) dapat didekati dengan kurva normal
-  apabila syarat kecukupan sampel \(np \ge 10\) dan \(n(1-p) \ge 10\)
-  terpenuhi.
-\item
-  Menebak parameter populasi dengan satu angka tunggal (point estimate)
-  rentan meleset sehingga lebih aman memakai rentang toleransi berupa
-  Confidence Interval (selang kepercayaan).
-\item
-  Perhitungan Confidence Interval untuk rata-rata memakai distribusi
-  \(z\) jika simpangan baku populasi (\(\sigma\)) diketahui, dan memakai
-  distribusi \(t\) jika \(\sigma\) tidak diketahui sehingga harus
-  ditaksir dari sampel (\(s\)).
-\item
-  Tingkat kepercayaan 95\% bermakna sekitar 95\% rentang yang terbentuk
-  dari pengulangan prosedur survei yang sama akan memuat nilai populasi
-  yang asli, bukan berarti 95\% individu berada di rentang angka
-  tersebut.
-\item
-  Lebar selang kepercayaan akan melebar jika tingkat kepercayaan
-  dinaikkan atau data makin beragam, dan akan menyempit jika ukuran
-  sampel diperbesar.
-\item
-  Ukuran sampel minimum dapat direncanakan di awal berdasarkan margin of
-  error yang diinginkan dengan pembulatan ke atas, namun sampel sebesar
-  apa pun tidak bisa memperbaiki metode pengambilan data yang sejak awal
-  sudah bias.
-\end{enumerate}
+Awalnya saya bingung bedanya distribusi sampel dan distribusi sampling.
+Setelah lihat tiga histogram di awal, baru paham. Data populasi dan satu
+sampel sama-sama miring ke kanan, tapi kalau yang dikumpulkan rata-rata
+dari banyak sampel, bentuknya jadi mirip lonceng. Itu yang dimaksud CLT.
+Jadi yang normal itu rata-ratanya, bukan datanya.
+
+Saya juga jadi tahu SD dan SE itu beda. SD menunjukkan seberapa beragam
+datanya, SE menunjukkan seberapa jauh rata-rata sampel bisa meleset.
+Kalau sampel ditambah, SD kurang lebih tetap, tapi SE makin kecil. Cuma,
+untuk membuat SE jadi setengahnya, sampelnya harus empat kali lipat,
+seperti di soal kopi (139 jadi 554 kemasan).
+
+Yang paling sering saya salah pahami adalah arti CI 95\%. Ternyata bukan
+berarti peluang 95\% μ ada di selang itu. Artinya, kalau prosedurnya
+diulang terus, sekitar 95\% selang akan memuat μ. Grafik 100 selang
+bikin ini lebih jelas.
+
+Terakhir, sampel besar tidak bisa memperbaiki cara sampling yang salah.
+Sekarang kalau baca hasil survei di berita, saya jadi kepikiran untuk
+cek berapa sampelnya dan berapa margin of error-nya.
 
 \bookmarksetup{startatroot}
 
@@ -2168,13 +2121,9 @@ kurang dari, menurun, lebih rendah, lebih cepat (waktu) & \(<\) \\
 \end{longtable}
 }
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-warning-color!10!white, colframe=quarto-callout-warning-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Peringatan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
-
 \textbf{Tentukan arah sebelum melihat data.} Memilih uji satu arah
 setelah melihat arah selisih pada data adalah kecurangan: \emph{p-value}
 menjadi separuhnya secara tidak sah. Jika ragu, gunakan uji dua arah.
-
-\end{tcolorbox}
 
 \section{Komponen Uji Hipotesis}\label{komponen-uji-hipotesis}
 
@@ -2268,13 +2217,9 @@ ekor.
 
 \subsection{P-Value}\label{p-value}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-important-color!10!white, colframe=quarto-callout-important-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Penting}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
-
 \textbf{\emph{P-value}} adalah peluang memperoleh statistik uji
 \textbf{seekstrem atau lebih ekstrem} daripada yang teramati,
 \textbf{dengan asumsi \(H_0\) benar}.
-
-\end{tcolorbox}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}ll@{}}
@@ -2373,14 +2318,10 @@ kuat} buktinya, bukan sekadar lolos atau tidak.
 \end{longtable}
 }
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
-
 \textbf{``Gagal menolak \(H_0\)'' tidak sama dengan ``\(H_0\) benar''.}
 Sama seperti ``tidak terbukti bersalah'' tidak berarti ``terbukti tidak
 bersalah''. Bisa jadi efeknya memang ada tetapi sampel kita terlalu
 kecil untuk mendeteksinya.
-
-\end{tcolorbox}
 
 \subsection{Prosedur Lima Langkah}\label{prosedur-lima-langkah}
 
@@ -3422,55 +3363,29 @@ berpasangan, beserta uji z dua sampel.
 \section{Interpretasi Pemahaman
 Pribadi}\label{interpretasi-pemahaman-pribadi-1}
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Uji hipotesis bekerja layaknya sidang pengadilan dengan asas praduga
-  tak bersalah, di mana kita mengasumsikan kondisi awal (\(H_0\)) benar
-  sampai bukti dari data sampel cukup kuat untuk menolaknya.
-\item
-  Hipotesis nol (\(H_0\)) dan alternatif (\(H_1\)) selalu dirumuskan
-  untuk parameter populasi (\(\mu\) atau \(p\)), dengan tanda sama
-  dengan (\(=, \le, \ge\)) wajib berada di \(H_0\) serta arah pengujian
-  di \(H_1\) (dua arah \(\neq\), kanan \(>\), atau kiri \(<\)) harus
-  ditetapkan sebelum melihat data.
-\item
-  Tingkat signifikansi (\(\alpha\)) merupakan batas toleransi peluang
-  terjadinya kesalahan dalam menolak \(H_0\) yang sebenarnya benar, dan
-  nilai batas ini wajib ditentukan di awal sebelum data dianalisis.
-\item
-  Statistik uji mengukur seberapa jauh posisi hasil estimasi sampel kita
-  dibandingkan nilai klaim pada \(H_0\) dalam satuan standard error.
-\item
-  P-value adalah peluang memperoleh hasil sampel seekstrem yang teramati
-  apabila \(H_0\) diasumsikan benar, bukan peluang bahwa \(H_0\) itu
-  sendiri benar.
-\item
-  Keputusan menolak \(H_0\) diambil jika p-value lebih kecil atau sama
-  dengan \(\alpha\) (atau statistik uji masuk ke daerah penolakan),
-  sedangkan jika lebih besar maka keputusannya adalah gagal menolak
-  \(H_0\) karena bukti belum cukup kuat, bukan membuktikan \(H_0\)
-  benar.
-\item
-  Hasil uji hipotesis dua arah pada taraf signifikansi \(\alpha\) selalu
-  selaras dengan mengecek apakah nilai klaim di \(H_0\) berada di luar
-  atau di dalam rentang selang kepercayaan \((1-\alpha) \times 100\%\).
-\item
-  Kesalahan Tipe I (\(\alpha\)) terjadi ketika kita menolak \(H_0\) yang
-  sesungguhnya benar, sedangkan kesalahan Tipe II (\(\beta\)) terjadi
-  ketika kita gagal menolak \(H_0\) yang keliru, dan memperbesar ukuran
-  sampel menjadi satu-satunya cara menekan keduanya sekaligus serta
-  meningkatkan power (\(1-\beta\)).
-\item
-  Hasil yang signifikan secara statistik, terutama pada ukuran sampel
-  yang sangat besar, belum tentu berdampak penting di dunia nyata
-  sehingga besar selisih atau efek tetap perlu dilihat selain p-value.
-\item
-  Melakukan banyak pengujian sekaligus tanpa koreksi seperti Bonferroni
-  dapat melambungkan peluang munculnya temuan palsu yang terlihat
-  signifikan hanya karena kebetulan (p-hacking).
-\end{enumerate}
+Contoh pengadilan di awal bab ini paling membantu saya. H0 itu seperti
+terdakwa yang dianggap tidak bersalah, dan baru ditolak kalau buktinya
+kuat. Makanya kalau hasilnya tidak signifikan, kita bilang ``gagal
+menolak H0'', bukan ``H0 benar''. Tidak terbukti bersalah kan beda
+dengan terbukti tidak bersalah.
+
+Soal p-value, saya dulu mengira p = 0,016 artinya peluang H0 benar
+1,6\%. Ternyata bukan. P-value itu peluang dapat hasil seekstrem ini
+kalau H0 dianggap benar. Di contoh mesin kopi, selisih 2,4 gram jarang
+terjadi kalau mesinnya normal, jadi wajar kalau mesinnya dicurigai.
+
+Bagian kesalahan Tipe I dan Tipe II juga menarik. Kalau α diperkecil,
+kita lebih jarang salah menuduh, tapi lebih sering melewatkan masalah
+yang sebenarnya ada. Di contoh mesin yang ngisi 248 gram, uji dengan 36
+sampel cuma bisa mendeteksinya kira-kira setengah dari waktu.
+Satu-satunya cara mengurangi dua kesalahan itu sekaligus ya menambah
+sampel.
+
+Yang baru saya sadari dari studi kasus TSS, cara menulis H0 ternyata
+menentukan siapa yang diuntungkan kalau buktinya ragu-ragu. Jadi bukan
+cuma soal rumus. Selain itu, signifikan secara statistik belum tentu
+penting di dunia nyata, dan kalau terlalu banyak uji dicoba, pasti ada
+saja yang kelihatan signifikan padahal cuma kebetulan.
 
 \bookmarksetup{startatroot}
 

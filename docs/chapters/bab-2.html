@@ -492,19 +492,7 @@ Gambar&nbsp;2.1: Distribusi rata-rata sampel jika H0 benar
 </tr>
 </tbody>
 </table>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Peringatan
-</div>
-</div>
-<div class="callout-body-container callout-body">
 <p><strong>Tentukan arah sebelum melihat data.</strong> Memilih uji satu arah setelah melihat arah selisih pada data adalah kecurangan: <em>p-value</em> menjadi separuhnya secara tidak sah. Jika ragu, gunakan uji dua arah.</p>
-</div>
-</div>
 </section>
 </section>
 <section id="komponen-uji-hipotesis" class="level2" data-number="2.3">
@@ -574,19 +562,7 @@ Gambar&nbsp;2.2: Daerah penolakan uji dua arah, kanan, dan kiri
 </section>
 <section id="p-value" class="level3" data-number="2.3.4">
 <h3 data-number="2.3.4" class="anchored" data-anchor-id="p-value"><span class="header-section-number">2.3.4</span> P-Value</h3>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Penting
-</div>
-</div>
-<div class="callout-body-container callout-body">
 <p><strong><em>P-value</em></strong> adalah peluang memperoleh statistik uji <strong>seekstrem atau lebih ekstrem</strong> daripada yang teramati, <strong>dengan asumsi <span class="math inline">\(H_0\)</span> benar</strong>.</p>
-</div>
-</div>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -695,19 +671,7 @@ Gambar&nbsp;2.3: P-value dua arah sebagai luas kedua ekor
 </tr>
 </tbody>
 </table>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
 <p><strong>“Gagal menolak <span class="math inline">\(H_0\)</span>” tidak sama dengan “<span class="math inline">\(H_0\)</span> benar”.</strong> Sama seperti “tidak terbukti bersalah” tidak berarti “terbukti tidak bersalah”. Bisa jadi efeknya memang ada tetapi sampel kita terlalu kecil untuk mendeteksinya.</p>
-</div>
-</div>
 </section>
 <section id="prosedur-lima-langkah" class="level3" data-number="2.3.6">
 <h3 data-number="2.3.6" class="anchored" data-anchor-id="prosedur-lima-langkah"><span class="header-section-number">2.3.6</span> Prosedur Lima Langkah</h3>
@@ -1570,18 +1534,10 @@ Gambar&nbsp;2.5: Kurva power uji dua arah
 </section>
 <section id="interpretasi-pemahaman-pribadi" class="level2" data-number="2.13">
 <h2 data-number="2.13" class="anchored" data-anchor-id="interpretasi-pemahaman-pribadi"><span class="header-section-number">2.13</span> Interpretasi Pemahaman Pribadi</h2>
-<ol type="1">
-<li>Uji hipotesis bekerja layaknya sidang pengadilan dengan asas praduga tak bersalah, di mana kita mengasumsikan kondisi awal (<span class="math inline">\(H_0\)</span>) benar sampai bukti dari data sampel cukup kuat untuk menolaknya.</li>
-<li>Hipotesis nol (<span class="math inline">\(H_0\)</span>) dan alternatif (<span class="math inline">\(H_1\)</span>) selalu dirumuskan untuk parameter populasi (<span class="math inline">\(\mu\)</span> atau <span class="math inline">\(p\)</span>), dengan tanda sama dengan (<span class="math inline">\(=, \le, \ge\)</span>) wajib berada di <span class="math inline">\(H_0\)</span> serta arah pengujian di <span class="math inline">\(H_1\)</span> (dua arah <span class="math inline">\(\neq\)</span>, kanan <span class="math inline">\(&gt;\)</span>, atau kiri <span class="math inline">\(&lt;\)</span>) harus ditetapkan sebelum melihat data.</li>
-<li>Tingkat signifikansi (<span class="math inline">\(\alpha\)</span>) merupakan batas toleransi peluang terjadinya kesalahan dalam menolak <span class="math inline">\(H_0\)</span> yang sebenarnya benar, dan nilai batas ini wajib ditentukan di awal sebelum data dianalisis.</li>
-<li>Statistik uji mengukur seberapa jauh posisi hasil estimasi sampel kita dibandingkan nilai klaim pada <span class="math inline">\(H_0\)</span> dalam satuan standard error.</li>
-<li>P-value adalah peluang memperoleh hasil sampel seekstrem yang teramati apabila <span class="math inline">\(H_0\)</span> diasumsikan benar, bukan peluang bahwa <span class="math inline">\(H_0\)</span> itu sendiri benar.</li>
-<li>Keputusan menolak <span class="math inline">\(H_0\)</span> diambil jika p-value lebih kecil atau sama dengan <span class="math inline">\(\alpha\)</span> (atau statistik uji masuk ke daerah penolakan), sedangkan jika lebih besar maka keputusannya adalah gagal menolak <span class="math inline">\(H_0\)</span> karena bukti belum cukup kuat, bukan membuktikan <span class="math inline">\(H_0\)</span> benar.</li>
-<li>Hasil uji hipotesis dua arah pada taraf signifikansi <span class="math inline">\(\alpha\)</span> selalu selaras dengan mengecek apakah nilai klaim di <span class="math inline">\(H_0\)</span> berada di luar atau di dalam rentang selang kepercayaan <span class="math inline">\((1-\alpha) \times 100\%\)</span>.</li>
-<li>Kesalahan Tipe I (<span class="math inline">\(\alpha\)</span>) terjadi ketika kita menolak <span class="math inline">\(H_0\)</span> yang sesungguhnya benar, sedangkan kesalahan Tipe II (<span class="math inline">\(\beta\)</span>) terjadi ketika kita gagal menolak <span class="math inline">\(H_0\)</span> yang keliru, dan memperbesar ukuran sampel menjadi satu-satunya cara menekan keduanya sekaligus serta meningkatkan power (<span class="math inline">\(1-\beta\)</span>).</li>
-<li>Hasil yang signifikan secara statistik, terutama pada ukuran sampel yang sangat besar, belum tentu berdampak penting di dunia nyata sehingga besar selisih atau efek tetap perlu dilihat selain p-value.</li>
-<li>Melakukan banyak pengujian sekaligus tanpa koreksi seperti Bonferroni dapat melambungkan peluang munculnya temuan palsu yang terlihat signifikan hanya karena kebetulan (p-hacking).</li>
-</ol>
+<p>Contoh pengadilan di awal bab ini paling membantu saya. H0 itu seperti terdakwa yang dianggap tidak bersalah, dan baru ditolak kalau buktinya kuat. Makanya kalau hasilnya tidak signifikan, kita bilang “gagal menolak H0”, bukan “H0 benar”. Tidak terbukti bersalah kan beda dengan terbukti tidak bersalah.</p>
+<p>Soal p-value, saya dulu mengira p = 0,016 artinya peluang H0 benar 1,6%. Ternyata bukan. P-value itu peluang dapat hasil seekstrem ini kalau H0 dianggap benar. Di contoh mesin kopi, selisih 2,4 gram jarang terjadi kalau mesinnya normal, jadi wajar kalau mesinnya dicurigai.</p>
+<p>Bagian kesalahan Tipe I dan Tipe II juga menarik. Kalau α diperkecil, kita lebih jarang salah menuduh, tapi lebih sering melewatkan masalah yang sebenarnya ada. Di contoh mesin yang ngisi 248 gram, uji dengan 36 sampel cuma bisa mendeteksinya kira-kira setengah dari waktu. Satu-satunya cara mengurangi dua kesalahan itu sekaligus ya menambah sampel.</p>
+<p>Yang baru saya sadari dari studi kasus TSS, cara menulis H0 ternyata menentukan siapa yang diuntungkan kalau buktinya ragu-ragu. Jadi bukan cuma soal rumus. Selain itu, signifikan secara statistik belum tentu penting di dunia nyata, dan kalau terlalu banyak uji dicoba, pasti ada saja yang kelihatan signifikan padahal cuma kebetulan.</p>
 
 
 </section>

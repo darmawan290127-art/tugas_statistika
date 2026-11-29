@@ -121,7 +121,7 @@ repo-url: https://github.com/USERNAME/REPOSITORY
 Contoh:
 
 ```yaml
-repo-url: https://github.com/pakardata1/ebook-template-quarto.git
+repo-url: https://github.com/darmawan290127-art/tugas_statistika.git
 ```
 
 Ganti `USERNAME` dengan nama akun GitHub dan `REPOSITORY` dengan nama repositori yang digunakan.

@@ -67,9 +67,9 @@ Jika mesin benar, rata-rata yang meleset **2,4 gram atau lebih** (ke arah mana p
 | lebih dari, meningkat, melebihi, lebih baik | $>$ |
 | kurang dari, menurun, lebih rendah, lebih cepat (waktu) | $<$ |
 
-::: {.callout-warning}
+ 
 **Tentukan arah sebelum melihat data.** Memilih uji satu arah setelah melihat arah selisih pada data adalah kecurangan: *p-value* menjadi separuhnya secara tidak sah. Jika ragu, gunakan uji dua arah.
-:::
+
 
 ## Komponen Uji Hipotesis
 
@@ -128,9 +128,9 @@ Daerah merah adalah **daerah penolakan**, luasnya $\alpha = 0{,}05$. Pada uji du
 
 ### P-Value
 
-::: {.callout-important}
+
 ***P-value*** adalah peluang memperoleh statistik uji **seekstrem atau lebih ekstrem** daripada yang teramati, **dengan asumsi $H_0$ benar**.
-:::
+
 
 | Arah uji | *P-value* |
 |:--|:--|
@@ -174,9 +174,9 @@ Kedua pendekatan **selalu** memberi keputusan yang sama. Pendekatan *p-value* le
 | $0{,}01$–$0{,}05$ | Cukup kuat |
 | $< 0{,}01$ | Sangat kuat |
 
-::: {.callout-tip}
+
 **"Gagal menolak $H_0$" tidak sama dengan "$H_0$ benar".** Sama seperti "tidak terbukti bersalah" tidak berarti "terbukti tidak bersalah". Bisa jadi efeknya memang ada tetapi sampel kita terlalu kecil untuk mendeteksinya.
-:::
+
 
 ### Prosedur Lima Langkah
 
@@ -622,13 +622,10 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 
 ## Interpretasi Pemahaman Pribadi 
 
-1. Uji hipotesis bekerja layaknya sidang pengadilan dengan asas praduga tak bersalah, di mana kita mengasumsikan kondisi awal ($H_0$) benar sampai bukti dari data sampel cukup kuat untuk menolaknya.
-2. Hipotesis nol ($H_0$) dan alternatif ($H_1$) selalu dirumuskan untuk parameter populasi ($\mu$ atau $p$), dengan tanda sama dengan ($=, \le, \ge$) wajib berada di $H_0$ serta arah pengujian di $H_1$ (dua arah $\neq$, kanan $>$, atau kiri $<$) harus ditetapkan sebelum melihat data.
-3. Tingkat signifikansi ($\alpha$) merupakan batas toleransi peluang terjadinya kesalahan dalam menolak $H_0$ yang sebenarnya benar, dan nilai batas ini wajib ditentukan di awal sebelum data dianalisis.
-4. Statistik uji mengukur seberapa jauh posisi hasil estimasi sampel kita dibandingkan nilai klaim pada $H_0$ dalam satuan standard error.
-5. P-value adalah peluang memperoleh hasil sampel seekstrem yang teramati apabila $H_0$ diasumsikan benar, bukan peluang bahwa $H_0$ itu sendiri benar.
-6. Keputusan menolak $H_0$ diambil jika p-value lebih kecil atau sama dengan $\alpha$ (atau statistik uji masuk ke daerah penolakan), sedangkan jika lebih besar maka keputusannya adalah gagal menolak $H_0$ karena bukti belum cukup kuat, bukan membuktikan $H_0$ benar.
-7. Hasil uji hipotesis dua arah pada taraf signifikansi $\alpha$ selalu selaras dengan mengecek apakah nilai klaim di $H_0$ berada di luar atau di dalam rentang selang kepercayaan $(1-\alpha) \times 100\%$.
-8. Kesalahan Tipe I ($\alpha$) terjadi ketika kita menolak $H_0$ yang sesungguhnya benar, sedangkan kesalahan Tipe II ($\beta$) terjadi ketika kita gagal menolak $H_0$ yang keliru, dan memperbesar ukuran sampel menjadi satu-satunya cara menekan keduanya sekaligus serta meningkatkan power ($1-\beta$).
-9. Hasil yang signifikan secara statistik, terutama pada ukuran sampel yang sangat besar, belum tentu berdampak penting di dunia nyata sehingga besar selisih atau efek tetap perlu dilihat selain p-value.
-10. Melakukan banyak pengujian sekaligus tanpa koreksi seperti Bonferroni dapat melambungkan peluang munculnya temuan palsu yang terlihat signifikan hanya karena kebetulan (p-hacking).
+Contoh pengadilan di awal bab ini paling membantu saya. H0 itu seperti terdakwa yang dianggap tidak bersalah, dan baru ditolak kalau buktinya kuat. Makanya kalau hasilnya tidak signifikan, kita bilang "gagal menolak H0", bukan "H0 benar". Tidak terbukti bersalah kan beda dengan terbukti tidak bersalah.
+
+Soal p-value, saya dulu mengira p = 0,016 artinya peluang H0 benar 1,6%. Ternyata bukan. P-value itu peluang dapat hasil seekstrem ini kalau H0 dianggap benar. Di contoh mesin kopi, selisih 2,4 gram jarang terjadi kalau mesinnya normal, jadi wajar kalau mesinnya dicurigai.
+
+Bagian kesalahan Tipe I dan Tipe II juga menarik. Kalau α diperkecil, kita lebih jarang salah menuduh, tapi lebih sering melewatkan masalah yang sebenarnya ada. Di contoh mesin yang ngisi 248 gram, uji dengan 36 sampel cuma bisa mendeteksinya kira-kira setengah dari waktu. Satu-satunya cara mengurangi dua kesalahan itu sekaligus ya menambah sampel.
+
+Yang baru saya sadari dari studi kasus TSS, cara menulis H0 ternyata menentukan siapa yang diuntungkan kalau buktinya ragu-ragu. Jadi bukan cuma soal rumus. Selain itu, signifikan secara statistik belum tentu penting di dunia nyata, dan kalau terlalu banyak uji dicoba, pasti ada saja yang kelihatan signifikan padahal cuma kebetulan.
