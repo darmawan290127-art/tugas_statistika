@@ -170,6 +170,22 @@
 }
 
 \makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
+\definecolor{quarto-callout-color}{HTML}{909090}
+\definecolor{quarto-callout-note-color}{HTML}{0758E5}
+\definecolor{quarto-callout-important-color}{HTML}{CC1914}
+\definecolor{quarto-callout-warning-color}{HTML}{EB9113}
+\definecolor{quarto-callout-tip-color}{HTML}{00A047}
+\definecolor{quarto-callout-caution-color}{HTML}{FC5300}
+\definecolor{quarto-callout-color-frame}{HTML}{acacac}
+\definecolor{quarto-callout-note-color-frame}{HTML}{4582ec}
+\definecolor{quarto-callout-important-color-frame}{HTML}{d9534f}
+\definecolor{quarto-callout-warning-color-frame}{HTML}{f0ad4e}
+\definecolor{quarto-callout-tip-color-frame}{HTML}{02b875}
+\definecolor{quarto-callout-caution-color-frame}{HTML}{fd7e14}
+\makeatother
+\makeatletter
 \@ifpackageloaded{bookmark}{}{\usepackage{bookmark}}
 \makeatother
 \makeatletter
@@ -230,7 +246,7 @@
 
 \title{Belajar statistika}
 \author{Wahyu Darmawan}
-\date{2026-11-28}
+\date{2026-11-29}
 \begin{document}
 \frontmatter
 \maketitle
@@ -374,25 +390,23 @@ dipersilahkan melalui kontak dibawah ini!
 
 \bookmarksetup{startatroot}
 
-\chapter{Distribusi\_Sampling}\label{distribusi_sampling}
+\chapter{Distribusi Sampling}\label{distribusi-sampling}
 
-\bookmarksetup{startatroot}
-
-\chapter{Tiga Distribusi yang Harus
+\section{Tiga Distribusi yang Harus
 Dibedakan}\label{tiga-distribusi-yang-harus-dibedakan}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2353}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2353}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2941}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2353}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Distribusi
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Isinya
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Jumlah nilai
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Contoh
@@ -401,33 +415,35 @@ Contoh
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\textbf{Distribusi populasi} & Nilai setiap \textbf{unit populasi} &
-\(N\) & Pengeluaran 20.000 mahasiswa \\
-\textbf{Distribusi sampel} & Nilai unit dalam \textbf{satu sampel} &
-\(n\) & Pengeluaran 40 mahasiswa yang disurvei \\
-\textbf{Distribusi sampling} & Nilai \textbf{statistik} (misalnya
-\(\bar{x}\)) dari \textbf{banyak sampel} & Sebanyak sampel yang
-(dibayangkan) diambil & \(\bar{x}\) dari 10.000 sampel berukuran 40 \\
+\textbf{Distribusi populasi} & Nilai setiap unit populasi & N &
+Pengeluaran 20.000 mahasiswa \\
+\textbf{Distribusi sampel} & Nilai unit dalam satu sampel & n &
+Pengeluaran 40 mahasiswa yang disurvei \\
+\textbf{Distribusi sampling} & Nilai statistik (misalnya \(\bar{x}\))
+dari banyak sampel & Sebanyak sampel yang dibayangkan diambil &
+\(\bar{x}\) dari 10.000 sampel berukuran 40 \\
 \end{longtable}
 }
 
-Distribusi sampling adalah konsep teoretis: dalam praktik kita hanya
-memiliki satusampel. Namun dengan simulasi kita dapat``melihatnya''.
+Distribusi sampling adalah konsep \textbf{teoretis}: dalam praktik kita
+hanya memiliki satu sampel. Namun dengan simulasi kita dapat melihatnya.
 
-\section{Populasi Simulasi}\label{populasi-simulasi}
+\subsection{Populasi Simulasi}\label{populasi-simulasi}
 
-Kitamemakai populasi 20.000 mahasiswa dengan variabel waktu
-layarharian(jam) yang menjulur kanan -- bentuk yang sengaja dipilih jauh
-dari lonceng.
+Kita memakai populasi \textbf{20.000 mahasiswa} dengan variabel
+\textbf{waktu layar harian} (jam) yang \textbf{menjulur kanan} -- bentuk
+yang sengaja dipilih jauh dari lonceng.
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \FunctionTok{set.seed}\NormalTok{(}\DecValTok{909}\NormalTok{)}
-\NormalTok{N }\OtherTok{\textless{}{-}}\DecValTok{20000}
-\NormalTok{populasi }\OtherTok{\textless{}{-}}\FunctionTok{round}\NormalTok{(}\FunctionTok{rgamma}\NormalTok{(N,}\AttributeTok{shape=} \DecValTok{2}\NormalTok{, }\AttributeTok{rate=} \FloatTok{0.4}\NormalTok{), }\DecValTok{2}\NormalTok{) }\CommentTok{\#jamperhari}
-\NormalTok{mu }\OtherTok{\textless{}{-}}\FunctionTok{mean}\NormalTok{(populasi)}
-\NormalTok{sigma }\OtherTok{\textless{}{-}}\FunctionTok{sqrt}\NormalTok{(}\FunctionTok{mean}\NormalTok{((populasi}\SpecialCharTok{{-}}\NormalTok{mu)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)) }\CommentTok{\#SDpopulasi(pembagiN) }
-\FunctionTok{c}\NormalTok{(}\AttributeTok{N=}\NormalTok{ N, }\AttributeTok{mu=} \FunctionTok{round}\NormalTok{(mu, }\DecValTok{3}\NormalTok{), }\AttributeTok{sigma=} \FunctionTok{round}\NormalTok{(sigma,}\DecValTok{3}\NormalTok{))}
+\NormalTok{N }\OtherTok{\textless{}{-}} \DecValTok{20000}
+\NormalTok{populasi }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(}\FunctionTok{rgamma}\NormalTok{(N, }\AttributeTok{shape =} \DecValTok{2}\NormalTok{, }\AttributeTok{rate =} \FloatTok{0.4}\NormalTok{), }\DecValTok{2}\NormalTok{)}
+
+\NormalTok{mu }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(populasi)}
+\NormalTok{sigma }\OtherTok{\textless{}{-}} \FunctionTok{sqrt}\NormalTok{(}\FunctionTok{mean}\NormalTok{((populasi }\SpecialCharTok{{-}}\NormalTok{ mu)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{))}
+
+\FunctionTok{c}\NormalTok{(}\AttributeTok{N =}\NormalTok{ N, }\AttributeTok{mu =} \FunctionTok{round}\NormalTok{(mu, }\DecValTok{3}\NormalTok{), }\AttributeTok{sigma =} \FunctionTok{round}\NormalTok{(sigma, }\DecValTok{3}\NormalTok{))}
 \end{Highlighting}
 \end{Shaded}
 
@@ -439,19 +455,27 @@ dari lonceng.
 \begin{Shaded}
 \begin{Highlighting}[]
 \FunctionTok{set.seed}\NormalTok{(}\DecValTok{1}\NormalTok{)}
-\NormalTok{satu\_sampel}\OtherTok{\textless{}{-}}\FunctionTok{sample}\NormalTok{(populasi,}\DecValTok{40}\NormalTok{)}
-\NormalTok{banyak\_rata}\OtherTok{\textless{}{-}}\FunctionTok{replicate}\NormalTok{(}\DecValTok{10000}\NormalTok{, }\FunctionTok{mean}\NormalTok{(}\FunctionTok{sample}\NormalTok{(populasi,}\DecValTok{40}\NormalTok{)))}
-\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{3}\NormalTok{))}
-\FunctionTok{hist}\NormalTok{(populasi,}\AttributeTok{breaks =} \DecValTok{40}\NormalTok{, }\AttributeTok{col=} \StringTok{"\#9ecae1"}\NormalTok{,}\AttributeTok{border=} \StringTok{"white"}\NormalTok{,}\AttributeTok{main=} \StringTok{"Populasi(N=20.000)"}\NormalTok{, }
-\AttributeTok{xlab=} \StringTok{"Jamperhari"}\NormalTok{, }\AttributeTok{xlim=} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{20}\NormalTok{))}
-\FunctionTok{hist}\NormalTok{(satu\_sampel, }\AttributeTok{breaks=}\DecValTok{12}\NormalTok{, }\AttributeTok{col=} \StringTok{"\#fdae6b"}\NormalTok{,}\AttributeTok{border=} \StringTok{"white"}\NormalTok{,}\AttributeTok{main=} \StringTok{"Satusampel(n= 40)"}\NormalTok{, }
-\AttributeTok{xlab=} \StringTok{"Jamperhari"}\NormalTok{, }\AttributeTok{xlim=} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{20}\NormalTok{))}
-\FunctionTok{hist}\NormalTok{(banyak\_rata, }\AttributeTok{breaks=}\DecValTok{40}\NormalTok{, }\AttributeTok{col=} \StringTok{"\#a1d99b"}\NormalTok{,}\AttributeTok{border=} \StringTok{"white"}\NormalTok{,}
-\AttributeTok{main=} \StringTok{"Samplingdistributionx{-}bar"}\NormalTok{, }\AttributeTok{xlab=} \StringTok{"Rata{-}ratasampel(n=40)"}\NormalTok{)}
+
+\NormalTok{satu\_sampel }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(populasi, }\DecValTok{40}\NormalTok{)}
+\NormalTok{banyak\_rata }\OtherTok{\textless{}{-}} \FunctionTok{replicate}\NormalTok{(}\DecValTok{10000}\NormalTok{, }\FunctionTok{mean}\NormalTok{(}\FunctionTok{sample}\NormalTok{(populasi, }\DecValTok{40}\NormalTok{)))}
+
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{3}\NormalTok{))}
+
+\FunctionTok{hist}\NormalTok{(populasi, }\AttributeTok{breaks =} \DecValTok{40}\NormalTok{, }\AttributeTok{col =} \StringTok{"\#9ecae1"}\NormalTok{, }\AttributeTok{border =} \StringTok{"white"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Populasi (N = 20.000)"}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"Jam per hari"}\NormalTok{, }\AttributeTok{xlim =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{20}\NormalTok{))}
+
+\FunctionTok{hist}\NormalTok{(satu\_sampel, }\AttributeTok{breaks =} \DecValTok{12}\NormalTok{, }\AttributeTok{col =} \StringTok{"\#fdae6b"}\NormalTok{, }\AttributeTok{border =} \StringTok{"white"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Satu sampel (n = 40)"}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"Jam per hari"}\NormalTok{, }\AttributeTok{xlim =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{20}\NormalTok{))}
+
+\FunctionTok{hist}\NormalTok{(banyak\_rata, }\AttributeTok{breaks =} \DecValTok{40}\NormalTok{, }\AttributeTok{col =} \StringTok{"\#a1d99b"}\NormalTok{, }\AttributeTok{border =} \StringTok{"white"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Sampling distribution x{-}bar"}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"Rata{-}rata sampel (n = 40)"}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/1_Distribusi_Sampling_files/figure-pdf/unnamed-chunk-2-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-2-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -459,27 +483,25 @@ dari lonceng.
 \end{Highlighting}
 \end{Shaded}
 
-Populasi dan satu sampel sama-sama menjulur kanan, tetapi distribusi
-rata-rata sampel jauh lebih sempit dan hampir berbentuk lonceng. Inilah
-inti pertemuan ini.
+Populasi dan satu sampel sama-sama menjulur kanan, tetapi
+\textbf{distribusi rata-rata sampel} jauh lebih sempit dan hampir
+berbentuk lonceng. Inilah inti pertemuan ini.
 
-\bookmarksetup{startatroot}
-
-\chapter{Distribusi Sampling Rata-rata
+\section{Distribusi Sampling Rata-rata
 Sampel}\label{distribusi-sampling-rata-rata-sampel}
 
-Untuk sampel acak berukuran 𝑛 dari populasi dengan mean 𝜇 dan simpangan
-baku 𝜎:
+Untuk sampel acak berukuran n dari populasi dengan mean μ dan simpangan
+baku σ:
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3077}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3846}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3077}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Sifat
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Rumus
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Arti
@@ -489,20 +511,23 @@ Arti
 \bottomrule\noalign{}
 \endlastfoot
 \textbf{Mean} & \(\mu_{\bar{x}} = \mu\) & \(\bar{x}\) adalah penaksir
-\textbf{tak bias}: rata-ratanya tepat di parameter \\
+tak bias: rata-ratanya tepat di parameter populasi \\
 \textbf{Standard error} & \(\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}}\)
-& Sebaran \(\bar{x}\) mengecil seiring bertambahnya \(n\) \\
-\textbf{Bentuk} & Normal jika populasi normal; mendekati normal untuk
-\(n\) cukup besar (CLT) & Memungkinkan perhitungan peluang \\
+& Sebaran \(\bar{x}\) mengecil seiring bertambahnya ukuran sampel
+(\(n\)) \\
+\textbf{Bentuk} & Normal & Jika populasi normal, distribusi sampling
+juga normal; mendekati normal untuk \(n\) cukup besar (CLT) \\
+\textbf{Peluang} & \(P(\bar{x})\) & Memungkinkan perhitungan peluang
+berdasarkan distribusi sampling \\
 \end{longtable}
 }
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}\FunctionTok{data.frame}\NormalTok{(}
-\AttributeTok{Besaran =} \FunctionTok{c}\NormalTok{(}\StringTok{"Mean distribusi sampling"}\NormalTok{, }\StringTok{"SD distribusi sampling (SE)"}\NormalTok{),}
-\AttributeTok{Teori =} \FunctionTok{round}\NormalTok{(}\FunctionTok{c}\NormalTok{(mu, sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(}\DecValTok{40}\NormalTok{)), }\DecValTok{4}\NormalTok{),}
-\AttributeTok{Simulasi\_10000\_sampel =} \FunctionTok{round}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\FunctionTok{mean}\NormalTok{(banyak\_rata), }\FunctionTok{sd}\NormalTok{(banyak\_rata)), }\DecValTok{4}\NormalTok{)}
+  \AttributeTok{Besaran =} \FunctionTok{c}\NormalTok{(}\StringTok{"Mean distribusi sampling"}\NormalTok{, }\StringTok{"SD distribusi sampling (SE)"}\NormalTok{),}
+  \AttributeTok{Teori =} \FunctionTok{round}\NormalTok{(}\FunctionTok{c}\NormalTok{(mu, sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(}\DecValTok{40}\NormalTok{)), }\DecValTok{4}\NormalTok{),}
+  \AttributeTok{Simulasi\_10000\_sampel =} \FunctionTok{round}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\FunctionTok{mean}\NormalTok{(banyak\_rata), }\FunctionTok{sd}\NormalTok{(banyak\_rata)), }\DecValTok{4}\NormalTok{)}
 \NormalTok{), }\AttributeTok{caption =} \StringTok{"Teori vs simulasi untuk n = 40"}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
@@ -523,63 +548,70 @@ Mean distribusi sampling & 5.0097 & 5.0024 \\
 SD distribusi sampling (SE) & 0.5615 & 0.5556 \\
 \end{longtable}
 
-Hasil simulasi hampir persis sama dengan teori.
+Hasil simulasi hampir sama dengan teori.
 
-\begin{quote}
-\textbf{Koreksi populasi terhingga.} Rumus \(\sigma/\sqrt{n}\)
+\textbf{Koreksi populasi terhingga.} Rumus \(\frac{\sigma}{\sqrt{n}}\)
 mengasumsikan populasi sangat besar dibanding sampel. Jika sampel
 mencapai lebih dari sekitar 5\% populasi (tanpa pengembalian), SE
-dikalikan faktor \(\sqrt{\frac{N-n}{N-1}}\). Pada contoh ini
-\(n/N = 0{,}2\%\), sehingga koreksi dapat diabaikan.
-\end{quote}
+dikalikan faktor:
 
-\section{Pengaruh Ukuran Sampe}\label{pengaruh-ukuran-sampe}
+\[
+\sqrt{\frac{N-n}{N-1}}
+\]
+
+Pada contoh ini, \(n/N = 0,2\%\), sehingga koreksi dapat diabaikan.
+
+\subsection{Pengaruh Ukuran Sampel}\label{pengaruh-ukuran-sampel}
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \FunctionTok{set.seed}\NormalTok{(}\DecValTok{2}\NormalTok{)}
 \NormalTok{n\_list }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\DecValTok{5}\NormalTok{, }\DecValTok{20}\NormalTok{, }\DecValTok{80}\NormalTok{)}
+
 \FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{3}\NormalTok{))}
+
 \ControlFlowTok{for}\NormalTok{ (nn }\ControlFlowTok{in}\NormalTok{ n\_list) \{}
-\NormalTok{rata }\OtherTok{\textless{}{-}} \FunctionTok{replicate}\NormalTok{(}\DecValTok{5000}\NormalTok{, }\FunctionTok{mean}\NormalTok{(}\FunctionTok{sample}\NormalTok{(populasi, nn)))}
-\FunctionTok{hist}\NormalTok{(rata, }\AttributeTok{breaks =} \DecValTok{40}\NormalTok{, }\AttributeTok{col =} \StringTok{"\#a1d99b"}\NormalTok{, }\AttributeTok{border =} \StringTok{"white"}\NormalTok{, }\AttributeTok{xlim =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{10}\NormalTok{), }\AttributeTok{freq =} \ConstantTok{FALSE}\NormalTok{,}
-\AttributeTok{main =} \FunctionTok{paste0}\NormalTok{(}\StringTok{"n = "}\NormalTok{, nn, }\StringTok{" (SE = "}\NormalTok{, }\FunctionTok{round}\NormalTok{(sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(nn), }\DecValTok{2}\NormalTok{), }\StringTok{")"}\NormalTok{),}
-\AttributeTok{xlab =} \StringTok{"Rata{-}rata sampel"}\NormalTok{)}
-\FunctionTok{curve}\NormalTok{(}\FunctionTok{dnorm}\NormalTok{(x, mu, sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(nn)), }\AttributeTok{add =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{col =} \StringTok{"firebrick"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
-\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =}\NormalTok{ mu, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{)}
+\NormalTok{  rata }\OtherTok{\textless{}{-}} \FunctionTok{replicate}\NormalTok{(}\DecValTok{5000}\NormalTok{, }\FunctionTok{mean}\NormalTok{(}\FunctionTok{sample}\NormalTok{(populasi, nn)))}
+
+  \FunctionTok{hist}\NormalTok{(rata, }\AttributeTok{breaks =} \DecValTok{40}\NormalTok{, }\AttributeTok{col =} \StringTok{"\#a1d99b"}\NormalTok{, }\AttributeTok{border =} \StringTok{"white"}\NormalTok{,}
+       \AttributeTok{xlim =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{10}\NormalTok{), }\AttributeTok{freq =} \ConstantTok{FALSE}\NormalTok{,}
+       \AttributeTok{main =} \FunctionTok{paste0}\NormalTok{(}\StringTok{"n = "}\NormalTok{, nn, }\StringTok{" (SE = "}\NormalTok{, }\FunctionTok{round}\NormalTok{(sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(nn), }\DecValTok{2}\NormalTok{), }\StringTok{")"}\NormalTok{),}
+       \AttributeTok{xlab =} \StringTok{"Rata{-}rata sampel"}\NormalTok{)}
+
+  \FunctionTok{curve}\NormalTok{(}\FunctionTok{dnorm}\NormalTok{(x, mu, sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(nn)),}
+        \AttributeTok{add =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{col =} \StringTok{"firebrick"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+
+  \FunctionTok{abline}\NormalTok{(}\AttributeTok{v =}\NormalTok{ mu, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{)}
 \NormalTok{\}}
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/1_Distribusi_Sampling_files/figure-pdf/unnamed-chunk-5-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-5-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{))}
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{))}
 \end{Highlighting}
 \end{Shaded}
 
-Kurva merah adalah distribusi normal dengan mean𝜇dan SD𝜎/√𝑛. Semakin
-besar𝑛: (1) dis tribusi semakin sempit,dan (2) bentuknya semakin
-mendekati normal meskipun populasinya menjulur kanan.
+Kurva merah adalah distribusi normal dengan mean μ dan SD
+\(\frac{\sigma}{\sqrt{n}}\). Semakin besar n: (1) distribusi semakin
+\textbf{sempit}, dan (2) bentuknya semakin \textbf{mendekati normal}
+meskipun populasinya menjulur kanan.
 
-\bookmarksetup{startatroot}
+\section{Central Limit Theorem (CLT)}\label{central-limit-theorem-clt}
 
-\chapter{Central Limit Theorem (CLT)}\label{central-limit-theorem-clt}
-
-\begin{quote}
-\textbf{Central Limit Theorem.} Jika sampel acak berukuran \(n\) diambil
-dari populasi \textbf{sembarang bentuk} dengan mean \(\mu\) dan
-simpangan baku \(\sigma\) (terhingga), maka untuk \(n\) yang cukup
-besar, distribusi sampling \(\bar{x}\) \textbf{mendekati normal}:
+\textbf{Central Limit Theorem (CLT).} Jika sampel acak berukuran n
+diambil dari populasi sembarang bentuk dengan mean μ dan simpangan baku
+σ (terhingga), maka untuk n yang cukup besar, distribusi sampling
+\(\bar{x}\) mendekati normal:
 
 \[
-\bar{x} \approx N\left(\mu, \frac{\sigma}{\sqrt{n}}\right)
+\bar{x} \approx N\left(\mu,\frac{\sigma}{\sqrt{n}}\right)
 \]
-\end{quote}
 
 CLT adalah alasan mengapa distribusi normal muncul di mana-mana dalam
-statistika inferensial, bukan karena data selalu normal, tetapi karena
+statistika inferensial -- bukan karena data selalu normal, tetapi karena
 \textbf{rata-rata} dari data cenderung normal.
 
 \section{Demonstrasi pada Tiga Bentuk
@@ -588,72 +620,87 @@ Populasi}\label{demonstrasi-pada-tiga-bentuk-populasi}
 \begin{Shaded}
 \begin{Highlighting}[]
 \FunctionTok{set.seed}\NormalTok{(}\DecValTok{3}\NormalTok{)}
-\NormalTok{pop\_bentuk}\OtherTok{\textless{}{-}}\FunctionTok{list}\NormalTok{(}
-\StringTok{"Seragam"} \OtherTok{=} \FunctionTok{runif}\NormalTok{(}\DecValTok{20000}\NormalTok{,}\DecValTok{0}\NormalTok{,}\DecValTok{10}\NormalTok{),}
-\StringTok{"Menjulurkanan"} \OtherTok{=} \FunctionTok{rexp}\NormalTok{(}\DecValTok{20000}\NormalTok{,}\AttributeTok{rate=} \FloatTok{0.5}\NormalTok{),}
-\StringTok{"Bimodal"} \OtherTok{=} \FunctionTok{c}\NormalTok{(}\FunctionTok{rnorm}\NormalTok{(}\DecValTok{10000}\NormalTok{, }\DecValTok{2}\NormalTok{, }\FloatTok{0.8}\NormalTok{),}\FunctionTok{rnorm}\NormalTok{(}\DecValTok{10000}\NormalTok{, }\DecValTok{8}\NormalTok{, }\FloatTok{0.8}\NormalTok{))}
+
+\NormalTok{pop\_bentuk }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{(}
+  \StringTok{"Seragam"} \OtherTok{=} \FunctionTok{runif}\NormalTok{(}\DecValTok{20000}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{10}\NormalTok{),}
+  \StringTok{"Menjulur kanan"} \OtherTok{=} \FunctionTok{rexp}\NormalTok{(}\DecValTok{20000}\NormalTok{, }\AttributeTok{rate =} \FloatTok{0.5}\NormalTok{),}
+  \StringTok{"Bimodal"} \OtherTok{=} \FunctionTok{c}\NormalTok{(}\FunctionTok{rnorm}\NormalTok{(}\DecValTok{10000}\NormalTok{, }\DecValTok{2}\NormalTok{, }\FloatTok{0.8}\NormalTok{), }\FunctionTok{rnorm}\NormalTok{(}\DecValTok{10000}\NormalTok{, }\DecValTok{8}\NormalTok{, }\FloatTok{0.8}\NormalTok{))}
 \NormalTok{)}
-\NormalTok{ukuran }\OtherTok{\textless{}{-}}\FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{,}\DecValTok{5}\NormalTok{, }\DecValTok{30}\NormalTok{)}
-\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =}\FunctionTok{c}\NormalTok{(}\DecValTok{4}\NormalTok{, }\DecValTok{3}\NormalTok{), }\AttributeTok{mar=} \FunctionTok{c}\NormalTok{(}\DecValTok{3}\NormalTok{, }\DecValTok{3}\NormalTok{, }\FloatTok{2.5}\NormalTok{, }\DecValTok{1}\NormalTok{))}
-\ControlFlowTok{for}\NormalTok{(nama }\ControlFlowTok{in} \FunctionTok{names}\NormalTok{(pop\_bentuk))\{}
-\FunctionTok{hist}\NormalTok{(pop\_bentuk[[nama]],}\AttributeTok{breaks=} \DecValTok{40}\NormalTok{, }\AttributeTok{col=} \StringTok{"\#9ecae1"}\NormalTok{, }\AttributeTok{border=} \StringTok{"white"}\NormalTok{,}
-\AttributeTok{main =} \FunctionTok{paste}\NormalTok{(}\StringTok{"Populasi:"}\NormalTok{,nama), }\AttributeTok{xlab=} \StringTok{""}\NormalTok{, }\AttributeTok{ylab=} \StringTok{""}\NormalTok{)}
+
+\NormalTok{ukuran }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{, }\DecValTok{5}\NormalTok{, }\DecValTok{30}\NormalTok{)}
+
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{4}\NormalTok{, }\DecValTok{3}\NormalTok{), }\AttributeTok{mar =} \FunctionTok{c}\NormalTok{(}\DecValTok{3}\NormalTok{, }\DecValTok{3}\NormalTok{, }\FloatTok{2.5}\NormalTok{, }\DecValTok{1}\NormalTok{))}
+
+\ControlFlowTok{for}\NormalTok{ (nama }\ControlFlowTok{in} \FunctionTok{names}\NormalTok{(pop\_bentuk)) \{}
+  \FunctionTok{hist}\NormalTok{(pop\_bentuk[[nama]], }\AttributeTok{breaks =} \DecValTok{40}\NormalTok{,}
+       \AttributeTok{col =} \StringTok{"\#9ecae1"}\NormalTok{, }\AttributeTok{border =} \StringTok{"white"}\NormalTok{,}
+       \AttributeTok{main =} \FunctionTok{paste}\NormalTok{(}\StringTok{"Populasi:"}\NormalTok{, nama),}
+       \AttributeTok{xlab =} \StringTok{""}\NormalTok{, }\AttributeTok{ylab =} \StringTok{""}\NormalTok{)}
 \NormalTok{\}}
-\ControlFlowTok{for}\NormalTok{(nn }\ControlFlowTok{in}\NormalTok{ ukuran)\{}
-\ControlFlowTok{for}\NormalTok{(nama }\ControlFlowTok{in} \FunctionTok{names}\NormalTok{(pop\_bentuk))\{}
-\NormalTok{rata }\OtherTok{\textless{}{-}}\FunctionTok{replicate}\NormalTok{(}\DecValTok{3000}\NormalTok{, }\FunctionTok{mean}\NormalTok{(}\FunctionTok{sample}\NormalTok{(pop\_bentuk[[nama]],nn)))}
-\FunctionTok{hist}\NormalTok{(rata, }\AttributeTok{breaks =} \DecValTok{35}\NormalTok{, }\AttributeTok{col=} \StringTok{"\#a1d99b"}\NormalTok{,}\AttributeTok{border=} \StringTok{"white"}\NormalTok{,}
-\AttributeTok{main=} \FunctionTok{paste0}\NormalTok{(nama, }\StringTok{",n="}\NormalTok{,nn), }\AttributeTok{xlab=} \StringTok{""}\NormalTok{,}\AttributeTok{ylab=} \StringTok{""}\NormalTok{)}
-\NormalTok{\}}
+
+\ControlFlowTok{for}\NormalTok{ (nn }\ControlFlowTok{in}\NormalTok{ ukuran) \{}
+  \ControlFlowTok{for}\NormalTok{ (nama }\ControlFlowTok{in} \FunctionTok{names}\NormalTok{(pop\_bentuk)) \{}
+\NormalTok{    rata }\OtherTok{\textless{}{-}} \FunctionTok{replicate}\NormalTok{(}\DecValTok{3000}\NormalTok{, }\FunctionTok{mean}\NormalTok{(}\FunctionTok{sample}\NormalTok{(pop\_bentuk[[nama]], nn)))}
+
+    \FunctionTok{hist}\NormalTok{(rata, }\AttributeTok{breaks =} \DecValTok{35}\NormalTok{, }\AttributeTok{col =} \StringTok{"\#a1d99b"}\NormalTok{,}
+         \AttributeTok{border =} \StringTok{"white"}\NormalTok{,}
+         \AttributeTok{main =} \FunctionTok{paste0}\NormalTok{(nama, }\StringTok{", n = "}\NormalTok{, nn),}
+         \AttributeTok{xlab =} \StringTok{""}\NormalTok{, }\AttributeTok{ylab =} \StringTok{""}\NormalTok{)}
+\NormalTok{  \}}
 \NormalTok{\}}
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/1_Distribusi_Sampling_files/figure-pdf/unnamed-chunk-7-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-7-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{), }\AttributeTok{mar=} \FunctionTok{c}\NormalTok{(}\DecValTok{5}\NormalTok{, }\DecValTok{4}\NormalTok{, }\DecValTok{4}\NormalTok{,}\DecValTok{2}\NormalTok{)}\SpecialCharTok{+} \FloatTok{0.1}\NormalTok{)}
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{), }\AttributeTok{mar =} \FunctionTok{c}\NormalTok{(}\DecValTok{5}\NormalTok{, }\DecValTok{4}\NormalTok{, }\DecValTok{4}\NormalTok{, }\DecValTok{2}\NormalTok{) }\SpecialCharTok{+} \FloatTok{0.1}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
-Baris pertama adalah populasi;baris berikutnya adalah distribusi
-sampling ̄𝑥untuk𝑛=2,5,dan 30.Populasi seragam sudah tampak lonceng
-pada𝑛=5;populasi bimodal masih bergelombang pada𝑛=2 tetapi lonceng
-pada𝑛=30;populasi menjulur kanan membutuhkan𝑛terbesar untuk
-menghilangkan kemencengannya.
+Baris pertama adalah populasi; baris berikutnya adalah distribusi
+sampling \(\bar{x}\) untuk n = 2, 5, dan 30. Populasi \textbf{seragam}
+mulai tampak mendekati lonceng pada n = 5; populasi \textbf{bimodal}
+masih bergelombang pada n = 2 tetapi mendekati lonceng pada n = 30;
+populasi \textbf{menjulur kanan} membutuhkan n lebih besar untuk
+mengurangi kemencengannya.
 
-\section{Seberapa Besar ``Cukup
+\subsection{Seberapa Besar ``Cukup
 Besar''?}\label{seberapa-besar-cukup-besar}
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4186}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5814}}@{}}
+\begin{longtable}[]{@{}lc@{}}
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Bentuk populasi
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Ukuran sampel yang biasanya cukup
-\end{minipage} \\
+Bentuk populasi & Ukuran sampel yang biasanya cukup \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Normal & Berapa pun (distribusi \(\bar{x}\) tepat normal) \\
-Simetris, tidak normal & Sekitar 10--15 \\
-Menceng sedang & Sekitar 30 (aturan praktis yang populer) \\
-Sangat menceng atau banyak outlier & Bisa jauh lebih dari 30 \\
+\textbf{Normal} & Berapa pun (distribusi \(\bar{x}\) tepat normal) \\
+\textbf{Simetris, tidak normal} & Sekitar 10--15 \\
+\textbf{Menceng sedang} & Sekitar 30 (aturan praktis yang populer) \\
+\textbf{Sangat menceng atau banyak outlier} & Bisa jauh lebih dari 30 \\
 \end{longtable}
 }
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{skew }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(x) \{ d }\OtherTok{\textless{}{-}}\NormalTok{ x}\SpecialCharTok{{-}} \FunctionTok{mean}\NormalTok{(x); }\FunctionTok{mean}\NormalTok{(d}\SpecialCharTok{\^{}}\DecValTok{3}\NormalTok{) }\SpecialCharTok{/} \FunctionTok{mean}\NormalTok{(d}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}\SpecialCharTok{\^{}}\FloatTok{1.5}\NormalTok{ \}}
+\NormalTok{skew }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(x) \{}
+\NormalTok{  d }\OtherTok{\textless{}{-}}\NormalTok{ x }\SpecialCharTok{{-}} \FunctionTok{mean}\NormalTok{(x)}
+  \FunctionTok{mean}\NormalTok{(d}\SpecialCharTok{\^{}}\DecValTok{3}\NormalTok{) }\SpecialCharTok{/} \FunctionTok{mean}\NormalTok{(d}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}\SpecialCharTok{\^{}}\FloatTok{1.5}
+\NormalTok{\}}
+
 \FunctionTok{set.seed}\NormalTok{(}\DecValTok{4}\NormalTok{)}
-\FunctionTok{data.frame}\NormalTok{(}\AttributeTok{n =} \FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{, }\DecValTok{5}\NormalTok{, }\DecValTok{10}\NormalTok{, }\DecValTok{30}\NormalTok{, }\DecValTok{100}\NormalTok{),}
-\AttributeTok{Kemencengan\_xbar =} \FunctionTok{sapply}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{, }\DecValTok{5}\NormalTok{, }\DecValTok{10}\NormalTok{, }\DecValTok{30}\NormalTok{, }\DecValTok{100}\NormalTok{), }\ControlFlowTok{function}\NormalTok{(nn)}
-\FunctionTok{round}\NormalTok{(}\FunctionTok{skew}\NormalTok{(}\FunctionTok{replicate}\NormalTok{(}\DecValTok{5000}\NormalTok{, }\FunctionTok{mean}\NormalTok{(}\FunctionTok{sample}\NormalTok{(populasi, nn)))), }\DecValTok{3}\NormalTok{)))}
+
+\NormalTok{ukuran\_skew }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{, }\DecValTok{5}\NormalTok{, }\DecValTok{10}\NormalTok{, }\DecValTok{30}\NormalTok{, }\DecValTok{100}\NormalTok{)}
+
+\FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{n =}\NormalTok{ ukuran\_skew,}
+  \AttributeTok{Kemencengan\_xbar =} \FunctionTok{sapply}\NormalTok{(ukuran\_skew, }\ControlFlowTok{function}\NormalTok{(nn) \{}
+    \FunctionTok{round}\NormalTok{(}\FunctionTok{skew}\NormalTok{(}\FunctionTok{replicate}\NormalTok{(}\DecValTok{5000}\NormalTok{, }\FunctionTok{mean}\NormalTok{(}\FunctionTok{sample}\NormalTok{(populasi, nn)))), }\DecValTok{3}\NormalTok{)}
+\NormalTok{  \})}
+\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
@@ -666,23 +713,23 @@ Sangat menceng atau banyak outlier & Bisa jauh lebih dari 30 \\
 5 100            0.170
 \end{verbatim}
 
-\section{Menghitung Peluang dengan
+Kemencengan distribusi \(\bar{x}\) menyusut kira-kira sebanding dengan
+\(1/\sqrt{n}\).
+
+\subsection{Menghitung Peluang dengan
 CLT}\label{menghitung-peluang-dengan-clt}
 
-Contoh: Jika diambil sampel acak 40 mahasiswa, berapa peluang rata-rata
-waktu layarnya melebihi 5,5 jam?
-\[                                                
-z = \frac{\bar{x} - \mu}{\sigma/\sqrt{n}}     
-\] \[
-P(\bar{x} > 5{,}5) = P(Z > z)
-\]
+\textbf{Contoh:} Jika diambil sampel acak 40 mahasiswa, berapa peluang
+rata-rata waktu layarnya melebihi 5,5 jam?
+
+z = ̄x − μ σ/√ n P( ̄x \textgreater{} 5,5) = P (Z \textgreater{} z)
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \NormalTok{se40 }\OtherTok{\textless{}{-}}\NormalTok{ sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(}\DecValTok{40}\NormalTok{)}
-\NormalTok{z\_55 }\OtherTok{\textless{}{-}}\NormalTok{ (}\FloatTok{5.5}\SpecialCharTok{{-}}\NormalTok{ mu) }\SpecialCharTok{/}\NormalTok{ se40}
+\NormalTok{z\_55 }\OtherTok{\textless{}{-}}\NormalTok{ (}\FloatTok{5.5} \SpecialCharTok{{-}}\NormalTok{ mu) }\SpecialCharTok{/}\NormalTok{ se40}
 \FunctionTok{c}\NormalTok{(}\AttributeTok{SE =} \FunctionTok{round}\NormalTok{(se40, }\DecValTok{4}\NormalTok{), }\AttributeTok{z =} \FunctionTok{round}\NormalTok{(z\_55, }\DecValTok{3}\NormalTok{),}
-\AttributeTok{Peluang\_CLT =} \FunctionTok{round}\NormalTok{(}\DecValTok{1}\SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(z\_55), }\DecValTok{4}\NormalTok{),}
+\AttributeTok{Peluang\_CLT =} \FunctionTok{round}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(z\_55), }\DecValTok{4}\NormalTok{),}
 \AttributeTok{Peluang\_simulasi =} \FunctionTok{round}\NormalTok{(}\FunctionTok{mean}\NormalTok{(banyak\_rata }\SpecialCharTok{\textgreater{}} \FloatTok{5.5}\NormalTok{), }\DecValTok{4}\NormalTok{))}
 \end{Highlighting}
 \end{Shaded}
@@ -692,8 +739,8 @@ P(\bar{x} > 5{,}5) = P(Z > z)
           0.5615           0.8730           0.1913           0.1803 
 \end{verbatim}
 
-Perbandingan: peluang seorang mahasiswa (bukan rata-rata 40 orang)
-memiliki waktu layar di atas 5,5 jam jauh lebih besar:
+Perbandingan: peluang \textbf{seorang} mahasiswa (bukan rata-rata 40
+orang) memiliki waktu layar di atas 5,5 jam jauh lebih besar:
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -705,56 +752,48 @@ memiliki waktu layar di atas 5,5 jam jauh lebih besar:
 [1] 0.35175
 \end{verbatim}
 
-Individu sangat bervariasi, tetapi rata-rata dari banyak individu jauh
-lebih stabil.
+Individu sangat bervariasi, tetapi \textbf{rata-rata} dari banyak
+individu jauh lebih stabil.
 
-\bookmarksetup{startatroot}
-
-\chapter{Distribusi Sampling Proporsi
+\section{Distribusi Sampling Proporsi
 Sampel}\label{distribusi-sampling-proporsi-sampel}
 
 Untuk variabel kategorik biner (Ya/Tidak), statistik yang dipakai adalah
-proporsi sampel \(\hat{p} = x/n\).
+proporsi sampel ̂p = x/n.
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1944}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8056}}@{}}
+\begin{longtable}[]{@{}lc@{}}
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Sifat
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Rumus
-\end{minipage} \\
+Sifat & Rumus \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Mean & \(\mu_{\hat{p}} = p\) \\
-Standard error & \(\sigma_{\hat{p}} = \sqrt{\dfrac{p(1-p)}{n}}\) \\
-Bentuk & Mendekati normal jika \(np \geq 10\) \textbf{dan}
+\textbf{Mean} & \(\mu_{\hat{p}} = p\) \\
+\textbf{Standard error} &
+\(\sigma_{\hat{p}} = \sqrt{\frac{p(1-p)}{n}}\) \\
+\textbf{Bentuk} & Mendekati normal jika \(np \geq 10\) dan
 \(n(1-p) \geq 10\) \\
 \end{longtable}
 }
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{p\_benar }\OtherTok{\textless{}{-}} \FloatTok{0.08}  \CommentTok{\# misalnya 8\% mahasiswa pernah terlambat membayar UKT}
+\NormalTok{p\_benar }\OtherTok{\textless{}{-}} \FloatTok{0.08} \CommentTok{\# misalnya 8\% mahasiswa pernah terlambat membayar UKT}
 \FunctionTok{set.seed}\NormalTok{(}\DecValTok{5}\NormalTok{)}
 \FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{3}\NormalTok{))}
 \ControlFlowTok{for}\NormalTok{ (nn }\ControlFlowTok{in} \FunctionTok{c}\NormalTok{(}\DecValTok{20}\NormalTok{, }\DecValTok{60}\NormalTok{, }\DecValTok{300}\NormalTok{)) \{}
 \NormalTok{p\_hat }\OtherTok{\textless{}{-}} \FunctionTok{rbinom}\NormalTok{(}\DecValTok{5000}\NormalTok{, }\AttributeTok{size =}\NormalTok{ nn, }\AttributeTok{prob =}\NormalTok{ p\_benar) }\SpecialCharTok{/}\NormalTok{ nn}
-\FunctionTok{hist}\NormalTok{(p\_hat, }\AttributeTok{breaks =} \FunctionTok{seq}\NormalTok{(}\SpecialCharTok{{-}}\FloatTok{0.005}\NormalTok{, }\FloatTok{0.4}\NormalTok{, }\AttributeTok{by =} \FloatTok{0.01}\NormalTok{), }\AttributeTok{col =} \StringTok{"\#fdae6b"}\NormalTok{, }\AttributeTok{border =}
-\StringTok{"white"}\NormalTok{,}
+\FunctionTok{hist}\NormalTok{(p\_hat, }\AttributeTok{breaks =} \FunctionTok{seq}\NormalTok{(}\SpecialCharTok{{-}}\FloatTok{0.005}\NormalTok{, }\FloatTok{0.4}\NormalTok{, }\AttributeTok{by =} \FloatTok{0.01}\NormalTok{), }\AttributeTok{col =} \StringTok{"\#fdae6b"}\NormalTok{, }\AttributeTok{border =}\StringTok{"white"}\NormalTok{,}
 \AttributeTok{freq =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{xlim =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\FloatTok{0.3}\NormalTok{),}
-\AttributeTok{main =} \FunctionTok{paste0}\NormalTok{(}\StringTok{"n = "}\NormalTok{, nn, }\StringTok{": np = "}\NormalTok{, nn }\SpecialCharTok{*}\NormalTok{ p\_benar), }\AttributeTok{xlab =} \StringTok{"Proporsi sampel"}\NormalTok{)}
-\FunctionTok{curve}\NormalTok{(}\FunctionTok{dnorm}\NormalTok{(x, p\_benar, }\FunctionTok{sqrt}\NormalTok{(p\_benar }\SpecialCharTok{*}\NormalTok{ (}\DecValTok{1}\SpecialCharTok{{-}}\NormalTok{ p\_benar) }\SpecialCharTok{/}\NormalTok{ nn)), }\AttributeTok{add =} \ConstantTok{TRUE}\NormalTok{,}
+\AttributeTok{main =} \FunctionTok{paste0}\NormalTok{(}\StringTok{"n = "}\NormalTok{, nn, }\StringTok{": np = "}\NormalTok{, nn }\SpecialCharTok{*}\NormalTok{ p\_benar), }\AttributeTok{xlab =} \StringTok{"Proporsisampel"}\NormalTok{)}
+\FunctionTok{curve}\NormalTok{(}\FunctionTok{dnorm}\NormalTok{(x, p\_benar, }\FunctionTok{sqrt}\NormalTok{(p\_benar }\SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ p\_benar) }\SpecialCharTok{/}\NormalTok{ nn)), }\AttributeTok{add =} \ConstantTok{TRUE}\NormalTok{,}
 \AttributeTok{col =} \StringTok{"firebrick"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
 \NormalTok{\}}
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/1_Distribusi_Sampling_files/figure-pdf/unnamed-chunk-12-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-12-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -762,59 +801,74 @@ Bentuk & Mendekati normal jika \(np \geq 10\) \textbf{dan}
 \end{Highlighting}
 \end{Shaded}
 
-Dengan 𝑛 = 20 (𝑛𝑝 = 1,6), distribusi ̂ 𝑝 sangat menceng dan
-``berbatang''-- pendekatan normal buruk. Dengan 𝑛 = 300 (𝑛𝑝 = 24),
-pendekatan normal sangat baik.
+Dengan n = 20 (np = 1,6), distribusi ̂p sangat menceng dan ``berbatang''
+-- pendekatan normal buruk. Dengan n = 300 (np = 24), pendekatan normal
+sangat baik.
 
-\bookmarksetup{startatroot}
+\section{Standard Error}\label{standard-error}
 
-\chapter{Standard Error}\label{standard-error}
-
-\section{Standard Error vs Simpangan
+\subsection{Standard Error vs Simpangan
 Baku}\label{standard-error-vs-simpangan-baku}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1327}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3894}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4779}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
+Perbandingan
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Simpangan baku (\(s\) atau \(\sigma\))
+Standard Deviation (SD)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\emph{Standard error} (SE)
+Standard Error (SE)
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Mengukur sebaran & \textbf{Data individu} & \textbf{Statistik} (misalnya
-\(\bar{x}\)) dari sampel ke sampel \\
-Menjawab & ``Seberapa beragam individu?'' & ``Seberapa tepat taksiran
-kita?'' \\
-Jika \(n\) bertambah & Tetap (mendekati \(\sigma\)) &
+\textbf{Mengukur sebaran} & \textbf{Data individu} & \textbf{Statistik}
+(misalnya \(\bar{x}\)) dari sampel ke sampel \\
+\textbf{Menjawab} & ``Seberapa beragam individu?'' & ``Seberapa tepat
+taksiran kita?'' \\
+\textbf{Jika n bertambah} & Tetap (mendekati \(\sigma\)) &
 \textbf{Mengecil} \\
-Rumus (mean) & \(s = \sqrt{\dfrac{\sum (x_i - \bar{x})^2}{n-1}}\) &
-\(SE = \dfrac{s}{\sqrt{n}}\) \\
+\textbf{Rumus (mean)} & \(s = \sqrt{\frac{\sum (x_i-\bar{x})^2}{n-1}}\)
+& \(SE = \frac{s}{\sqrt{n}}\) \\
 \end{longtable}
 }
 
-Karena \(\sigma\) biasanya tidak diketahui, SE \textbf{ditaksir} dengan
-\(s/\sqrt{n}\) (untuk mean) atau \(\sqrt{\hat{p}(1-\hat{p})/n}\) (untuk
-proporsi).
+Karena σ biasanya tidak diketahui, SE \textbf{ditaksir} dengan s/√
+
+n (untuk mean) atau √ ̂p(1 − ̂p)/n
+
+(untuk proporsi).
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \FunctionTok{set.seed}\NormalTok{(}\DecValTok{6}\NormalTok{)}
+
 \NormalTok{n\_besar }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\DecValTok{10}\NormalTok{, }\DecValTok{40}\NormalTok{, }\DecValTok{160}\NormalTok{, }\DecValTok{640}\NormalTok{)}
-\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}\FunctionTok{t}\NormalTok{(}\FunctionTok{sapply}\NormalTok{(n\_besar, }\ControlFlowTok{function}\NormalTok{(nn) \{}
-\NormalTok{hasil }\OtherTok{\textless{}{-}} \FunctionTok{replicate}\NormalTok{(}\DecValTok{2000}\NormalTok{, \{ s }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(populasi, nn); }\FunctionTok{c}\NormalTok{(}\FunctionTok{sd}\NormalTok{(s), }\FunctionTok{sd}\NormalTok{(s) }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(nn))\})}
-\FunctionTok{c}\NormalTok{(}\AttributeTok{n =}\NormalTok{ nn, }\AttributeTok{Rata\_SD\_sampel =} \FunctionTok{round}\NormalTok{(}\FunctionTok{mean}\NormalTok{(hasil[}\DecValTok{1}\NormalTok{, ]), }\DecValTok{3}\NormalTok{),}
-\AttributeTok{Rata\_SE\_taksiran =} \FunctionTok{round}\NormalTok{(}\FunctionTok{mean}\NormalTok{(hasil[}\DecValTok{2}\NormalTok{, ]), }\DecValTok{3}\NormalTok{))}
-\NormalTok{\})), }\AttributeTok{caption =} \FunctionTok{paste0}\NormalTok{(}\StringTok{"Rata{-}rata dari 2.000 sampel per n: SD stabil di sekitar}
-\StringTok{sigma = "}\NormalTok{,}
-\FunctionTok{round}\NormalTok{(sigma, }\DecValTok{2}\NormalTok{), }\StringTok{", SE mengecil"}\NormalTok{))}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+  \FunctionTok{t}\NormalTok{(}\FunctionTok{sapply}\NormalTok{(n\_besar, }\ControlFlowTok{function}\NormalTok{(nn) \{}
+\NormalTok{    hasil }\OtherTok{\textless{}{-}} \FunctionTok{replicate}\NormalTok{(}\DecValTok{2000}\NormalTok{, \{}
+\NormalTok{      s }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(populasi, nn)}
+      \FunctionTok{c}\NormalTok{(}\FunctionTok{sd}\NormalTok{(s), }\FunctionTok{sd}\NormalTok{(s) }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(nn))}
+\NormalTok{    \})}
+
+    \FunctionTok{c}\NormalTok{(}
+      \AttributeTok{n =}\NormalTok{ nn,}
+      \AttributeTok{Rata\_SD\_sampel =} \FunctionTok{round}\NormalTok{(}\FunctionTok{mean}\NormalTok{(hasil[}\DecValTok{1}\NormalTok{, ]), }\DecValTok{3}\NormalTok{),}
+      \AttributeTok{Rata\_SE\_taksiran =} \FunctionTok{round}\NormalTok{(}\FunctionTok{mean}\NormalTok{(hasil[}\DecValTok{2}\NormalTok{, ]), }\DecValTok{3}\NormalTok{)}
+\NormalTok{    )}
+\NormalTok{  \})),}
+  \AttributeTok{caption =} \FunctionTok{paste0}\NormalTok{(}
+    \StringTok{"Rata{-}rata dari 2.000 sampel per n: SD stabil di sekitar sigma = "}\NormalTok{,}
+    \FunctionTok{round}\NormalTok{(sigma, }\DecValTok{2}\NormalTok{),}
+    \StringTok{", SE mengecil"}
+\NormalTok{  )}
+\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
@@ -837,10 +891,30 @@ n & Rata\_SD\_sampel & Rata\_SE\_taksiran \\
 640 & 3.551 & 0.140 \\
 \end{longtable}
 
-\section{Hukum Akar Kuadrat}\label{hukum-akar-kuadrat}
+\textbf{Table 8: Rata-rata dari 2.000 sampel per n: SD stabil di sekitar
+sigma = 3.55, SE mengecil}
 
-Karena 𝑆𝐸 ∝ 1/√𝑛, untuk membagi dua SE dibutuhkan sampel empat kali
-lipat. Presisi semakin mahal: menambah 𝑛 dari 100 ke 400 memberi
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rrr@{}}
+\toprule\noalign{}
+n & Rata\_SD\_sampel & Rata\_SE\_taksiran \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+10 & 3.348 & 1.059 \\
+40 & 3.493 & 0.552 \\
+160 & 3.537 & 0.280 \\
+640 & 3.551 & 0.140 \\
+\end{longtable}
+}
+
+\subsection{Hukum Akar Kuadrat}\label{hukum-akar-kuadrat}
+
+Karena SE ∝ 1/√
+
+n, untuk \textbf{membagi dua} SE dibutuhkan sampel \textbf{empat kali
+lipat.} Presisi semakin mahal: menambah n dari 100 ke 400 memberi
 keuntungan yang sama dengan dari 400 ke 1.600.
 
 \begin{Shaded}
@@ -851,35 +925,22 @@ keuntungan yang sama dengan dari 400 ke 1.600.
 \AttributeTok{main =} \StringTok{"SE Menurun Cepat di Awal, Lalu Melandai"}\NormalTok{)}
 \FunctionTok{points}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{100}\NormalTok{, }\DecValTok{400}\NormalTok{), sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{100}\NormalTok{, }\DecValTok{400}\NormalTok{)), }\AttributeTok{pch =} \DecValTok{16}\NormalTok{, }\AttributeTok{col =} \StringTok{"firebrick"}\NormalTok{, }\AttributeTok{cex =}\FloatTok{1.3}\NormalTok{)}
 \FunctionTok{text}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{100}\NormalTok{, }\DecValTok{400}\NormalTok{), sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{100}\NormalTok{, }\DecValTok{400}\NormalTok{)), }\AttributeTok{pos =} \DecValTok{3}\NormalTok{,}
-\AttributeTok{labels =} \FunctionTok{paste0}\NormalTok{(}\StringTok{"n = "}\NormalTok{, }\FunctionTok{c}\NormalTok{(}\DecValTok{100}\NormalTok{, }\DecValTok{400}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{SE = "}\NormalTok{, }\FunctionTok{round}\NormalTok{(sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{100}\NormalTok{,}
-\DecValTok{400}\NormalTok{)), }\DecValTok{2}\NormalTok{)))}
+\AttributeTok{labels =} \FunctionTok{paste0}\NormalTok{(}\StringTok{"n = "}\NormalTok{, }\FunctionTok{c}\NormalTok{(}\DecValTok{100}\NormalTok{, }\DecValTok{400}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{SE = "}\NormalTok{, }\FunctionTok{round}\NormalTok{(sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{100}\NormalTok{,}\DecValTok{400}\NormalTok{)), }\DecValTok{2}\NormalTok{)))}
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/1_Distribusi_Sampling_files/figure-pdf/unnamed-chunk-15-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-15-1.pdf}}
 
-\bookmarksetup{startatroot}
+\section{Estimasi}\label{estimasi}
 
-\chapter{Estimasi}\label{estimasi}
+\subsection{Point Estimate}\label{point-estimate}
 
-\section{Point Estimate}\label{point-estimate}
-
-\emph{Point estimate} adalah \textbf{satu angka} yang menaksir
-parameter.
+Point estimate adalah \textbf{satu angka} yang menaksir parameter.
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1613}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3387}}
-  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5000}}@{}}
+\begin{longtable}[]{@{}ccc@{}}
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Parameter
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\emph{Point estimate}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Penaksir tak bias?
-\end{minipage} \\
+Parameter & Point Estimate & Penaksir Tak Bias? \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -891,30 +952,25 @@ Penaksir tak bias?
 \end{longtable}
 }
 
-Kelemahan \emph{point estimate}: hampir pasti \textbf{tidak tepat sama}
-dengan parameter, dan tidak memberi tahu seberapa jauh melesetnya.
+Kelemahan point estimate: hampir pasti \textbf{tidak tepat sama} dengan
+parameter, dan tidak memberi tahu seberapa jauh melesetnya.
 
-\section{Confidence Interval (Selang
+\subsection{Confidence Interval (Selang
 Kepercayaan)}\label{confidence-interval-selang-kepercayaan}
 
 Selang kepercayaan memberikan \textbf{rentang nilai yang masuk akal}
-bagi parameter:
+bagi parameter: Point estimate ± nilai kritis ⏟⏟⏟⏟⏟⏟⏟ × SE margin of
+error
 
-\[
-\text{Point estimate} \pm \underbrace{\text{nilai kritis} \times SE}_{\text{margin of error}}
-\]
+\subsection{CI untuk Mean, σ Diketahui
+(z)}\label{ci-untuk-mean-ux3c3-diketahui-z}
 
-\subsection{\texorpdfstring{CI untuk Mean, \(\sigma\) Diketahui
-(z)}{CI untuk Mean, \textbackslash sigma Diketahui (z)}}\label{ci-untuk-mean-sigma-diketahui-z}
-
-\[
-\bar{x} \pm z_{\alpha/2} \frac{\sigma}{\sqrt{n}}
-\]
+̄x ± zα/2 σ √ n
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}ccc@{}}
 \toprule\noalign{}
-Tingkat kepercayaan & \(\alpha\) & \(z_{\alpha/2}\) \\
+Tingkat Kepercayaan & α & \(z_{\alpha/2}\) \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -935,49 +991,78 @@ Tingkat kepercayaan & \(\alpha\) & \(z_{\alpha/2}\) \\
 [1] 1.645 1.960 2.576
 \end{verbatim}
 
-\subsection{\texorpdfstring{CI untuk Mean, \(\sigma\) Tidak Diketahui
-(t)}{CI untuk Mean, \textbackslash sigma Tidak Diketahui (t)}}\label{ci-untuk-mean-sigma-tidak-diketahui-t}
+\subsection{CI untuk Mean, σ Tidak Diketahui
+(t)}\label{ci-untuk-mean-ux3c3-tidak-diketahui-t}
 
-Dalam praktik \(\sigma\) hampir tidak pernah diketahui dan diganti
-\(s\). Penggantian ini menambah ketidakpastian, sehingga nilai kritis
-diambil dari \textbf{distribusi t} dengan derajat bebas \(df = n-1\):
+Dalam praktik σ hampir tidak pernah diketahui dan diganti s. Penggantian
+ini menambah ketidak- pastian, sehingga nilai kritis diambil dari
+\textbf{distribusi t} dengan derajat bebas df = n − 1:
 
-\[
-\bar{x} \pm t_{\alpha/2,\, n-1} \frac{s}{\sqrt{n}}
-\]
+̄x ± tα/2, n−1 s √
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\FunctionTok{curve}\NormalTok{(}\FunctionTok{dnorm}\NormalTok{(x),}\SpecialCharTok{{-}}\DecValTok{4}\NormalTok{, }\DecValTok{4}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Kepadatan"}\NormalTok{, }\AttributeTok{xlab =} \StringTok{"Nilai"}\NormalTok{,}
+\FunctionTok{curve}\NormalTok{(}\FunctionTok{dnorm}\NormalTok{(x), }\SpecialCharTok{{-}}\DecValTok{4}\NormalTok{, }\DecValTok{4}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Kepadatan"}\NormalTok{, }\AttributeTok{xlab =} \StringTok{"Nilai"}\NormalTok{,}
 \AttributeTok{main =} \StringTok{"Distribusi t Berekor Lebih Tebal dari Normal"}\NormalTok{)}
 \FunctionTok{curve}\NormalTok{(}\FunctionTok{dt}\NormalTok{(x, }\AttributeTok{df =} \DecValTok{3}\NormalTok{), }\AttributeTok{add =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{, }\AttributeTok{col =} \StringTok{"firebrick"}\NormalTok{)}
 \FunctionTok{curve}\NormalTok{(}\FunctionTok{dt}\NormalTok{(x, }\AttributeTok{df =} \DecValTok{10}\NormalTok{), }\AttributeTok{add =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{lty =} \DecValTok{3}\NormalTok{, }\AttributeTok{col =} \StringTok{"darkorange"}\NormalTok{)}
-\FunctionTok{legend}\NormalTok{(}\StringTok{"topright"}\NormalTok{, }\AttributeTok{bty =} \StringTok{"n"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{lty =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{, }\DecValTok{3}\NormalTok{), }\AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"black"}\NormalTok{,}
-\StringTok{"firebrick"}\NormalTok{, }\StringTok{"darkorange"}\NormalTok{),}
+\FunctionTok{legend}\NormalTok{(}\StringTok{"topright"}\NormalTok{, }\AttributeTok{bty =} \StringTok{"n"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{lty =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{, }\DecValTok{3}\NormalTok{), }\AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"black"}\NormalTok{, }\StringTok{"firebrick"}\NormalTok{, }\StringTok{"darkorange"}\NormalTok{),}
 \AttributeTok{legend =} \FunctionTok{c}\NormalTok{(}\StringTok{"Normal baku (z)"}\NormalTok{, }\StringTok{"t, df = 3"}\NormalTok{, }\StringTok{"t, df = 10"}\NormalTok{))}
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/1_Distribusi_Sampling_files/figure-pdf/unnamed-chunk-17-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-17-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{df =} \FunctionTok{c}\NormalTok{(}\DecValTok{4}\NormalTok{, }\DecValTok{9}\NormalTok{, }\DecValTok{29}\NormalTok{, }\DecValTok{99}\NormalTok{, }\ConstantTok{Inf}\NormalTok{),}
+  \AttributeTok{t\_kritis\_95 =} \FunctionTok{round}\NormalTok{(}
+    \FunctionTok{qt}\NormalTok{(}\FloatTok{0.975}\NormalTok{, }\AttributeTok{df =} \FunctionTok{c}\NormalTok{(}\DecValTok{4}\NormalTok{, }\DecValTok{9}\NormalTok{, }\DecValTok{29}\NormalTok{, }\DecValTok{99}\NormalTok{, }\ConstantTok{Inf}\NormalTok{)),}
+    \DecValTok{3}
+\NormalTok{  )}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   df t_kritis_95
+1   4       2.776
+2   9       2.262
+3  29       2.045
+4  99       1.984
+5 Inf       1.960
+\end{verbatim}
 
 Untuk sampel kecil, nilai kritis t lebih besar daripada 1,96 (selang
 lebih lebar, ``hukuman'' karena menaksir 𝜎). Saat 𝑛 membesar, distribusi
 t mendekati normal. Distribusi t dibahas lebih dalam pada Pertemuan 11.
 
-\subsection{Contoh Perhitungan}\label{contoh-perhitungan}
+\subsubsection{Contoh Perhitungan}\label{contoh-perhitungan}
 
 Satu sampel 40 mahasiswa (satu\_sampel) dipakai untuk menaksir rata-rata
 waktu layar seluruh mahasiswa.
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{n1 }\OtherTok{\textless{}{-}} \FunctionTok{length}\NormalTok{(satu\_sampel); xbar }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(satu\_sampel); s }\OtherTok{\textless{}{-}} \FunctionTok{sd}\NormalTok{(satu\_sampel)}
-\NormalTok{t\_krit }\OtherTok{\textless{}{-}} \FunctionTok{qt}\NormalTok{(}\FloatTok{0.975}\NormalTok{, }\AttributeTok{df =}\NormalTok{ n1}\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{)}
+\NormalTok{n1 }\OtherTok{\textless{}{-}} \FunctionTok{length}\NormalTok{(satu\_sampel)}
+\NormalTok{xbar }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(satu\_sampel)}
+\NormalTok{s }\OtherTok{\textless{}{-}} \FunctionTok{sd}\NormalTok{(satu\_sampel)}
+
+\NormalTok{t\_krit }\OtherTok{\textless{}{-}} \FunctionTok{qt}\NormalTok{(}\FloatTok{0.975}\NormalTok{, }\AttributeTok{df =}\NormalTok{ n1 }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{)}
 \NormalTok{se\_hat }\OtherTok{\textless{}{-}}\NormalTok{ s }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(n1)}
-\NormalTok{moe}\OtherTok{\textless{}{-}}\NormalTok{ t\_krit }\SpecialCharTok{*}\NormalTok{ se\_hat}
-\FunctionTok{c}\NormalTok{(}\AttributeTok{n =}\NormalTok{ n1, }\AttributeTok{x\_bar =} \FunctionTok{round}\NormalTok{(xbar, }\DecValTok{3}\NormalTok{), }\AttributeTok{s =} \FunctionTok{round}\NormalTok{(s, }\DecValTok{3}\NormalTok{), }\AttributeTok{SE =} \FunctionTok{round}\NormalTok{(se\_hat, }\DecValTok{3}\NormalTok{),}
-\AttributeTok{t\_kritis =} \FunctionTok{round}\NormalTok{(t\_krit, }\DecValTok{3}\NormalTok{), }\AttributeTok{MoE =} \FunctionTok{round}\NormalTok{(moe, }\DecValTok{3}\NormalTok{),}
-\AttributeTok{Bawah =} \FunctionTok{round}\NormalTok{(xbar}\SpecialCharTok{{-}}\NormalTok{ moe, }\DecValTok{3}\NormalTok{), }\AttributeTok{Atas =} \FunctionTok{round}\NormalTok{(xbar }\SpecialCharTok{+}\NormalTok{ moe, }\DecValTok{3}\NormalTok{))}
+\NormalTok{moe }\OtherTok{\textless{}{-}}\NormalTok{ t\_krit }\SpecialCharTok{*}\NormalTok{ se\_hat}
+
+\FunctionTok{c}\NormalTok{(}
+  \AttributeTok{n =}\NormalTok{ n1,}
+  \AttributeTok{x\_bar =} \FunctionTok{round}\NormalTok{(xbar, }\DecValTok{3}\NormalTok{),}
+  \AttributeTok{s =} \FunctionTok{round}\NormalTok{(s, }\DecValTok{3}\NormalTok{),}
+  \AttributeTok{SE =} \FunctionTok{round}\NormalTok{(se\_hat, }\DecValTok{3}\NormalTok{),}
+  \AttributeTok{t\_kritis =} \FunctionTok{round}\NormalTok{(t\_krit, }\DecValTok{3}\NormalTok{),}
+  \AttributeTok{MoE =} \FunctionTok{round}\NormalTok{(moe, }\DecValTok{3}\NormalTok{),}
+  \AttributeTok{Bawah =} \FunctionTok{round}\NormalTok{(xbar }\SpecialCharTok{{-}}\NormalTok{ moe, }\DecValTok{3}\NormalTok{),}
+  \AttributeTok{Atas =} \FunctionTok{round}\NormalTok{(xbar }\SpecialCharTok{+}\NormalTok{ moe, }\DecValTok{3}\NormalTok{)}
+\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
@@ -988,7 +1073,7 @@ waktu layar seluruh mahasiswa.
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\FunctionTok{t.test}\NormalTok{(satu\_sampel, }\AttributeTok{conf.level =} \FloatTok{0.95}\NormalTok{)}\SpecialCharTok{$}\NormalTok{conf.int }\CommentTok{\# fungsi bawaan R, hasil sama}
+\FunctionTok{t.test}\NormalTok{(satu\_sampel, }\AttributeTok{conf.level =} \FloatTok{0.95}\NormalTok{)}\SpecialCharTok{$}\NormalTok{conf.int }\CommentTok{\# fungsi bawaan R, hasil sam}
 \end{Highlighting}
 \end{Shaded}
 
@@ -998,26 +1083,22 @@ attr(,"conf.level")
 [1] 0.95
 \end{verbatim}
 
-Laporan: ``Rata-rata waktu layar mahasiswa diperkirakan 4.92 jam per
-hari, dengan selang keper cayaan 95\% antara 3.95 dan 5.88 jam (n =
-40).''
+\textbf{Laporan:} ``Rata-rata waktu layar mahasiswa diperkirakan 4.92
+jam per hari, dengan selang kepercayaan 95\% antara 3.95 dan 5.88 jam (n
+= 40).''
 
-\subsection{CI untuk Proporsi}\label{ci-untuk-proporsi}
+\subsubsection{CI untuk Proporsi}\label{ci-untuk-proporsi}
 
-\[
-\hat{p} \pm z_{\alpha/2} \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}
-\qquad \text{syarat: } n\hat{p} \geq 10 \text{ dan } n(1-\hat{p}) \geq 10
-\]
+𝑝 ± 𝑧𝛼/2√ ̂𝑝(1 − ̂𝑝) 𝑛 syarat: 𝑛 ̂𝑝 ≥ 10 dan 𝑛(1 − ̂𝑝) ≥ 1
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{x\_ya }\OtherTok{\textless{}{-}} \DecValTok{138}\NormalTok{; n\_resp }\OtherTok{\textless{}{-}} \DecValTok{400}
-\CommentTok{\# 138 dari 400 responden memakai QRIS setiap hari}
+\NormalTok{x\_ya }\OtherTok{\textless{}{-}} \DecValTok{138}\NormalTok{; n\_resp }\OtherTok{\textless{}{-}} \DecValTok{400} \CommentTok{\# 138 dari 400 responden memakai QRIS setiap hari}
 \NormalTok{p\_hat }\OtherTok{\textless{}{-}}\NormalTok{ x\_ya }\SpecialCharTok{/}\NormalTok{ n\_resp}
-\NormalTok{se\_p }\OtherTok{\textless{}{-}} \FunctionTok{sqrt}\NormalTok{(p\_hat }\SpecialCharTok{*}\NormalTok{ (}\DecValTok{1}\SpecialCharTok{{-}}\NormalTok{ p\_hat) }\SpecialCharTok{/}\NormalTok{ n\_resp)}
+\NormalTok{se\_p }\OtherTok{\textless{}{-}} \FunctionTok{sqrt}\NormalTok{(p\_hat }\SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ p\_hat) }\SpecialCharTok{/}\NormalTok{ n\_resp)}
 \NormalTok{moe\_p }\OtherTok{\textless{}{-}} \FunctionTok{qnorm}\NormalTok{(}\FloatTok{0.975}\NormalTok{) }\SpecialCharTok{*}\NormalTok{ se\_p}
 \FunctionTok{c}\NormalTok{(}\AttributeTok{p\_hat =}\NormalTok{ p\_hat, }\AttributeTok{SE =} \FunctionTok{round}\NormalTok{(se\_p, }\DecValTok{4}\NormalTok{), }\AttributeTok{MoE =} \FunctionTok{round}\NormalTok{(moe\_p, }\DecValTok{4}\NormalTok{),}
-\AttributeTok{Bawah =} \FunctionTok{round}\NormalTok{(p\_hat}\SpecialCharTok{{-}}\NormalTok{ moe\_p, }\DecValTok{4}\NormalTok{), }\AttributeTok{Atas =} \FunctionTok{round}\NormalTok{(p\_hat }\SpecialCharTok{+}\NormalTok{ moe\_p, }\DecValTok{4}\NormalTok{))}
+\AttributeTok{Bawah =} \FunctionTok{round}\NormalTok{(p\_hat }\SpecialCharTok{{-}}\NormalTok{ moe\_p, }\DecValTok{4}\NormalTok{), }\AttributeTok{Atas =} \FunctionTok{round}\NormalTok{(p\_hat }\SpecialCharTok{+}\NormalTok{ moe\_p, }\DecValTok{4}\NormalTok{))}
 \end{Highlighting}
 \end{Shaded}
 
@@ -1028,7 +1109,7 @@ hari, dengan selang keper cayaan 95\% antara 3.95 dan 5.88 jam (n =
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\FunctionTok{c}\NormalTok{(}\AttributeTok{n\_p =}\NormalTok{ n\_resp }\SpecialCharTok{*}\NormalTok{ p\_hat, }\AttributeTok{n\_1\_min\_p =}\NormalTok{ n\_resp }\SpecialCharTok{*}\NormalTok{ (}\DecValTok{1}\SpecialCharTok{{-}}\NormalTok{ p\_hat)) }\CommentTok{\# syarat terpenuhi}
+\FunctionTok{c}\NormalTok{(}\AttributeTok{n\_p =}\NormalTok{ n\_resp }\SpecialCharTok{*}\NormalTok{ p\_hat, }\AttributeTok{n\_1\_min\_p =}\NormalTok{ n\_resp }\SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ p\_hat)) }\CommentTok{\# syarat terpenuhi}
 \end{Highlighting}
 \end{Shaded}
 
@@ -1037,97 +1118,130 @@ hari, dengan selang keper cayaan 95\% antara 3.95 dan 5.88 jam (n =
       138       262 
 \end{verbatim}
 
-``Sekitar 34,5\% responden memakai QRIS setiap hari, margin of error ±
-4.7 poin persentase (keper cayaan 95\%)''-- format inilah yang sering
-dikutip media dari hasil survei.
+``Sekitar 34,5\% responden memakai \textbf{QRIS} setiap hari, margin of
+error ± 4.7 poin persentase (kepercayaan 95\%)'' -- format inilah yang
+sering dikutip media dari hasil survei.
 
-\section{Menafsirkan Selang Kepercayaan dengan
+\subsection{Menafsirkan Selang Kepercayaan dengan
 Benar}\label{menafsirkan-selang-kepercayaan-dengan-benar}
 
-Kepercayaan 95\% adalah sifat prosedurnya, bukan satu selang tertentu:
-jika pengambilan sampel dan perhitungan selang diulang berkali-kali,
-sekitar 95\% selang yang dihasilkan akan memuat 𝜇.
+Kepercayaan 95\% adalah sifat \textbf{prosedurnya}, bukan satu selang
+tertentu: jika pengambilan sampel dan perhitungan selang diulang
+berkali-kali, \textbf{sekitar 95\% selang yang dihasilkan akan memuat}
+𝜇.
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \FunctionTok{set.seed}\NormalTok{(}\DecValTok{7}\NormalTok{)}
+
 \NormalTok{B }\OtherTok{\textless{}{-}} \DecValTok{100}
-\NormalTok{selang }\OtherTok{\textless{}{-}}\FunctionTok{t}\NormalTok{(}\FunctionTok{replicate}\NormalTok{(B,\{}
-\NormalTok{s\_i}\OtherTok{\textless{}{-}}\FunctionTok{sample}\NormalTok{(populasi,}\DecValTok{40}\NormalTok{)}
-\NormalTok{m}\OtherTok{\textless{}{-}}\FunctionTok{mean}\NormalTok{(s\_i);e }\OtherTok{\textless{}{-}}\FunctionTok{qt}\NormalTok{(}\FloatTok{0.975}\NormalTok{,}\DecValTok{39}\NormalTok{)}\SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(s\_i) }\SpecialCharTok{/}\FunctionTok{sqrt}\NormalTok{(}\DecValTok{40}\NormalTok{)}
-\FunctionTok{c}\NormalTok{(}\AttributeTok{bawah =}\NormalTok{m}\SpecialCharTok{{-}}\NormalTok{e, }\AttributeTok{atas =}\NormalTok{ m }\SpecialCharTok{+}\NormalTok{e)}
+
+\NormalTok{selang }\OtherTok{\textless{}{-}} \FunctionTok{t}\NormalTok{(}\FunctionTok{replicate}\NormalTok{(B, \{}
+\NormalTok{  s\_i }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(populasi, }\DecValTok{40}\NormalTok{)}
+\NormalTok{  m }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(s\_i)}
+\NormalTok{  e }\OtherTok{\textless{}{-}} \FunctionTok{qt}\NormalTok{(}\FloatTok{0.975}\NormalTok{, }\DecValTok{39}\NormalTok{) }\SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(s\_i) }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(}\DecValTok{40}\NormalTok{)}
+  \FunctionTok{c}\NormalTok{(}\AttributeTok{bawah =}\NormalTok{ m }\SpecialCharTok{{-}}\NormalTok{ e, }\AttributeTok{atas =}\NormalTok{ m }\SpecialCharTok{+}\NormalTok{ e)}
 \NormalTok{\}))}
-\NormalTok{memuat }\OtherTok{\textless{}{-}}\NormalTok{selang[,}\StringTok{"bawah"}\NormalTok{] }\SpecialCharTok{\textless{}=}\NormalTok{ mu}\SpecialCharTok{\&}\NormalTok{ selang[,}\StringTok{"atas"}\NormalTok{] }\SpecialCharTok{\textgreater{}=}\NormalTok{mu}
-\FunctionTok{plot}\NormalTok{(}\ConstantTok{NULL}\NormalTok{,}\AttributeTok{xlim =} \FunctionTok{range}\NormalTok{(selang), }\AttributeTok{ylim=} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,B), }\AttributeTok{xlab=} \StringTok{"Waktulayar(jam)"}\NormalTok{,}\AttributeTok{ylab =} \StringTok{"Sampelke{-}"}\NormalTok{, }
-\AttributeTok{main=} \FunctionTok{paste0}\NormalTok{(}\StringTok{"100 SelangKepercayaan95\%:"}\NormalTok{, }\FunctionTok{sum}\NormalTok{(memuat), }\StringTok{"memuatmu"}\NormalTok{))}
-\FunctionTok{segments}\NormalTok{(selang[, }\StringTok{"bawah"}\NormalTok{], }\DecValTok{1}\SpecialCharTok{:}\NormalTok{B,selang[, }\StringTok{"atas"}\NormalTok{], }\DecValTok{1}\SpecialCharTok{:}\NormalTok{B,}
-\AttributeTok{col=} \FunctionTok{ifelse}\NormalTok{(memuat,}\StringTok{"grey50"}\NormalTok{, }\StringTok{"firebrick"}\NormalTok{), }\AttributeTok{lwd=} \FunctionTok{ifelse}\NormalTok{(memuat, }\DecValTok{1}\NormalTok{,}\FloatTok{2.5}\NormalTok{)) }
-\FunctionTok{abline}\NormalTok{(}\AttributeTok{v=}\NormalTok{mu,}\AttributeTok{col=} \StringTok{"\#4C72B0"}\NormalTok{, }\AttributeTok{lwd=} \DecValTok{2}\NormalTok{)}
+
+\NormalTok{memuat }\OtherTok{\textless{}{-}}\NormalTok{ selang[, }\StringTok{"bawah"}\NormalTok{] }\SpecialCharTok{\textless{}=}\NormalTok{ mu }\SpecialCharTok{\&}\NormalTok{ selang[, }\StringTok{"atas"}\NormalTok{] }\SpecialCharTok{\textgreater{}=}\NormalTok{ mu}
+
+\FunctionTok{plot}\NormalTok{(}
+  \ConstantTok{NULL}\NormalTok{,}
+  \AttributeTok{xlim =} \FunctionTok{range}\NormalTok{(selang),}
+  \AttributeTok{ylim =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, B),}
+  \AttributeTok{xlab =} \StringTok{"Waktu layar (jam)"}\NormalTok{,}
+  \AttributeTok{ylab =} \StringTok{"Sampel ke{-}"}\NormalTok{,}
+  \AttributeTok{main =} \FunctionTok{paste0}\NormalTok{(}\StringTok{"100 Selang Kepercayaan 95\%: "}\NormalTok{, }\FunctionTok{sum}\NormalTok{(memuat), }\StringTok{" memuat mu"}\NormalTok{)}
+\NormalTok{)}
+
+\FunctionTok{segments}\NormalTok{(}
+\NormalTok{  selang[, }\StringTok{"bawah"}\NormalTok{], }\DecValTok{1}\SpecialCharTok{:}\NormalTok{B,}
+\NormalTok{  selang[, }\StringTok{"atas"}\NormalTok{], }\DecValTok{1}\SpecialCharTok{:}\NormalTok{B,}
+  \AttributeTok{col =} \FunctionTok{ifelse}\NormalTok{(memuat, }\StringTok{"grey50"}\NormalTok{, }\StringTok{"firebrick"}\NormalTok{),}
+  \AttributeTok{lwd =} \FunctionTok{ifelse}\NormalTok{(memuat, }\DecValTok{1}\NormalTok{, }\FloatTok{2.5}\NormalTok{)}
+\NormalTok{)}
+
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =}\NormalTok{ mu, }\AttributeTok{col =} \StringTok{"\#4C72B0"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/1_Distribusi_Sampling_files/figure-pdf/unnamed-chunk-23-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-23-1.pdf}}
 
-Garis merah adalah selang yang gagal memuat𝜇. Kita tidak pernah tahu
-apakah selang kita termasuk yang merah--tetapi kita tahu prosedurnya
-berhasil sekitar 95\% dari waktu
+Garis merah adalah selang yang \textbf{gagal} memuat 𝜇. Kita tidak
+pernah tahu apakah selang kita termasuk yang merah -- tetapi kita tahu
+prosedurnya berhasil sekitar 95\% dari waktu
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4211}}
-  >{\centering\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5789}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3077}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3846}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3077}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Tafsiran
+Pernyataan
 \end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Benar/Salah
+Penilaian
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Penjelasan
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-``Kami 95\% yakin bahwa selang 4,2--5,7 jam memuat rata-rata populasi.''
-& Benar (bahasa sehari-hari yang diterima) \\
-``95\% selang yang dibuat dengan prosedur ini akan memuat \(\mu\).'' &
-Benar (tafsiran paling tepat) \\
-``Ada peluang 95\% bahwa \(\mu\) berada di antara 4,2 dan 5,7.'' &
-\textbf{Salah} -- \(\mu\) bukan variabel acak; ia di dalam atau di luar
-selang \\
-``95\% mahasiswa memiliki waktu layar antara 4,2 dan 5,7 jam.'' &
-\textbf{Salah} -- CI adalah tentang \textbf{rata-rata}, bukan
-individu \\
-``95\% rata-rata sampel lain akan jatuh di selang ini.'' &
-\textbf{Salah} \\
+Kami 95\% yakin bahwa selang 4,2--5,7 jam memuat rata-rata populasi. &
+\textbf{Benar} & Dapat diterima sebagai bahasa sehari-hari. \\
+95\% selang yang dibuat dengan prosedur ini akan memuat μ. &
+\textbf{Benar} & Tafsiran paling tepat secara statistik. \\
+Ada peluang 95\% bahwa μ berada di antara 4,2 dan 5,7. & \textbf{Salah}
+& μ merupakan nilai tetap, bukan variabel acak. \\
+95\% mahasiswa memiliki waktu layar antara 4,2 dan 5,7 jam. &
+\textbf{Salah} & CI membahas rata-rata populasi, bukan individu. \\
+95\% rata-rata sampel lain akan jatuh di selang ini. & \textbf{Salah} &
+CI bukan rentang persebaran rata-rata sampel. \\
 \end{longtable}
 }
 
-\section{Faktor yang Memengaruhi Lebar
-Selang}\label{faktor-yang-memengaruhi-lebar-selang}
+\subsection{Faktor yang Memengaruhi Lebar
+Selan}\label{faktor-yang-memengaruhi-lebar-selan}
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}lll@{}}
+\begin{longtable}[]{@{}llc@{}}
 \toprule\noalign{}
-Faktor & Jika dinaikkan & Lebar selang \\
+Faktor Jika Dinaikkan & Pengaruh & Lebar Selang \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
 Tingkat kepercayaan (90\% → 99\%) & Nilai kritis naik &
 \textbf{Melebar} \\
-Ukuran sampel \(n\) & SE turun & \textbf{Menyempit} \\
-Variabilitas data (\(s\)) & SE naik & \textbf{Melebar} \\
+Ukuran sampel (n) & SE turun & \textbf{Menyempit} \\
+Variabilitas data (s) & SE naik & \textbf{Melebar} \\
 \end{longtable}
 }
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{lebar }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(n, s, conf) }\DecValTok{2} \SpecialCharTok{*} \FunctionTok{qt}\NormalTok{(}\DecValTok{1}\SpecialCharTok{{-}}\NormalTok{ (}\DecValTok{1}\SpecialCharTok{{-}}\NormalTok{ conf) }\SpecialCharTok{/} \DecValTok{2}\NormalTok{, n}\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{) }\SpecialCharTok{*}\NormalTok{ s }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(n)}
-\NormalTok{tabel\_lebar }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(}\FunctionTok{outer}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{20}\NormalTok{, }\DecValTok{80}\NormalTok{, }\DecValTok{320}\NormalTok{), }\FunctionTok{c}\NormalTok{(}\FloatTok{0.90}\NormalTok{, }\FloatTok{0.95}\NormalTok{, }\FloatTok{0.99}\NormalTok{),}
-\FunctionTok{Vectorize}\NormalTok{(}\ControlFlowTok{function}\NormalTok{(n, cf) }\FunctionTok{lebar}\NormalTok{(n, }\AttributeTok{s =} \DecValTok{3}\NormalTok{, }\AttributeTok{conf =}\NormalTok{ cf))),}\DecValTok{3}\NormalTok{)}
-\FunctionTok{dimnames}\NormalTok{(tabel\_lebar) }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"n = 20"}\NormalTok{, }\StringTok{"n = 80"}\NormalTok{, }\StringTok{"n = 320"}\NormalTok{), }\FunctionTok{c}\NormalTok{(}\StringTok{"90\%"}\NormalTok{, }\StringTok{"95\%"}\NormalTok{,}
-\StringTok{"99\%"}\NormalTok{))}
-\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(tabel\_lebar, }\AttributeTok{caption =} \StringTok{"Lebar CI (s = 3) menurut ukuran sampel dan tingkat}
-\StringTok{kepercayaan"}\NormalTok{)}
+\NormalTok{lebar }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(n, s, conf) \{}
+  \DecValTok{2} \SpecialCharTok{*} \FunctionTok{qt}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ conf) }\SpecialCharTok{/} \DecValTok{2}\NormalTok{, }\AttributeTok{df =}\NormalTok{ n }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{) }\SpecialCharTok{*}\NormalTok{ s }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(n)}
+\NormalTok{\}}
+
+\NormalTok{tabel\_lebar }\OtherTok{\textless{}{-}} \FunctionTok{outer}\NormalTok{(}
+  \FunctionTok{c}\NormalTok{(}\DecValTok{20}\NormalTok{, }\DecValTok{80}\NormalTok{, }\DecValTok{320}\NormalTok{),}
+  \FunctionTok{c}\NormalTok{(}\FloatTok{0.90}\NormalTok{, }\FloatTok{0.95}\NormalTok{, }\FloatTok{0.99}\NormalTok{),}
+  \FunctionTok{Vectorize}\NormalTok{(}\ControlFlowTok{function}\NormalTok{(n, cf) }\FunctionTok{lebar}\NormalTok{(n, }\AttributeTok{s =} \DecValTok{3}\NormalTok{, }\AttributeTok{conf =}\NormalTok{ cf))}
+\NormalTok{)}
+
+\NormalTok{tabel\_lebar }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(tabel\_lebar, }\DecValTok{3}\NormalTok{)}
+
+\FunctionTok{dimnames}\NormalTok{(tabel\_lebar) }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{(}
+  \FunctionTok{c}\NormalTok{(}\StringTok{"n = 20"}\NormalTok{, }\StringTok{"n = 80"}\NormalTok{, }\StringTok{"n = 320"}\NormalTok{),}
+  \FunctionTok{c}\NormalTok{(}\StringTok{"90\%"}\NormalTok{, }\StringTok{"95\%"}\NormalTok{, }\StringTok{"99\%"}\NormalTok{)}
+\NormalTok{)}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  tabel\_lebar,}
+  \AttributeTok{caption =} \StringTok{"Lebar CI (s = 3) menurut ukuran sampel dan tingkat kepercayaan"}
+\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
@@ -1151,20 +1265,20 @@ n = 320 & 0.553 & 0.660 & 0.869 \\
 
 \section{Menentukan Ukuran Sampel}\label{menentukan-ukuran-sampel}
 
-Sebelum survei, peneliti biasanya menetapkan \emph{margin of error}
-(\(E\)) yang diinginkan lalu menghitung \(n\) minimum (\textbf{selalu
-dibulatkan ke atas}).
+Sebelum survei, peneliti biasanya menetapkan margin of error (𝐸) yang
+diinginkan lalu menghitung 𝑛 minimum \textbf{(selalu dibulatkan ke
+atas).}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.0726}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4839}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4435}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Parameter
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Rumus ukuran sampel
+Rumus Ukuran Sampel
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Keterangan
 \end{minipage} \\
@@ -1172,19 +1286,24 @@ Keterangan
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Mean & \(n = \left(\dfrac{z_{\alpha/2}\,\sigma}{E}\right)^2\) &
-\(\sigma\) ditaksir dari studi sebelumnya atau survei percontohan \\
-Proporsi & \(n = \dfrac{z_{\alpha/2}^2\,p(1-p)}{E^2}\) & Jika \(p\)
-tidak diketahui, pakai \(p = 0{,}5\) (paling konservatif) \\
+Mean & (n = \left(\frac{z_{\alpha/2}\sigma}{E}\right)\^{}2) & (\sigma)
+ditaksir dari studi sebelumnya atau survei percontohan. \\
+Proporsi & (n = \frac{z_{\alpha/2}^2 p(1-p)}{E^2}) & Jika (p) tidak
+diketahui, gunakan (p = 0,5) (paling konservatif). \\
 \end{longtable}
 }
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{n\_mean }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(sigma, E, }\AttributeTok{conf =} \FloatTok{0.95}\NormalTok{) }\FunctionTok{ceiling}\NormalTok{((}\FunctionTok{qnorm}\NormalTok{(}\DecValTok{1}\SpecialCharTok{{-}}\NormalTok{ (}\DecValTok{1}\SpecialCharTok{{-}}\NormalTok{ conf) }\SpecialCharTok{/} \DecValTok{2}\NormalTok{) }\SpecialCharTok{*}\NormalTok{sigma }\SpecialCharTok{/}\NormalTok{ E)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}
-\NormalTok{n\_prop }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(E, }\AttributeTok{p =} \FloatTok{0.5}\NormalTok{, }\AttributeTok{conf =} \FloatTok{0.95}\NormalTok{) }\FunctionTok{ceiling}\NormalTok{(}\FunctionTok{qnorm}\NormalTok{(}\DecValTok{1}\SpecialCharTok{{-}}\NormalTok{ (}\DecValTok{1}\SpecialCharTok{{-}}\NormalTok{ conf) }\SpecialCharTok{/} \DecValTok{2}\NormalTok{)}\SpecialCharTok{\^{}}\DecValTok{2} \SpecialCharTok{*}
-\NormalTok{p }\SpecialCharTok{*}\NormalTok{ (}\DecValTok{1}\SpecialCharTok{{-}}\NormalTok{ p) }\SpecialCharTok{/}\NormalTok{ E}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}
-\FunctionTok{n\_mean}\NormalTok{(}\AttributeTok{sigma =} \FloatTok{3.5}\NormalTok{, }\AttributeTok{E =} \FloatTok{0.5}\NormalTok{) }\CommentTok{\# menaksir rata{-}rata waktu layar +{-} 0,5 jam}
+\NormalTok{n\_mean }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(sigma, E, }\AttributeTok{conf =} \FloatTok{0.95}\NormalTok{) \{}
+  \FunctionTok{ceiling}\NormalTok{((}\FunctionTok{qnorm}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ conf) }\SpecialCharTok{/} \DecValTok{2}\NormalTok{) }\SpecialCharTok{*}\NormalTok{ sigma }\SpecialCharTok{/}\NormalTok{ E)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}
+\NormalTok{\}}
+
+\NormalTok{n\_prop }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(E, }\AttributeTok{p =} \FloatTok{0.5}\NormalTok{, }\AttributeTok{conf =} \FloatTok{0.95}\NormalTok{) \{}
+  \FunctionTok{ceiling}\NormalTok{(}\FunctionTok{qnorm}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ conf) }\SpecialCharTok{/} \DecValTok{2}\NormalTok{)}\SpecialCharTok{\^{}}\DecValTok{2} \SpecialCharTok{*}\NormalTok{ p }\SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ p) }\SpecialCharTok{/}\NormalTok{ E}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}
+\NormalTok{\}}
+
+\FunctionTok{n\_mean}\NormalTok{(}\AttributeTok{sigma =} \FloatTok{3.5}\NormalTok{, }\AttributeTok{E =} \FloatTok{0.5}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
@@ -1192,47 +1311,14 @@ tidak diketahui, pakai \(p = 0{,}5\) (paling konservatif) \\
 [1] 189
 \end{verbatim}
 
-\begin{Shaded}
-\begin{Highlighting}[]
-\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}\FunctionTok{data.frame}\NormalTok{(}\AttributeTok{MoE =} \FunctionTok{c}\NormalTok{(}\StringTok{"5\%"}\NormalTok{, }\StringTok{"3\%"}\NormalTok{, }\StringTok{"2\%"}\NormalTok{, }\StringTok{"1\%"}\NormalTok{),}
-\AttributeTok{n\_minimum =} \FunctionTok{sapply}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\FloatTok{0.05}\NormalTok{, }\FloatTok{0.03}\NormalTok{, }\FloatTok{0.02}\NormalTok{, }\FloatTok{0.01}\NormalTok{), n\_prop)),}
-\AttributeTok{caption =} \StringTok{"Ukuran sampel survei proporsi (p = 0,5; kepercayaan 95\%)"}\NormalTok{)}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{longtable}[]{@{}lr@{}}
-\caption{Ukuran sampel survei proporsi (p = 0,5; kepercayaan
-95\%)}\tabularnewline
-\toprule\noalign{}
-MoE & n\_minimum \\
-\midrule\noalign{}
-\endfirsthead
-\toprule\noalign{}
-MoE & n\_minimum \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-5\% & 385 \\
-3\% & 1068 \\
-2\% & 2401 \\
-1\% & 9604 \\
-\end{longtable}
-
-Survei nasional dengan \emph{margin of error} sekitar \(\pm 3\%\)
-memerlukan sekitar 1.000--1.100 responden, \textbf{berapa pun ukuran
-populasinya} (asalkan populasi jauh lebih besar dari sampel).
-Memperkecil \emph{margin of error} dari 2\% ke 1\% memerlukan sampel
-empat kali lipat.
-
-\begin{quote}
-\textbf{Ukuran sampel tidak menyembuhkan bias.} Rumus di atas hanya
-mengendalikan \textbf{galat acak}. Jika metode sampling bias (Pertemuan
-3), sampel sebesar apa pun tetap menghasilkan selang yang presisi di
-tempat yang salah.
-\end{quote}
-
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+Survei nasional dengan margin of error sekitar ± 3\% memerlukan sekitar
+1.000--1.100 responden, \textbf{berapa pun ukuran populasinya} (asalkan
+populasi jauh lebih besar dari sampel). Memperkecil margin of error dari
+2\% ke 1\% memerlukan sampel empat kali lipat. \textbf{Ukuran sampel
+tidak menyembuhkan bias.} Rumus di atas hanya mengendalikan
+\textbf{galat acak.} Jika metode sampling bias (Pertemuan 3), sampel
+sebesar apa pun tetap menghasilkan selang yang presisi di tempat yang
+salah.
 
 \section{Studi Kasus Komprehensif: Survei Adopsi QRIS
 UMKM}\label{studi-kasus-komprehensif-survei-adopsi-qris-umkm}
@@ -1245,9 +1331,20 @@ resmi menghasilkan data berikut.
 \begin{Shaded}
 \begin{Highlighting}[]
 \FunctionTok{set.seed}\NormalTok{(}\DecValTok{2026}\NormalTok{)}
+
 \NormalTok{n\_umkm }\OtherTok{\textless{}{-}} \DecValTok{250}
+
 \NormalTok{terima\_qris }\OtherTok{\textless{}{-}} \FunctionTok{rbinom}\NormalTok{(n\_umkm, }\DecValTok{1}\NormalTok{, }\FloatTok{0.62}\NormalTok{)}
-\NormalTok{nilai\_trx }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(}\FunctionTok{rlnorm}\NormalTok{(}\FunctionTok{sum}\NormalTok{(terima\_qris), }\AttributeTok{meanlog =} \FunctionTok{log}\NormalTok{(}\DecValTok{450000}\NormalTok{), }\AttributeTok{sdlog =} \FloatTok{0.6}\NormalTok{),}\SpecialCharTok{{-}}\DecValTok{3}\NormalTok{) }\CommentTok{\# Rp/hari}
+
+\NormalTok{nilai\_trx }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(}
+  \FunctionTok{rlnorm}\NormalTok{(}
+    \FunctionTok{sum}\NormalTok{(terima\_qris),}
+    \AttributeTok{meanlog =} \FunctionTok{log}\NormalTok{(}\DecValTok{450000}\NormalTok{),}
+    \AttributeTok{sdlog =} \FloatTok{0.6}
+\NormalTok{  ),}
+  \SpecialCharTok{{-}}\DecValTok{3}
+\NormalTok{) }\CommentTok{\# Rp/hari}
+
 \FunctionTok{c}\NormalTok{(}\AttributeTok{Jumlah\_pengguna =} \FunctionTok{sum}\NormalTok{(terima\_qris))}
 \end{Highlighting}
 \end{Shaded}
@@ -1268,15 +1365,15 @@ Jumlah_pengguna
   98000  334000  472000  553685  653000 2192000 
 \end{verbatim}
 
-\section{Langkah 1: Estimasi
+\subsection{Langkah 1: Estimasi
 Proporsi}\label{langkah-1-estimasi-proporsi}
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \NormalTok{p\_hat\_u }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(terima\_qris)}
-\NormalTok{se\_u}\OtherTok{\textless{}{-}} \FunctionTok{sqrt}\NormalTok{(p\_hat\_u }\SpecialCharTok{*}\NormalTok{ (}\DecValTok{1}\SpecialCharTok{{-}}\NormalTok{ p\_hat\_u) }\SpecialCharTok{/}\NormalTok{ n\_umkm)}
-\NormalTok{ci\_u}\OtherTok{\textless{}{-}}\NormalTok{ p\_hat\_u }\SpecialCharTok{+} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{) }\SpecialCharTok{*} \FunctionTok{qnorm}\NormalTok{(}\FloatTok{0.975}\NormalTok{) }\SpecialCharTok{*}\NormalTok{ se\_u}
-\FunctionTok{c}\NormalTok{(}\AttributeTok{n\_p =}\NormalTok{ n\_umkm }\SpecialCharTok{*}\NormalTok{ p\_hat\_u, }\AttributeTok{n\_1mp =}\NormalTok{ n\_umkm }\SpecialCharTok{*}\NormalTok{ (}\DecValTok{1}\SpecialCharTok{{-}}\NormalTok{ p\_hat\_u)) }\CommentTok{\# cek syarat}
+\NormalTok{se\_u }\OtherTok{\textless{}{-}} \FunctionTok{sqrt}\NormalTok{(p\_hat\_u }\SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ p\_hat\_u) }\SpecialCharTok{/}\NormalTok{ n\_umkm)}
+\NormalTok{ci\_u }\OtherTok{\textless{}{-}}\NormalTok{ p\_hat\_u }\SpecialCharTok{+} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{) }\SpecialCharTok{*} \FunctionTok{qnorm}\NormalTok{(}\FloatTok{0.975}\NormalTok{) }\SpecialCharTok{*}\NormalTok{ se\_u}
+\FunctionTok{c}\NormalTok{(}\AttributeTok{n\_p =}\NormalTok{ n\_umkm }\SpecialCharTok{*}\NormalTok{ p\_hat\_u, }\AttributeTok{n\_1mp =}\NormalTok{ n\_umkm }\SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ p\_hat\_u)) }\CommentTok{\# cek syarat}
 \end{Highlighting}
 \end{Shaded}
 
@@ -1296,26 +1393,36 @@ Proporsi}\label{langkah-1-estimasi-proporsi}
 0.6600 0.0300 0.6013 0.7187 
 \end{verbatim}
 
-\section{Langkah 2: Estimasi Rata-rata Nilai
+\subsection{Langkah 2: Estimasi Rata-rata Nilai
 Transaksi}\label{langkah-2-estimasi-rata-rata-nilai-transaksi}
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\FunctionTok{hist}\NormalTok{(nilai\_trx }\SpecialCharTok{/} \DecValTok{1000}\NormalTok{, }\AttributeTok{breaks =} \DecValTok{25}\NormalTok{, }\AttributeTok{col =} \StringTok{"\#4C72B0"}\NormalTok{, }\AttributeTok{border =} \StringTok{"white"}\NormalTok{,}
-\AttributeTok{main =} \StringTok{"Nilai Transaksi QRIS Harian (UMKM pengguna)"}\NormalTok{, }\AttributeTok{xlab =} \StringTok{"Ribu Rp per}
-\StringTok{hari"}\NormalTok{,}
-\AttributeTok{ylab=} \StringTok{"Jumlah UMKM"}\NormalTok{)}
+\FunctionTok{hist}\NormalTok{(}
+\NormalTok{  nilai\_trx }\SpecialCharTok{/} \DecValTok{1000}\NormalTok{,}
+  \AttributeTok{breaks =} \DecValTok{25}\NormalTok{,}
+  \AttributeTok{col =} \StringTok{"\#4C72B0"}\NormalTok{,}
+  \AttributeTok{border =} \StringTok{"white"}\NormalTok{,}
+  \AttributeTok{main =} \StringTok{"Nilai Transaksi QRIS Harian (UMKM Pengguna)"}\NormalTok{,}
+  \AttributeTok{xlab =} \StringTok{"Ribu Rp per hari"}\NormalTok{,}
+  \AttributeTok{ylab =} \StringTok{"Jumlah UMKM"}
+\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/1_Distribusi_Sampling_files/figure-pdf/unnamed-chunk-31-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-30-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{ci\_trx }\OtherTok{\textless{}{-}}\FunctionTok{t.test}\NormalTok{(nilai\_trx)}\SpecialCharTok{$}\NormalTok{conf.int}
-\FunctionTok{round}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\AttributeTok{n=}\FunctionTok{length}\NormalTok{(nilai\_trx), }\AttributeTok{Mean=} \FunctionTok{mean}\NormalTok{(nilai\_trx),}\AttributeTok{Median=} \FunctionTok{median}\NormalTok{(nilai\_trx),}
-\AttributeTok{SE =} \FunctionTok{sd}\NormalTok{(nilai\_trx)}\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(}\FunctionTok{length}\NormalTok{(nilai\_trx)), }\AttributeTok{Bawah=}\NormalTok{ ci\_trx[}\DecValTok{1}\NormalTok{], }\AttributeTok{Atas=}
-\NormalTok{ci\_trx[}\DecValTok{2}\NormalTok{]))}
+\NormalTok{ci\_trx }\OtherTok{\textless{}{-}} \FunctionTok{t.test}\NormalTok{(nilai\_trx)}\SpecialCharTok{$}\NormalTok{conf.int}
+\FunctionTok{round}\NormalTok{(}\FunctionTok{c}\NormalTok{(}
+  \AttributeTok{n =} \FunctionTok{length}\NormalTok{(nilai\_trx),}
+  \AttributeTok{Mean =} \FunctionTok{mean}\NormalTok{(nilai\_trx),}
+  \AttributeTok{Median =} \FunctionTok{median}\NormalTok{(nilai\_trx),}
+  \AttributeTok{SE =} \FunctionTok{sd}\NormalTok{(nilai\_trx) }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(}\FunctionTok{length}\NormalTok{(nilai\_trx)),}
+  \AttributeTok{Bawah =}\NormalTok{ ci\_trx[}\DecValTok{1}\NormalTok{],}
+  \AttributeTok{Atas =}\NormalTok{ ci\_trx[}\DecValTok{2}\NormalTok{]}
+\NormalTok{))}
 \end{Highlighting}
 \end{Shaded}
 
@@ -1324,29 +1431,50 @@ Transaksi}\label{langkah-2-estimasi-rata-rata-nilai-transaksi}
    165 553685 472000  24623 505065 602304 
 \end{verbatim}
 
-\section{Langkah3:Apakah CLT Dapat Diandalkan
-diSini?}\label{langkah3apakah-clt-dapat-diandalkan-disini}
+\subsection{Langkah 3: Apakah CLT Dapat Diandalkan di
+Sini?}\label{langkah-3-apakah-clt-dapat-diandalkan-di-sini}
 
-Datanya menjulur kanan. Kita periksa dengan bootstrap: mengambil ulang
-sampel (dengan pengembalian) dari data kita sendiri untuk meniru
-distribusi sampling ̄𝑥
+Datanya \textbf{menjulur kanan.} Kita periksa dengan bootstrap:
+mengambil ulang sampel (dengan pengembalian) dari data kita sendiri
+untuk meniru distribusi sampling .
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \FunctionTok{set.seed}\NormalTok{(}\DecValTok{11}\NormalTok{)}
-\NormalTok{boot\_mean }\OtherTok{\textless{}{-}}\FunctionTok{replicate}\NormalTok{(}\DecValTok{5000}\NormalTok{, }\FunctionTok{mean}\NormalTok{(}\FunctionTok{sample}\NormalTok{(nilai\_trx,}\AttributeTok{replace=} \ConstantTok{TRUE}\NormalTok{)))}
-\FunctionTok{hist}\NormalTok{(boot\_mean}\SpecialCharTok{/} \DecValTok{1000}\NormalTok{,}\AttributeTok{breaks=} \DecValTok{40}\NormalTok{, }\AttributeTok{col=} \StringTok{"\#a1d99b"}\NormalTok{, }\AttributeTok{border=} \StringTok{"white"}\NormalTok{,}\AttributeTok{freq=} \ConstantTok{FALSE}\NormalTok{, }
-\AttributeTok{main=} \StringTok{"DistribusiBootstrapRata{-}rataNilaiTransaksi"}\NormalTok{, }\AttributeTok{xlab=} \StringTok{"RibuRpper hari"}\NormalTok{) }
-\FunctionTok{curve}\NormalTok{(}\FunctionTok{dnorm}\NormalTok{(x,}\FunctionTok{mean}\NormalTok{(nilai\_trx) }\SpecialCharTok{/}\DecValTok{1000}\NormalTok{, }\FunctionTok{sd}\NormalTok{(nilai\_trx) }\SpecialCharTok{/}\FunctionTok{sqrt}\NormalTok{(}\FunctionTok{length}\NormalTok{(nilai\_trx)) }\SpecialCharTok{/} \DecValTok{1000}\NormalTok{), }
-\AttributeTok{add=} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{col =} \StringTok{"firebrick"}\NormalTok{,}\AttributeTok{lwd=} \DecValTok{2}\NormalTok{)}
+
+\NormalTok{boot\_mean }\OtherTok{\textless{}{-}} \FunctionTok{replicate}\NormalTok{(}
+  \DecValTok{5000}\NormalTok{,}
+  \FunctionTok{mean}\NormalTok{(}\FunctionTok{sample}\NormalTok{(nilai\_trx, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{))}
+\NormalTok{)}
+
+\FunctionTok{hist}\NormalTok{(}
+\NormalTok{  boot\_mean }\SpecialCharTok{/} \DecValTok{1000}\NormalTok{,}
+  \AttributeTok{breaks =} \DecValTok{40}\NormalTok{,}
+  \AttributeTok{col =} \StringTok{"\#a1d99b"}\NormalTok{,}
+  \AttributeTok{border =} \StringTok{"white"}\NormalTok{,}
+  \AttributeTok{freq =} \ConstantTok{FALSE}\NormalTok{,}
+  \AttributeTok{main =} \StringTok{"Distribusi Bootstrap Rata{-}rata Nilai Transaksi"}\NormalTok{,}
+  \AttributeTok{xlab =} \StringTok{"Ribu Rp per hari"}
+\NormalTok{)}
+
+\FunctionTok{curve}\NormalTok{(}
+  \FunctionTok{dnorm}\NormalTok{(}
+\NormalTok{    x,}
+    \FunctionTok{mean}\NormalTok{(nilai\_trx) }\SpecialCharTok{/} \DecValTok{1000}\NormalTok{,}
+    \FunctionTok{sd}\NormalTok{(nilai\_trx) }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(}\FunctionTok{length}\NormalTok{(nilai\_trx)) }\SpecialCharTok{/} \DecValTok{1000}
+\NormalTok{  ),}
+  \AttributeTok{add =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{col =} \StringTok{"firebrick"}\NormalTok{,}
+  \AttributeTok{lwd =} \DecValTok{2}
+\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/1_Distribusi_Sampling_files/figure-pdf/unnamed-chunk-33-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-32-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\FunctionTok{round}\NormalTok{(}\FunctionTok{quantile}\NormalTok{(boot\_mean, }\FunctionTok{c}\NormalTok{(}\FloatTok{0.025}\NormalTok{, }\FloatTok{0.975}\NormalTok{)))}
+\FunctionTok{round}\NormalTok{(}\FunctionTok{quantile}\NormalTok{(boot\_mean, }\FunctionTok{c}\NormalTok{(}\FloatTok{0.025}\NormalTok{, }\FloatTok{0.975}\NormalTok{))) }\CommentTok{\# selang bootstrap persentil 95\%}
 \end{Highlighting}
 \end{Shaded}
 
@@ -1355,17 +1483,11 @@ distribusi sampling ̄𝑥
 506082 605874 
 \end{verbatim}
 
-\begin{Shaded}
-\begin{Highlighting}[]
-\CommentTok{\# selang bootstrap persentil 95\%}
-\end{Highlighting}
-\end{Shaded}
-
-Distribusi bootstrap ̄ 𝑥 hampir berbentuk lonceng dan selang bootstrap
+Distribusi bootstrap ̄𝑥 hampir berbentuk lonceng dan selang bootstrap
 hampir sama dengan selang t. Dengan 𝑛 = 165 pengguna, CLT bekerja baik
 meskipun data individunya menceng.
 
-\section{Langkah 4: Merencanakan Survei
+\subsection{Langkah 4: Merencanakan Survei
 Lanjutan}\label{langkah-4-merencanakan-survei-lanjutan}
 
 Dinas ingin survei tahun depan menghasilkan margin of error proporsi ±
@@ -1373,8 +1495,10 @@ Dinas ingin survei tahun depan menghasilkan margin of error proporsi ±
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\FunctionTok{c}\NormalTok{(}\AttributeTok{n\_untuk\_proporsi =} \FunctionTok{n\_prop}\NormalTok{(}\AttributeTok{E =} \FloatTok{0.03}\NormalTok{, }\AttributeTok{p =}\NormalTok{ p\_hat\_u),}
-\AttributeTok{n\_pengguna\_untuk\_mean =} \FunctionTok{n\_mean}\NormalTok{(}\AttributeTok{sigma =} \FunctionTok{sd}\NormalTok{(nilai\_trx), }\AttributeTok{E =} \DecValTok{30000}\NormalTok{))}
+\FunctionTok{c}\NormalTok{(}
+  \AttributeTok{n\_untuk\_proporsi =} \FunctionTok{n\_prop}\NormalTok{(}\AttributeTok{E =} \FloatTok{0.03}\NormalTok{, }\AttributeTok{p =}\NormalTok{ p\_hat\_u),}
+  \AttributeTok{n\_pengguna\_untuk\_mean =} \FunctionTok{n\_mean}\NormalTok{(}\AttributeTok{sigma =} \FunctionTok{sd}\NormalTok{(nilai\_trx), }\AttributeTok{E =} \DecValTok{30000}\NormalTok{)}
+\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
@@ -1383,38 +1507,44 @@ Dinas ingin survei tahun depan menghasilkan margin of error proporsi ±
                   958                   427 
 \end{verbatim}
 
-\section{Pertanyaan Diskusi dan
+\subsection{Pertanyaan Diskusi dan
 Jawaban}\label{pertanyaan-diskusi-dan-jawaban}
 
-\textbf{1. Bagaimana melaporkan hasil proporsi?}
-
-``Diperkirakan 66\% UMKM kuliner telah menerima QRIS (CI 95\%:
-60.1\%--71.9\%; n = 250).'' Kalimat ini memuat \emph{point estimate},
-selang, tingkat kepercayaan, dan ukuran sampel.
-
-\textbf{2. Mengapa median transaksi jauh di bawah mean, dan mana yang
-dilaporkan?}
-
-Distribusinya menjulur kanan (segelintir UMKM besar). Untuk
-menggambarkan UMKM \textbf{tipikal}, median lebih tepat. Namun jika
-dinas ingin menaksir \textbf{total} nilai transaksi (mean × jumlah UMKM
-pengguna), yang dibutuhkan justru \textbf{mean} beserta selangnya.
-
-\textbf{3. Apakah selang 95\% berarti 95\% UMKM bertransaksi di rentang
-tersebut?}
-
-\textbf{Tidak.} Selang itu menaksir \textbf{rata-rata} populasi. Rentang
-nilai transaksi individu jauh lebih lebar -- lihat histogram.
-
-\textbf{4. Mengapa ukuran sampel untuk proporsi tidak dihitung dengan p
-= 0,5?}
-
-Kita sudah memiliki taksiran \(\hat{p} \approx 0{,}66\) dari survei ini.
-Memakai \(p = 0{,}5\) lebih aman (menghasilkan \(n\) terbesar), tetapi
-dengan informasi sebelumnya kita dapat menghemat biaya. Perbedaannya
-kecil karena \(p(1-p)\) hampir datar di sekitar 0,5.
-
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Bagaimana melaporkan hasil proporsi?}\\
+  \emph{``Diperkirakan proporsi UMKM kuliner yang menerima QRIS adalah
+  sesuai hasil estimasi titik (\(\hat{p}\)) dengan selang kepercayaan
+  95\% (CI 95\%) dan ukuran sampel \(n = 250\).''} Kalimat pelaporan
+  yang baik selalu memuat \textbf{point estimate}, \textbf{selang
+  kepercayaan}, \textbf{tingkat kepercayaan}, dan \textbf{ukuran
+  sampel}.
+\item
+  \textbf{Mengapa median transaksi jauh di bawah mean, dan mana yang
+  dilaporkan?}\\
+  Distribusinya \textbf{menjulur kanan} (karena ada segelintir UMKM
+  dengan transaksi harian jauh lebih besar). Untuk menggambarkan UMKM
+  yang \emph{tipikal}, \textbf{median} lebih tepat. Namun jika dinas
+  ingin menaksir \textbf{total nilai transaksi}
+  (\(\text{mean} \times \text{jumlah UMKM pengguna}\)), yang dibutuhkan
+  justru \textbf{mean} beserta selangnya.
+\item
+  \textbf{Apakah selang 95\% berarti 95\% UMKM bertransaksi di rentang
+  tersebut?}\\
+  \textbf{Tidak.} Selang kepercayaan tersebut menaksir \textbf{rata-rata
+  populasi} (\(\mu\)), bukan nilai transaksi tiap unit. Rentang nilai
+  transaksi individu UMKM jauh lebih lebar---seperti yang terlihat pada
+  histogram distribusi data.
+\item
+  \textbf{Mengapa ukuran sampel untuk proporsi tidak dihitung dengan
+  \(p = 0,5\)?}\\
+  Jika sudah ada taksiran awal (\(\hat{p}\)) dari survei atau studi
+  sebelumnya, kita bisa memanfaatkannya untuk menghemat biaya dan ukuran
+  sampel. Memakai \(p = 0,5\) bersifat paling konservatif (menghasilkan
+  \(n\) terbesar), tetapi perbedaannya sering kali tidak terlalu jauh
+  karena nilai \(p(1 - p)\) relatif landai di sekitar \(0,5\).
+\end{enumerate}
 
 \section{Latihan Mandiri}\label{latihan-mandiri}
 
@@ -1423,7 +1553,7 @@ Bubuk}\label{latihan-utama-berat-kemasan-kopi-bubuk}
 
 \textbf{Konteks:} Mesin pengisi kopi bubuk dirancang mengisi kemasan
 dengan rata-rata 250 gram. Dari data historis, simpangan baku pengisian
-\(\sigma = 6\) gram. Petugas QC mengambil sampel acak 36 kemasan.
+𝜎 = 6 gram. Petugas QC mengambil sampel acak 36 kemasan.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -1438,7 +1568,7 @@ dengan rata-rata 250 gram. Dari data historis, simpangan baku pengisian
   230.3   244.9   249.1   247.4   251.4   256.9 
 \end{verbatim}
 
-\subsection{Tugas 1: Hitung SE dan jelaskan
+\subsubsection{Tugas 1: Hitung SE dan jelaskan
 maknanya}\label{tugas-1-hitung-se-dan-jelaskan-maknanya}
 
 \begin{Shaded}
@@ -1452,13 +1582,15 @@ maknanya}\label{tugas-1-hitung-se-dan-jelaskan-maknanya}
 [1] 1
 \end{verbatim}
 
-Jawaban: SE = 6/6 = 1 gram. Rata-rata dari 36 kemasan biasanya meleset
-sekitar 1 gram dari rata-rata sebenarnya-- jauh lebih kecil daripada
-variasi berat antarkemasan (6 gram).
+\textbf{Jawaban:} SE = 6/6 = \textbf{1 gram.} Rata-rata dari 36 kemasan
+biasanya meleset sekitar 1 gram dari rata-rata sebenarnya -- jauh lebih
+kecil daripada variasi berat antarkemasan (6 gram)
 
-\subsection{Tugas 2: Jika mesin bekerja benar (𝜇 = 250), berapa peluang
-rata-rata 36 kemasan kurang dari 248
-gram?}\label{tugas-2-jika-mesin-bekerja-benar-ux1d707-250-berapa-peluang-rata-rata-36-kemasan-kurang-dari-248-gram}
+\subsubsection{Tugas 2: Jika mesin bekerja benar (𝜇 = 250), berapa
+peluang rata-rata
+36}\label{tugas-2-jika-mesin-bekerja-benar-ux1d707-250-berapa-peluang-rata-rata-36}
+
+kemasan kurang dari 248 gram?
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -1470,11 +1602,11 @@ gram?}\label{tugas-2-jika-mesin-bekerja-benar-ux1d707-250-berapa-peluang-rata-ra
 [1] 0.02275013
 \end{verbatim}
 
-Jawaban: 𝑧 = (248−250)/1 = −2, sehingga peluangnya sekitar 0.0228.
-Kejadian ini jarang jika mesin bekerja benar-- gagasan yang menjadi
-dasar uji hipotesis di Pertemuan 10.
+\textbf{Jawaban:} 𝑧 = (248 − 250)/1 = −2, sehingga peluangnya sekitar
+0.0228. Kejadian ini jarang jika mesin bekerja benar -- gagasan yang
+menjadi dasar uji hipotesis di Pertemuan 10.
 
-\subsection{Tugas 3: Hitung CI 95\% untuk rata-rata berat (𝜎
+\subsubsection{Tugas 3: Hitung CI 95\% untuk rata-rata berat (𝜎
 diketahui)}\label{tugas-3-hitung-ci-95-untuk-rata-rata-berat-ux1d70e-diketahui}
 
 \begin{Shaded}
@@ -1489,7 +1621,7 @@ diketahui)}\label{tugas-3-hitung-ci-95-untuk-rata-rata-berat-ux1d70e-diketahui}
 247.40 245.44 249.36 
 \end{verbatim}
 
-\subsection{Tugas 4: Hitung CI 95\% jika 𝜎 dianggap tidak diketahui
+\subsubsection{Tugas 4: Hitung CI 95\% jika 𝜎 dianggap tidak diketahui
 (t)}\label{tugas-4-hitung-ci-95-jika-ux1d70e-dianggap-tidak-diketahui-t}
 
 \begin{Shaded}
@@ -1515,16 +1647,17 @@ attr(,"conf.level")
    6.366    2.030    1.960 
 \end{verbatim}
 
-\subsection{Tugas 5: Tafsirkan
+\subsubsection{Tugas 5: Tafsirkan
 hasilnya}\label{tugas-5-tafsirkan-hasilnya}
 
-Jawaban: Selang z dan selang t sangat mirip karena 𝑛 = 36 cukup besar (t
-kritis hanya sedikit di atas 1,96) dan 𝑠 dekat dengan 𝜎. Jika nilai 250
-tidak berada di dalam selang, data memberi indikasi bahwa rata-rata
-pengisian mesin berbeda dari target-- yang dapat dikonfirmasi dengan uji
-hipotesis. Hasil sampel ini: 250 berada di luar selang z.
+\textbf{Jawaban:} Selang z dan selang t sangat mirip karena 𝑛 = 36 cukup
+besar (t kritis hanya sedikit di atas 1,96) dan 𝑠 dekat dengan 𝜎. Jika
+nilai 250 \textbf{tidak} berada di dalam selang, data memberi indikasi
+bahwa rata-rata pengisian mesin berbeda dari target -- yang dapat
+dikonfirmasi dengan uji hipotesis. Hasil sampel ini: 250 berada di luar
+selang z.
 
-\subsection{Tugas 6 (Tantangan): Ukuran
+\subsubsection{Tugas 6 (Tantangan): Ukuran
 sampel}\label{tugas-6-tantangan-ukuran-sampel}
 
 Berapa kemasan yang harus diambil agar margin of error CI 95\% hanya ± 1
@@ -1541,22 +1674,23 @@ gram? Dan ± 0,5 gram?
     139     554 
 \end{verbatim}
 
-Jawaban: 139 kemasan untuk ± 1 gram dan 554 kemasan untuk ± 0,5 gram--
-membagi dua margin of error membutuhkan sampel empat kali lipat.
+\textbf{Jawaban:} 139 kemasan untuk ± 1 gram dan 554 kemasan untuk ± 0,5
+gram -- membagi dua margin of error membutuhkan sampel empat kali lipat.
 
-\section{LatihanTambahan(Self-Check)}\label{latihantambahanself-check}
+\subsection{Latihan Tambahan
+(Self-Check)}\label{latihan-tambahan-self-check}
 
 Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban
-pada komentar kode. Soal A.Waktu tunggu layanan pelanggan berdistribusi
-menjulur kanan dengan𝜇= 8 menit dan 𝜎= 6 menit. Untuk sampel acak 64
-panggilan, tentukan mean, SE, dan bentukd istribusi sampling ̄𝑥, lalu
-hitung𝑃( ̄𝑥\textgreater9).
+pada komentar kode. \textbf{Soal A.} Waktu tunggu layanan pelanggan
+berdistribusi menjulur kanan dengan 𝜇 = 8 menit dan 𝜎 = 6 menit. Untuk
+sampel acak 64 panggilan, tentukan mean, SE, dan bentuk distribusi
+sampling , lalu hitung ̄𝑥 𝑃( ̄𝑥 \textgreater{} 9).
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \CommentTok{\# Kunci jawaban:}
 \CommentTok{\# Mean = 8; SE = 6 / sqrt(64) = 0.75; bentuk mendekati normal (CLT, n = 64)}
-\DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(}\DecValTok{9}\NormalTok{, }\AttributeTok{mean =} \DecValTok{8}\NormalTok{, }\AttributeTok{sd =} \FloatTok{0.75}\NormalTok{)   }\CommentTok{\# z = 1.33 {-}\textgreater{} sekitar 0.0912}
+\DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(}\DecValTok{9}\NormalTok{, }\AttributeTok{mean =} \DecValTok{8}\NormalTok{, }\AttributeTok{sd =} \FloatTok{0.75}\NormalTok{) }\CommentTok{\# z = 1.33 {-}\textgreater{} sekitar 0.0912}
 \end{Highlighting}
 \end{Shaded}
 
@@ -1564,15 +1698,15 @@ hitung𝑃( ̄𝑥\textgreater9).
 [1] 0.09121122
 \end{verbatim}
 
-\textbf{Soal B.} Survei 1.200 pemilih menunjukkan 54\% mendukung sebuah
-kebijakan. Hitung CI 95\% dan \emph{margin of error}-nya.
+\textbf{Soal B}. Survei 1.200 pemilih menunjukkan 54\% mendukung sebuah
+kebijakan. Hitung CI 95\% dan margin of error-nya.
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \CommentTok{\# Kunci jawaban:}
 \NormalTok{p }\OtherTok{\textless{}{-}} \FloatTok{0.54}\NormalTok{; n }\OtherTok{\textless{}{-}} \DecValTok{1200}
-\NormalTok{moe }\OtherTok{\textless{}{-}} \FunctionTok{qnorm}\NormalTok{(}\FloatTok{0.975}\NormalTok{) }\SpecialCharTok{*} \FunctionTok{sqrt}\NormalTok{(p }\SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ p) }\SpecialCharTok{/}\NormalTok{ n)   }\CommentTok{\# 0.0282 {-}\textgreater{} +{-} 2.8 poin persentase}
-\NormalTok{p }\SpecialCharTok{+} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{) }\SpecialCharTok{*}\NormalTok{ moe                             }\CommentTok{\# 0.512 sampai 0.568}
+\NormalTok{moe }\OtherTok{\textless{}{-}} \FunctionTok{qnorm}\NormalTok{(}\FloatTok{0.975}\NormalTok{) }\SpecialCharTok{*} \FunctionTok{sqrt}\NormalTok{(p }\SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ p) }\SpecialCharTok{/}\NormalTok{ n) }\CommentTok{\# 0.0282 {-}\textgreater{} +{-} 2.8 poin persentase}
+\NormalTok{p }\SpecialCharTok{+} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{) }\SpecialCharTok{*}\NormalTok{ moe }\CommentTok{\# 0.512 sampai 0.568}
 \end{Highlighting}
 \end{Shaded}
 
@@ -1580,16 +1714,16 @@ kebijakan. Hitung CI 95\% dan \emph{margin of error}-nya.
 [1] 0.511801 0.568199
 \end{verbatim}
 
-\textbf{Soal C.} Sepuluh pengukuran pH air limbah: 6,8; 7,1; 6,9; 7,4;
-7,0; 6,7; 7,2; 7,3; 6,9; 7,1. Hitung CI 95\% untuk rata-rata pH secara
-manual dengan distribusi t lalu periksa dengan \texttt{t.test()}.
+\textbf{Soal C.} Sepuluh pengukuran \textbf{pH} air limbah: 6,8; 7,1;
+6,9; 7,4; 7,0; 6,7; 7,2; 7,3; 6,9; 7,1. Hitung CI 95\% untuk rata-rata
+pH secara manual dengan distribusi t lalu periksa dengan t.test().
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \NormalTok{ph }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FloatTok{6.8}\NormalTok{, }\FloatTok{7.1}\NormalTok{, }\FloatTok{6.9}\NormalTok{, }\FloatTok{7.4}\NormalTok{, }\FloatTok{7.0}\NormalTok{, }\FloatTok{6.7}\NormalTok{, }\FloatTok{7.2}\NormalTok{, }\FloatTok{7.3}\NormalTok{, }\FloatTok{6.9}\NormalTok{, }\FloatTok{7.1}\NormalTok{)}
 \CommentTok{\# Kunci jawaban:}
 \CommentTok{\# x{-}bar = 7.04; s = 0.2171; SE = 0.0687; t(0.975, 9) = 2.262; MoE = 0.155}
-\FunctionTok{mean}\NormalTok{(ph) }\SpecialCharTok{+} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{) }\SpecialCharTok{*} \FunctionTok{qt}\NormalTok{(}\FloatTok{0.975}\NormalTok{, }\DecValTok{9}\NormalTok{) }\SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(ph) }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(}\DecValTok{10}\NormalTok{)   }\CommentTok{\# 6.885 sampai 7.195}
+\FunctionTok{mean}\NormalTok{(ph) }\SpecialCharTok{+} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{) }\SpecialCharTok{*} \FunctionTok{qt}\NormalTok{(}\FloatTok{0.975}\NormalTok{, }\DecValTok{9}\NormalTok{) }\SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(ph) }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(}\DecValTok{10}\NormalTok{) }\CommentTok{\# 6.885 sampai 7.195}
 \end{Highlighting}
 \end{Shaded}
 
@@ -1616,8 +1750,8 @@ attr(,"conf.level")
 \begin{Shaded}
 \begin{Highlighting}[]
 \CommentTok{\# Kunci jawaban:}
-\CommentTok{\# Tafsiran keliru. Yang benar: "Kami 95\% yakin bahwa proporsi warga yang puas di seluruh}
-\CommentTok{\# populasi berada antara 62\% dan 68\%." CI menaksir PARAMETER populasi (proporsi yang puas),}
+\CommentTok{\# Tafsiran keliru. Yang benar: "Kami 95\% yakin bahwa proporsi warga yang puas diseluruh}
+\CommentTok{\# populasi berada antara 62\% dan 68\%." CI menaksir PARAMETER populasi (proporsiyang puas),}
 \CommentTok{\# bukan rentang nilai individu.}
 \end{Highlighting}
 \end{Shaded}
@@ -1630,39 +1764,54 @@ Estimasi}\label{kesalahan-umum-dalam-sampling-distribution-dan-estimasi}
 \tightlist
 \item
   \textbf{Menyamakan distribusi sampel dengan distribusi sampling} --
-  yang pertama berisi data individu, yang kedua berisi statistik dari
-  banyak sampel.
+  yang pertama berisi data individu dari satu sampel, sedangkan yang
+  kedua berisi nilai statistik (misalnya \(\bar{x}\)) dari banyak sampel
+  berulang.
 \item
   \textbf{Mengira CLT membuat data menjadi normal} -- CLT berbicara
-  tentang distribusi \textbf{rata-rata}, bukan data individu.
+  tentang distribusi rata-rata (atau jumlah) sampel, bukan bentuk
+  distribusi data individu.
 \item
   \textbf{Menganggap \(n \geq 30\) selalu cukup} -- data yang sangat
-  menceng atau beroutlier bisa membutuhkan lebih.
+  menceng (skewed) atau memiliki banyak \emph{outlier} bisa membutuhkan
+  ukuran sampel yang jauh lebih besar.
 \item
-  \textbf{Menyamakan SD dan SE} -- SD mengukur keragaman individu; SE
-  mengukur ketepatan taksiran.
+  \textbf{Menyamakan SD dan SE} -- SD (\emph{Standard Deviation})
+  mengukur keragaman/sebaran data individu; SE (\emph{Standard Error})
+  mengukur ketepatan taksiran statistik antar-sampel.
 \item
-  \textbf{Memakai z padahal \(\sigma\) tidak diketahui dan \(n\) kecil}
-  -- gunakan distribusi t.
+  \textbf{Memakai \(z\) padahal \(\sigma\) tidak diketahui dan \(n\)
+  kecil} -- jika simpangan baku populasi (\(\sigma\)) tidak diketahui
+  dan diganti dengan \(s\), gunakan distribusi \(t\) (dengan
+  \(df = n - 1\)).
 \item
   \textbf{Menafsirkan CI sebagai peluang parameter berada di dalam
-  selang tertentu}, atau sebagai rentang nilai individu.
+  selang tertentu, atau sebagai rentang nilai individu} -- CI menaksir
+  \textbf{parameter populasi} secara prosedural, bukan rentang nilai
+  unit/individu maupun variabel acak yang berpeluang jatuh di rentang
+  tertentu.
 \item
-  \textbf{Membulatkan ukuran sampel ke bawah} -- selalu bulatkan ke
-  atas.
+  \textbf{Membulatkan ukuran sampel ke bawah} -- hasil perhitungan
+  ukuran sampel minimum \textbf{selalu bulatkan ke atas}
+  (\texttt{ceiling()}) agar syarat margin of error tetap terpenuhi.
 \item
   \textbf{Mengira ukuran populasi menentukan ukuran sampel} -- untuk
-  populasi besar, yang menentukan adalah \emph{margin of error}, tingkat
-  kepercayaan, dan variabilitas.
+  populasi yang cukup besar dibanding sampel, ukuran sampel ditentukan
+  oleh \emph{margin of error} (\(E\)), tingkat kepercayaan, dan
+  variabilitas data (bukan ukuran populasi \(N\)).
 \item
   \textbf{Mengira sampel besar menghilangkan bias} -- ukuran sampel
-  hanya mengecilkan galat acak.
+  besar hanya memperkecil \textbf{galat acak} (\emph{random error}),
+  bukan memperbaiki metode sampling yang sejak awal bias.
 \item
   \textbf{Memakai pendekatan normal untuk proporsi saat \(n\hat{p}\)
-  atau \(n(1-\hat{p})\) kurang dari 10.}
+  atau \(n(1 - \hat{p})\) kurang dari 10} -- jika syarat kecukupan tidak
+  terpenuhi, distribusi proporsi sampel bisa menceng dan diskret
+  (``berbatang'').
 \item
   \textbf{Melaporkan \emph{point estimate} tanpa selang atau \(n\)} --
-  pembaca tidak dapat menilai ketepatannya.
+  tanpa selang kepercayaan/margin of error dan ukuran sampel, pembaca
+  tidak dapat menilai ketepatan serta keandalan taksiran.
 \end{enumerate}
 
 \section{Cheat Sheet: Fungsi R yang
@@ -1670,8 +1819,8 @@ Digunakan}\label{cheat-sheet-fungsi-r-yang-digunakan}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4286}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5714}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Fungsi
@@ -1683,28 +1832,28 @@ Kegunaan
 \bottomrule\noalign{}
 \endlastfoot
 \texttt{sample(x,\ n)} / \texttt{sample(x,\ replace\ =\ TRUE)} & Sampel
-acak / sampel \emph{bootstrap} \\
+acak / sampel bootstrap \\
 \texttt{replicate(B,\ ekspresi)} & Simulasi distribusi sampling \\
 \texttt{rgamma()}, \texttt{rexp()}, \texttt{runif()}, \texttt{rnorm()},
 \texttt{rbinom()}, \texttt{rlnorm()} & Membangkitkan populasi/data
 simulasi \\
 \texttt{pnorm(q,\ mean,\ sd)} & Peluang kumulatif normal
-\(P(X \leq q)\) \\
-\texttt{qnorm(p)} & Nilai kritis z (misalnya \texttt{qnorm(0.975)} =
+\(P(X \le q)\) \\
+\texttt{qnorm(p)} & Nilai kritis \(z\) (misalnya \texttt{qnorm(0.975)} =
 1,96) \\
 \texttt{dnorm(x,\ mean,\ sd)} & Kepadatan normal (untuk menggambar
 kurva) \\
 \texttt{qt(p,\ df)}, \texttt{pt(q,\ df)}, \texttt{dt(x,\ df)} & Nilai
-kritis, peluang, dan kepadatan distribusi t \\
+kritis, peluang, dan kepadatan distribusi \(t\) \\
 \texttt{t.test(x,\ conf.level\ =\ 0.95)\$conf.int} & Selang kepercayaan
-t untuk mean \\
+\(t\) untuk mean \\
 \texttt{curve(f(x),\ add\ =\ TRUE)} & Menambahkan kurva teoretis pada
 histogram \\
 \texttt{segments(x0,\ y0,\ x1,\ y1)} & Menggambar selang kepercayaan
 sebagai garis \\
 \texttt{ceiling(x)} & Membulatkan ke atas (ukuran sampel) \\
 \texttt{outer(a,\ b,\ f)} & Tabel nilai untuk kombinasi dua parameter \\
-\texttt{quantile(boot,\ c(0.025,\ 0.975))} & Selang \emph{bootstrap}
+\texttt{quantile(boot,\ c(0.025,\ 0.975))} & Selang bootstrap
 persentil \\
 \end{longtable}
 }
@@ -1713,8 +1862,8 @@ persentil \\
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3043}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6957}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Istilah
@@ -1725,32 +1874,32 @@ Definisi Singkat
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\textbf{Statistika Inferensial} & Menarik kesimpulan tentang populasi
-dari sampel \\
-\textbf{Distribusi Sampling} & Distribusi sebuah statistik dari semua
-kemungkinan sampel berukuran \(n\) \\
-\textbf{Penaksir Tak Bias} & Statistik yang rata-rata distribusi
-samplingnya sama dengan parameter \\
-\textbf{Central Limit Theorem} & Distribusi \(\bar{x}\) mendekati normal
-untuk \(n\) besar, apa pun bentuk populasinya \\
-\textbf{Standard Error (SE)} & Simpangan baku distribusi sampling sebuah
+Statistika Inferensial & Menarik kesimpulan tentang populasi dari
+sampel \\
+Distribusi Sampling & Distribusi sebuah statistik dari semua kemungkinan
+sampel berukuran \(n\) \\
+Penaksir Tak Bias & Statistik yang rata-rata distribusi samplingnya sama
+dengan parameter \\
+Central Limit Theorem & Distribusi \(\bar{x}\) mendekati normal untuk
+\(n\) besar, apa pun bentuk populasinya \\
+Standard Error (SE) & Simpangan baku distribusi sampling sebuah
 statistik \\
-\textbf{Koreksi Populasi Terhingga} & Faktor \(\sqrt{(N-n)/(N-1)}\) bila
+Koreksi Populasi Terhingga & Faktor \(\sqrt{(N - n)/(N - 1)}\) bila
 sampel lebih dari sekitar 5\% populasi \\
-\textbf{Point Estimate} & Satu nilai yang menaksir parameter \\
-\textbf{Confidence Interval} & Rentang nilai yang masuk akal bagi
-parameter pada tingkat kepercayaan tertentu \\
-\textbf{Tingkat Kepercayaan} & Persentase selang (dari pengulangan
-prosedur) yang memuat parameter \\
-\textbf{Margin of Error} & Nilai kritis × SE; setengah lebar selang \\
-\textbf{Nilai Kritis} & Nilai dari distribusi z atau t yang menentukan
+Point Estimate & Satu nilai yang menaksir parameter \\
+Confidence Interval & Rentang nilai yang masuk akal bagi parameter
+dengan tingkat kepercayaan tertentu \\
+Tingkat Kepercayaan & Persentase selang (dari pengulangan prosedur) yang
+memuat parameter \\
+Margin of Error & Nilai kritis \(\times\) SE; setengah lebar selang \\
+Nilai Kritis & Nilai dari distribusi \(z\) atau \(t\) yang menentukan
 lebar selang \\
-\textbf{Distribusi t} & Distribusi berekor tebal yang dipakai bila
-\(\sigma\) ditaksir dengan \(s\) \\
-\textbf{Derajat Bebas (df)} & Parameter distribusi t; \(n-1\) untuk satu
+Distribusi t & Distribusi berekor tebal yang dipakai bila \(\sigma\)
+ditaksir dengan \(s\) \\
+Derajat Bebas (df) & Parameter distribusi \(t\); \(n - 1\) untuk satu
 mean \\
-\textbf{Bootstrap} & Pengambilan sampel ulang dengan pengembalian dari
-data untuk meniru distribusi sampling \\
+Bootstrap & Pengambilan sampel ulang dengan pengembalian dari data untuk
+meniru distribusi sampling \\
 \end{longtable}
 }
 
@@ -1764,64 +1913,95 @@ data untuk meniru distribusi sampling \\
   bervariasi dari sampel ke sampel; ia adalah fondasi seluruh statistika
   inferensial.
 \item
-  \(\bar{x}\) dan \(\hat{p}\) adalah penaksir \textbf{tak bias} dengan
-  SE masing-masing \(\sigma/\sqrt{n}\) dan \(\sqrt{p(1-p)/n}\).
+  \(\bar{x}\) dan \(\hat{p}\) adalah penaksir tak bias dengan
+  \textbf{SE} masing-masing \(\sigma / \sqrt{n}\) dan
+  \(\sqrt{p(1 - p) / n}\).
 \item
   \textbf{CLT} menjamin distribusi \(\bar{x}\) mendekati normal untuk
   \(n\) cukup besar, apa pun bentuk populasinya; makin menceng populasi,
   makin besar \(n\) yang dibutuhkan.
 \item
-  \textbf{SE bukan SD}: SE mengecil sebanding \(1/\sqrt{n}\) -- presisi
-  dua kali lipat membutuhkan sampel empat kali lipat.
+  \textbf{SE bukan SD}: SE mengecil sebanding \(1 / \sqrt{n}\) ---
+  presisi dua kali lipat membutuhkan sampel empat kali lipat.
 \item
-  \textbf{Selang kepercayaan} = \emph{point estimate} \(\pm\) nilai
-  kritis \(\times\) SE. Gunakan z bila \(\sigma\) diketahui, t bila
-  \(\sigma\) ditaksir. Kepercayaan 95\% adalah sifat prosedur, bukan
-  peluang untuk satu selang.
+  \textbf{Selang kepercayaan}
+  \(= \text{point estimate} \pm \text{nilai kritis} \times \text{SE}\).
+  Gunakan \(z\) bila \(\sigma\) diketahui, \(t\) bila \(\sigma\)
+  ditaksir. Kepercayaan 95\% adalah sifat prosedur, bukan peluang untuk
+  satu selang.
 \item
   \textbf{Ukuran sampel} dapat direncanakan dari \emph{margin of error}
-  yang diinginkan -- tetapi tidak dapat menyembuhkan bias sampling.
+  yang diinginkan --- tetapi tidak dapat menyembuhkan \emph{bias
+  sampling}.
 \end{enumerate}
 
+\begin{quote}
 \textbf{Jembatan ke sesi berikutnya:} Tugas 2 latihan tadi bertanya,
-``jika mesin bekerja benar, seberapa jarang hasil seperti ini?''
-Pertanyaan itulah inti \textbf{uji hipotesis} di Pertemuan 10: \(H_0\),
-\(H_1\), tingkat signifikansi, \emph{p-value}, dan kesalahan Tipe I dan
-II.
+\emph{``jika mesin bekerja benar, seberapa jarang hasil seperti ini?''}
+Pertanyaan itulah inti uji hipotesis di Pertemuan 10: \(H_0\), \(H_1\),
+tingkat signifikansi, \emph{p-value}, dan kesalahan Tipe I dan II.
+\end{quote}
 
-\section{Referensi Pendukung}\label{referensi-pendukung}
+\section{Interpretasi Pemahaman
+Pribadi}\label{interpretasi-pemahaman-pribadi}
 
-Materi ini merangkum topik distribusi sampling dan estimasi
-(\emph{sampling distributions and confidence intervals}) yang umum
-dibahas pada buku teks pengantar statistika bisnis/data science.
-Mahasiswa disarankan melengkapi pemahaman dengan merujuk pada:
-
-\begin{itemize}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  Modul/slide perkuliahan ``Introduction to Statistics (SDT-1102)'' --
-  Pertemuan 9: Sampling Distribution dan Estimasi.
+  Data individu di populasi dan di satu sampel bentuknya bisa miring
+  atau tidak beraturan, sedangkan distribusi sampling adalah sebaran
+  nilai rata-rata (\(\bar{x}\)) jika pengambilan sampel dilakukan
+  berkali-kali.
 \item
-  Buku teks pengantar statistika pada bab \emph{Sampling Distributions}
-  dan \emph{Confidence Interval Estimation}.
+  Melalui Central Limit Theorem (CLT), sebaran nilai rata-rata sampel
+  akan cenderung membentuk kurva lonceng (normal) apabila ukuran
+  sampelnya cukup besar (umumnya \(n \ge 30\)), meskipun bentuk data
+  aslinya menceng.
 \item
-  Efron, B., \& Tibshirani, R. J. (1993). \emph{An Introduction to the
-  Bootstrap.} Chapman \& Hall.
+  Standard Deviation (SD) mengukur keragaman data antarindividu yang
+  nilainya relatif tetap walau sampel ditambah, sedangkan Standard Error
+  (SE) mengukur ketepatan rata-rata sampel terhadap populasi yang
+  nilainya mengecil seiring bertambahnya sampel (\(1/\sqrt{n}\)).
 \item
-  Dokumentasi resmi R: \texttt{?pnorm}, \texttt{?qnorm}, \texttt{?qt},
-  \texttt{?t.test}, \texttt{?replicate} (dapat diakses langsung di
-  R/RStudio).
-\end{itemize}
+  Karena SE berbanding terbalik dengan akar ukuran sampel, memperkecil
+  tingkat melesetnya tebakan menjadi setengah kali lipat membutuhkan
+  jumlah sampel empat kali lebih banyak.
+\item
+  Untuk variabel kategorik biner seperti ya atau tidak, distribusi
+  proporsi sampel (\(\hat{p}\)) dapat didekati dengan kurva normal
+  apabila syarat kecukupan sampel \(np \ge 10\) dan \(n(1-p) \ge 10\)
+  terpenuhi.
+\item
+  Menebak parameter populasi dengan satu angka tunggal (point estimate)
+  rentan meleset sehingga lebih aman memakai rentang toleransi berupa
+  Confidence Interval (selang kepercayaan).
+\item
+  Perhitungan Confidence Interval untuk rata-rata memakai distribusi
+  \(z\) jika simpangan baku populasi (\(\sigma\)) diketahui, dan memakai
+  distribusi \(t\) jika \(\sigma\) tidak diketahui sehingga harus
+  ditaksir dari sampel (\(s\)).
+\item
+  Tingkat kepercayaan 95\% bermakna sekitar 95\% rentang yang terbentuk
+  dari pengulangan prosedur survei yang sama akan memuat nilai populasi
+  yang asli, bukan berarti 95\% individu berada di rentang angka
+  tersebut.
+\item
+  Lebar selang kepercayaan akan melebar jika tingkat kepercayaan
+  dinaikkan atau data makin beragam, dan akan menyempit jika ukuran
+  sampel diperbesar.
+\item
+  Ukuran sampel minimum dapat direncanakan di awal berdasarkan margin of
+  error yang diinginkan dengan pembulatan ke atas, namun sampel sebesar
+  apa pun tidak bisa memperbaiki metode pengambilan data yang sejak awal
+  sudah bias.
+\end{enumerate}
 
 \bookmarksetup{startatroot}
 
-\chapter{Hypothesis\_Testing}\label{hypothesis_testing}
+\chapter{Hypothesis Testing}\label{hypothesis-testing}
 
-\setcounter{section}{1}
-
-\bookmarksetup{startatroot}
-
-\chapter{Logika Uji Hipotesis}\label{logika-uji-hipotesis}
+\section{Logika Uji Hipotesis}\label{logika-uji-hipotesis}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -1843,14 +2023,14 @@ Bukti di persidangan & Data sampel dan statistik uji \\
 Standar ``tanpa keraguan yang wajar'' & Tingkat signifikansi
 \(\alpha\) \\
 Putusan bersalah & Tolak \(H_0\) \\
-Putusan tidak terbukti bersalah & Gagal menolak \(H_0\) (bukan
+Putusan tidak terbukti bersalah & Gagal menolak \(H_0\) (\textbf{bukan}
 ``menerima \(H_0\)'') \\
 Menghukum orang tak bersalah & Kesalahan Tipe I \\
 Membebaskan orang bersalah & Kesalahan Tipe II \\
 \end{longtable}
 }
 
-\section{Ilustrasi: Apakah Mesin Pengisi Masih
+\subsection{Ilustrasi: Apakah Mesin Pengisi Masih
 Tepat?}\label{ilustrasi-apakah-mesin-pengisi-masih-tepat}
 
 Melanjutkan latihan Pertemuan 9: mesin kopi bubuk seharusnya mengisi
@@ -1866,10 +2046,8 @@ Jika mesin benar (\(\mu = 250\)), maka menurut CLT
 \begin{Highlighting}[]
 \NormalTok{mu0 }\OtherTok{\textless{}{-}} \DecValTok{250}\NormalTok{; sigma }\OtherTok{\textless{}{-}} \DecValTok{6}\NormalTok{; n }\OtherTok{\textless{}{-}} \DecValTok{36}\NormalTok{; xbar }\OtherTok{\textless{}{-}} \FloatTok{247.6}
 \NormalTok{se }\OtherTok{\textless{}{-}}\NormalTok{ sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(n)}
-
 \FunctionTok{set.seed}\NormalTok{(}\DecValTok{10}\NormalTok{)}
 \NormalTok{xbar\_jika\_H0 }\OtherTok{\textless{}{-}} \FunctionTok{replicate}\NormalTok{(}\DecValTok{100000}\NormalTok{, }\FunctionTok{mean}\NormalTok{(}\FunctionTok{rnorm}\NormalTok{(n, mu0, sigma)))}
-
 \FunctionTok{hist}\NormalTok{(xbar\_jika\_H0, }\AttributeTok{breaks =} \DecValTok{60}\NormalTok{, }\AttributeTok{col =} \StringTok{"\#c6dbef"}\NormalTok{, }\AttributeTok{border =} \StringTok{"white"}\NormalTok{, }\AttributeTok{freq =} \ConstantTok{FALSE}\NormalTok{,}
      \AttributeTok{main =} \StringTok{"Distribusi x{-}bar JIKA mesin bekerja benar (mu = 250)"}\NormalTok{,}
      \AttributeTok{xlab =} \StringTok{"Rata{-}rata 36 kemasan (gram)"}\NormalTok{)}
@@ -1877,13 +2055,21 @@ Jika mesin benar (\(\mu = 250\)), maka menurut CLT
 \end{Highlighting}
 \end{Shaded}
 
-\begin{center}
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/2_Hypothesis_Testing_files/figure-pdf/ilustrasi-mesin-1.pdf}}
-\end{center}
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-2_files/figure-pdf/fig-ilustrasi-1.pdf}}
+
+}
+
+\caption{\label{fig-ilustrasi}Distribusi rata-rata sampel jika H0 benar}
+
+\end{figure}%
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\FunctionTok{mean}\NormalTok{(}\FunctionTok{abs}\NormalTok{(xbar\_jika\_H0 }\SpecialCharTok{{-}}\NormalTok{ mu0) }\SpecialCharTok{\textgreater{}=} \FunctionTok{abs}\NormalTok{(xbar }\SpecialCharTok{{-}}\NormalTok{ mu0))   }\CommentTok{\# seberapa sering selisih sebesar ini terjadi}
+\FunctionTok{mean}\NormalTok{(}\FunctionTok{abs}\NormalTok{(xbar\_jika\_H0 }\SpecialCharTok{{-}}\NormalTok{ mu0) }\SpecialCharTok{\textgreater{}=} \FunctionTok{abs}\NormalTok{(xbar }\SpecialCharTok{{-}}\NormalTok{ mu0))  }\CommentTok{\# seberapa sering selisih sebesar ini terjadi}
 \end{Highlighting}
 \end{Shaded}
 
@@ -1892,17 +2078,13 @@ Jika mesin benar (\(\mu = 250\)), maka menurut CLT
 \end{verbatim}
 
 Jika mesin benar, rata-rata yang meleset \textbf{2,4 gram atau lebih}
-(ke arah mana pun) hanya terjadi sekitar 1.6\% dari waktu. Angka inilah
-yang disebut \textbf{\emph{p-value}}. Karena sangat jarang, kita punya
-alasan kuat untuk meragukan bahwa mesin bekerja benar.
+(ke arah mana pun) hanya terjadi sekitar \textbf{1.6\%} dari waktu.
+Angka inilah yang disebut \textbf{\emph{p-value}}. Karena sangat jarang,
+kita punya alasan kuat untuk meragukan bahwa mesin bekerja benar.
 
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+\section{Merumuskan Hipotesis}\label{merumuskan-hipotesis}
 
-\bookmarksetup{startatroot}
-
-\chapter{Merumuskan Hipotesis}\label{merumuskan-hipotesis}
-
-\section{Hipotesis Nol dan
+\subsection{Hipotesis Nol dan
 Alternatif}\label{hipotesis-nol-dan-alternatif}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -1921,12 +2103,12 @@ Hipotesis Alternatif (\(H_1\) atau \(H_a\))
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Isi & ``Tidak ada efek, perbedaan, atau perubahan''; status quo & Klaim
-yang ingin dibuktikan peneliti \\
-Tanda & Selalu memuat \textbf{kesamaan}: \(=\), \(\leq\), atau \(\geq\)
-& \(\neq\), \(>\), atau \(<\) \\
-Posisi dalam uji & Diasumsikan benar selama perhitungan & Diterima hanya
-jika bukti kuat \\
+\textbf{Isi} & ``Tidak ada efek, perbedaan, atau perubahan''; status quo
+& Klaim yang ingin dibuktikan peneliti \\
+\textbf{Tanda} & Selalu memuat \textbf{kesamaan}: \(=\), \(\le\), atau
+\(\ge\) & \(\ne\), \(>\), atau \(<\) \\
+\textbf{Posisi dalam uji} & Diasumsikan benar selama perhitungan &
+Diterima hanya jika bukti kuat \\
 \end{longtable}
 }
 
@@ -1935,7 +2117,7 @@ jika bukti kuat \\
 statistik sampel. Menulis ``\(H_0: \bar{x} = 250\)'' adalah keliru,
 karena \(\bar{x}\) sudah kita ketahui.
 
-\section{Tiga Bentuk Hipotesis}\label{tiga-bentuk-hipotesis}
+\subsection{Tiga Bentuk Hipotesis}\label{tiga-bentuk-hipotesis}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -1960,16 +2142,16 @@ Contoh pertanyaan
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Dua arah & \(\mu = \mu_0\) & \(\mu \neq \mu_0\) & Kedua ekor & ``Apakah
+Dua arah & \(\mu = \mu_0\) & \(\mu \ne \mu_0\) & Kedua ekor & ``Apakah
 rata-rata pengisian berbeda dari 250 g?'' \\
-Satu arah kanan & \(\mu \leq \mu_0\) & \(\mu > \mu_0\) & Ekor kanan &
+Satu arah kanan & \(\mu \le \mu_0\) & \(\mu > \mu_0\) & Ekor kanan &
 ``Apakah rata-rata TSS melebihi baku mutu?'' \\
-Satu arah kiri & \(\mu \geq \mu_0\) & \(\mu < \mu_0\) & Ekor kiri &
+Satu arah kiri & \(\mu \ge \mu_0\) & \(\mu < \mu_0\) & Ekor kiri &
 ``Apakah umur baterai kurang dari klaim 20 jam?'' \\
 \end{longtable}
 }
 
-\section{Menerjemahkan Kalimat Menjadi
+\subsection{Menerjemahkan Kalimat Menjadi
 Hipotesis}\label{menerjemahkan-kalimat-menjadi-hipotesis}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -1980,41 +2162,38 @@ Kata kunci dalam klaim & Tanda di \(H_1\) \\
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-berbeda, berubah, tidak sama & \(\neq\) \\
+berbeda, berubah, tidak sama & \(\ne\) \\
 lebih dari, meningkat, melebihi, lebih baik & \(>\) \\
 kurang dari, menurun, lebih rendah, lebih cepat (waktu) & \(<\) \\
 \end{longtable}
 }
 
-\begin{quote}
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-warning-color!10!white, colframe=quarto-callout-warning-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Peringatan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
 \textbf{Tentukan arah sebelum melihat data.} Memilih uji satu arah
-\emph{setelah} melihat arah selisih pada data adalah kecurangan:
-\emph{p-value} menjadi separuhnya secara tidak sah. Jika ragu, gunakan
-uji dua arah.
-\end{quote}
+setelah melihat arah selisih pada data adalah kecurangan: \emph{p-value}
+menjadi separuhnya secara tidak sah. Jika ragu, gunakan uji dua arah.
 
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+\end{tcolorbox}
 
-\bookmarksetup{startatroot}
+\section{Komponen Uji Hipotesis}\label{komponen-uji-hipotesis}
 
-\chapter{Komponen Uji Hipotesis}\label{komponen-uji-hipotesis}
-
-\section{\texorpdfstring{Tingkat Signifikansi
+\subsection{\texorpdfstring{Tingkat Signifikansi
 (\(\alpha\))}{Tingkat Signifikansi (\textbackslash alpha)}}\label{tingkat-signifikansi-alpha}
 
-\(\alpha\) adalah \textbf{batas peluang kesalahan Tipe I} yang bersedia
-kita tanggung -- peluang menolak \(H_0\) padahal \(H_0\) benar. Nilai
-yang umum: 0,05; 0,01; atau 0,10. \(\alpha\) \textbf{ditetapkan sebelum
-data dianalisis}, berdasarkan seberapa mahal akibat kesalahan Tipe I.
+\(\alpha\) adalah batas peluang kesalahan Tipe I yang bersedia kita
+tanggung -- peluang menolak \(H_0\) padahal \(H_0\) benar. Nilai yang
+umum: 0,05; 0,01; atau 0,10. \(\alpha\) \textbf{ditetapkan sebelum data
+dianalisis}, berdasarkan seberapa mahal akibat kesalahan Tipe I.
 
-\section{Statistik Uji}\label{statistik-uji}
+\subsection{Statistik Uji}\label{statistik-uji}
 
 Statistik uji mengukur seberapa jauh estimasi sampel dari nilai \(H_0\),
 dalam satuan \emph{standard error}:
 
 \[
 \text{statistik uji} = \frac{\text{estimasi} - \text{nilai di } H_0}{SE}
-\qquad\qquad
+\qquad
 z = \frac{\bar{x} - \mu_0}{\sigma/\sqrt{n}}
 \]
 
@@ -2029,15 +2208,14 @@ z = \frac{\bar{x} - \mu_0}{\sigma/\sqrt{n}}
 [1] -2.4
 \end{verbatim}
 
-Rata-rata sampel berada 2.4 \emph{standard error} di bawah nilai yang
+Rata-rata sampel berada \textbf{2.4 standard error} di bawah nilai yang
 diklaim.
 
-\section{Nilai Kritis dan Daerah
+\subsection{Nilai Kritis dan Daerah
 Penolakan}\label{nilai-kritis-dan-daerah-penolakan}
 
-\textbf{Nilai kritis} adalah batas yang memisahkan daerah ``tidak
-mengejutkan'' dan \textbf{daerah penolakan}, ditentukan oleh \(\alpha\)
-dan arah uji.
+Nilai kritis adalah batas yang memisahkan daerah ``tidak mengejutkan''
+dan daerah penolakan, ditentukan oleh \(\alpha\) dan arah uji.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -2059,39 +2237,44 @@ dan arah uji.
 \NormalTok{  arsir }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(a, b) }\FunctionTok{polygon}\NormalTok{(}\FunctionTok{c}\NormalTok{(a, }\FunctionTok{seq}\NormalTok{(a, b, }\AttributeTok{length.out =} \DecValTok{100}\NormalTok{), b),}
                                   \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\FunctionTok{dnorm}\NormalTok{(}\FunctionTok{seq}\NormalTok{(a, b, }\AttributeTok{length.out =} \DecValTok{100}\NormalTok{)), }\DecValTok{0}\NormalTok{),}
                                   \AttributeTok{col =} \FunctionTok{rgb}\NormalTok{(}\FloatTok{0.8}\NormalTok{, }\FloatTok{0.2}\NormalTok{, }\FloatTok{0.2}\NormalTok{, }\FloatTok{0.5}\NormalTok{), }\AttributeTok{border =} \ConstantTok{NA}\NormalTok{)}
-  \ControlFlowTok{if}\NormalTok{ (arah }\SpecialCharTok{==} \StringTok{"dua"}\NormalTok{)   \{ k }\OtherTok{\textless{}{-}} \FunctionTok{qnorm}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ alpha }\SpecialCharTok{/} \DecValTok{2}\NormalTok{); }\FunctionTok{arsir}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{4}\NormalTok{, }\SpecialCharTok{{-}}\NormalTok{k); }\FunctionTok{arsir}\NormalTok{(k, }\DecValTok{4}\NormalTok{) \}}
-  \ControlFlowTok{if}\NormalTok{ (arah }\SpecialCharTok{==} \StringTok{"kanan"}\NormalTok{) \{ k }\OtherTok{\textless{}{-}} \FunctionTok{qnorm}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ alpha); }\FunctionTok{arsir}\NormalTok{(k, }\DecValTok{4}\NormalTok{) \}}
-  \ControlFlowTok{if}\NormalTok{ (arah }\SpecialCharTok{==} \StringTok{"kiri"}\NormalTok{)  \{ k }\OtherTok{\textless{}{-}} \FunctionTok{qnorm}\NormalTok{(alpha); }\FunctionTok{arsir}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{4}\NormalTok{, k) \}}
+  \ControlFlowTok{if}\NormalTok{ (arah }\SpecialCharTok{==} \StringTok{"dua"}\NormalTok{)    \{ k }\OtherTok{\textless{}{-}} \FunctionTok{qnorm}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ alpha }\SpecialCharTok{/} \DecValTok{2}\NormalTok{); }\FunctionTok{arsir}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{4}\NormalTok{, }\SpecialCharTok{{-}}\NormalTok{k); }\FunctionTok{arsir}\NormalTok{(k, }\DecValTok{4}\NormalTok{) \}}
+  \ControlFlowTok{if}\NormalTok{ (arah }\SpecialCharTok{==} \StringTok{"kanan"}\NormalTok{)  \{ k }\OtherTok{\textless{}{-}} \FunctionTok{qnorm}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ alpha); }\FunctionTok{arsir}\NormalTok{(k, }\DecValTok{4}\NormalTok{) \}}
+  \ControlFlowTok{if}\NormalTok{ (arah }\SpecialCharTok{==} \StringTok{"kiri"}\NormalTok{)   \{ k }\OtherTok{\textless{}{-}} \FunctionTok{qnorm}\NormalTok{(alpha); }\FunctionTok{arsir}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{4}\NormalTok{, k) \}}
 \NormalTok{\}}
-
 \FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{3}\NormalTok{))}
-\FunctionTok{gambar\_daerah}\NormalTok{(}\StringTok{"dua"}\NormalTok{,   }\StringTok{"Dua arah (1,96)"}\NormalTok{)}
+\FunctionTok{gambar\_daerah}\NormalTok{(}\StringTok{"dua"}\NormalTok{, }\StringTok{"Dua arah (1,96)"}\NormalTok{)}
 \FunctionTok{gambar\_daerah}\NormalTok{(}\StringTok{"kanan"}\NormalTok{, }\StringTok{"Kanan (1,645)"}\NormalTok{)}
-\FunctionTok{gambar\_daerah}\NormalTok{(}\StringTok{"kiri"}\NormalTok{,  }\StringTok{"Kiri ({-}1,645)"}\NormalTok{)}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{center}
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/2_Hypothesis_Testing_files/figure-pdf/daerah-penolakan-1.pdf}}
-\end{center}
-
-\begin{Shaded}
-\begin{Highlighting}[]
+\FunctionTok{gambar\_daerah}\NormalTok{(}\StringTok{"kiri"}\NormalTok{, }\StringTok{"Kiri ({-}1,645)"}\NormalTok{)}
 \FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{))}
 \end{Highlighting}
 \end{Shaded}
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-2_files/figure-pdf/fig-daerah-penolakan-1.pdf}}
+
+}
+
+\caption{\label{fig-daerah-penolakan}Daerah penolakan uji dua arah,
+kanan, dan kiri}
+
+\end{figure}%
 
 Daerah merah adalah \textbf{daerah penolakan}, luasnya
 \(\alpha = 0{,}05\). Pada uji dua arah, \(\alpha\) dibagi dua ke kedua
 ekor.
 
-\section{P-Value}\label{p-value}
+\subsection{P-Value}\label{p-value}
 
-\begin{quote}
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-important-color!10!white, colframe=quarto-callout-important-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Penting}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
 \textbf{\emph{P-value}} adalah peluang memperoleh statistik uji
 \textbf{seekstrem atau lebih ekstrem} daripada yang teramati,
 \textbf{dengan asumsi \(H_0\) benar}.
-\end{quote}
+
+\end{tcolorbox}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}ll@{}}
@@ -2101,9 +2284,9 @@ Arah uji & \emph{P-value} \\
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Dua arah & \(2 \times P(Z \geq \lvert z \rvert)\) \\
-Kanan & \(P(Z \geq z)\) \\
-Kiri & \(P(Z \leq z)\) \\
+Dua arah & \(2 \times P(Z \ge \lvert z \rvert)\) \\
+Kanan & \(P(Z \ge z)\) \\
+Kiri & \(P(Z \le z)\) \\
 \end{longtable}
 }
 
@@ -2125,19 +2308,26 @@ Kiri & \(P(Z \leq z)\) \\
      \AttributeTok{main =} \FunctionTok{paste0}\NormalTok{(}\StringTok{"P{-}value dua arah = luas kedua ekor = "}\NormalTok{, }\FunctionTok{round}\NormalTok{(p\_dua, }\DecValTok{4}\NormalTok{)))}
 \ControlFlowTok{for}\NormalTok{ (bts }\ControlFlowTok{in} \FunctionTok{list}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{4}\NormalTok{, }\SpecialCharTok{{-}}\FunctionTok{abs}\NormalTok{(z\_hitung)), }\FunctionTok{c}\NormalTok{(}\FunctionTok{abs}\NormalTok{(z\_hitung), }\DecValTok{4}\NormalTok{))) \{}
 \NormalTok{  xs }\OtherTok{\textless{}{-}} \FunctionTok{seq}\NormalTok{(bts[}\DecValTok{1}\NormalTok{], bts[}\DecValTok{2}\NormalTok{], }\AttributeTok{length.out =} \DecValTok{100}\NormalTok{)}
-  \FunctionTok{polygon}\NormalTok{(}\FunctionTok{c}\NormalTok{(bts[}\DecValTok{1}\NormalTok{], xs, bts[}\DecValTok{2}\NormalTok{]), }\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\FunctionTok{dnorm}\NormalTok{(xs), }\DecValTok{0}\NormalTok{),}
-          \AttributeTok{col =} \FunctionTok{rgb}\NormalTok{(}\FloatTok{0.2}\NormalTok{, }\FloatTok{0.4}\NormalTok{, }\FloatTok{0.8}\NormalTok{, }\FloatTok{0.5}\NormalTok{), }\AttributeTok{border =} \ConstantTok{NA}\NormalTok{)}
+  \FunctionTok{polygon}\NormalTok{(}\FunctionTok{c}\NormalTok{(bts[}\DecValTok{1}\NormalTok{], xs, bts[}\DecValTok{2}\NormalTok{]), }\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\FunctionTok{dnorm}\NormalTok{(xs), }\DecValTok{0}\NormalTok{), }\AttributeTok{col =} \FunctionTok{rgb}\NormalTok{(}\FloatTok{0.2}\NormalTok{, }\FloatTok{0.4}\NormalTok{, }\FloatTok{0.8}\NormalTok{, }\FloatTok{0.5}\NormalTok{), }\AttributeTok{border =} \ConstantTok{NA}\NormalTok{)}
 \NormalTok{\}}
 \FunctionTok{abline}\NormalTok{(}\AttributeTok{v =} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\FloatTok{1.96}\NormalTok{, }\FloatTok{1.96}\NormalTok{), }\AttributeTok{lty =} \DecValTok{2}\NormalTok{, }\AttributeTok{col =} \StringTok{"firebrick"}\NormalTok{)}
-\FunctionTok{text}\NormalTok{(z\_hitung, }\FloatTok{0.12}\NormalTok{, }\AttributeTok{labels =} \FunctionTok{paste0}\NormalTok{(}\StringTok{"z = "}\NormalTok{, }\FunctionTok{round}\NormalTok{(z\_hitung, }\DecValTok{2}\NormalTok{)), }\AttributeTok{pos =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{text}\NormalTok{(z\_hitung, }\FloatTok{0.05}\NormalTok{, }\AttributeTok{labels =} \FunctionTok{paste0}\NormalTok{(}\StringTok{"z = "}\NormalTok{, }\FunctionTok{round}\NormalTok{(z\_hitung, }\DecValTok{2}\NormalTok{)), }\AttributeTok{pos =} \DecValTok{3}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
-\begin{center}
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/2_Hypothesis_Testing_files/figure-pdf/plot-p-value-1.pdf}}
-\end{center}
+\begin{figure}[H]
 
-\section{Keputusan: Dua Pendekatan yang
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-2_files/figure-pdf/fig-pvalue-1.pdf}}
+
+}
+
+\caption{\label{fig-pvalue}P-value dua arah sebagai luas kedua ekor}
+
+\end{figure}%
+
+\subsection{Keputusan: Dua Pendekatan yang
 Setara}\label{keputusan-dua-pendekatan-yang-setara}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -2159,8 +2349,8 @@ Contoh mesin kopi
 \endlastfoot
 \textbf{Nilai kritis} & Statistik uji jatuh di daerah penolakan &
 \(\lvert z \rvert = 2{,}4 > 1{,}96 \Rightarrow\) tolak \\
-\textbf{\emph{P-value}} & \emph{p-value} \(\leq \alpha\) &
-\(0{,}0164 \leq 0{,}05 \Rightarrow\) tolak \\
+\textbf{\emph{P-value}} & \emph{p-value} \(\le \alpha\) &
+\(0{,}0164 \le 0{,}05 \Rightarrow\) tolak \\
 \end{longtable}
 }
 
@@ -2177,31 +2367,29 @@ kuat} buktinya, bukan sekadar lolos atau tidak.
 \bottomrule\noalign{}
 \endlastfoot
 \(> 0{,}10\) & Lemah/tidak ada \\
-0,05--0,10 & Lemah--sedang \\
-0,01--0,05 & Cukup kuat \\
+\(0{,}05\)--\(0{,}10\) & Lemah--sedang \\
+\(0{,}01\)--\(0{,}05\) & Cukup kuat \\
 \(< 0{,}01\) & Sangat kuat \\
 \end{longtable}
 }
 
-\begin{quote}
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
 \textbf{``Gagal menolak \(H_0\)'' tidak sama dengan ``\(H_0\) benar''.}
 Sama seperti ``tidak terbukti bersalah'' tidak berarti ``terbukti tidak
 bersalah''. Bisa jadi efeknya memang ada tetapi sampel kita terlalu
 kecil untuk mendeteksinya.
-\end{quote}
 
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+\end{tcolorbox}
 
-\bookmarksetup{startatroot}
-
-\chapter{Prosedur Lima Langkah}\label{prosedur-lima-langkah}
+\subsection{Prosedur Lima Langkah}\label{prosedur-lima-langkah}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+  >{\centering\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5714}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4286}}@{}}
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
+\begin{minipage}[b]{\linewidth}\centering
 Langkah
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Isi
@@ -2227,28 +2415,22 @@ dapat dipakai ulang.
 \NormalTok{uji\_z }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(xbar, mu0, sigma, n, }\AttributeTok{arah =} \FunctionTok{c}\NormalTok{(}\StringTok{"dua"}\NormalTok{, }\StringTok{"kanan"}\NormalTok{, }\StringTok{"kiri"}\NormalTok{), }\AttributeTok{alpha =} \FloatTok{0.05}\NormalTok{) \{}
 \NormalTok{  arah }\OtherTok{\textless{}{-}} \FunctionTok{match.arg}\NormalTok{(arah)}
 \NormalTok{  z }\OtherTok{\textless{}{-}}\NormalTok{ (xbar }\SpecialCharTok{{-}}\NormalTok{ mu0) }\SpecialCharTok{/}\NormalTok{ (sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(n))}
-\NormalTok{  p }\OtherTok{\textless{}{-}} \ControlFlowTok{switch}\NormalTok{(arah,}
-              \AttributeTok{dua   =} \DecValTok{2} \SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(}\FunctionTok{abs}\NormalTok{(z))),}
-              \AttributeTok{kanan =} \DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(z),}
-              \AttributeTok{kiri  =} \FunctionTok{pnorm}\NormalTok{(z))}
-\NormalTok{  kritis }\OtherTok{\textless{}{-}} \ControlFlowTok{switch}\NormalTok{(arah,}
-                   \AttributeTok{dua   =} \FunctionTok{qnorm}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ alpha }\SpecialCharTok{/} \DecValTok{2}\NormalTok{),}
-                   \AttributeTok{kanan =} \FunctionTok{qnorm}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ alpha),}
-                   \AttributeTok{kiri  =} \FunctionTok{qnorm}\NormalTok{(alpha))}
+\NormalTok{  p }\OtherTok{\textless{}{-}} \ControlFlowTok{switch}\NormalTok{(arah, }\AttributeTok{dua =} \DecValTok{2} \SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(}\FunctionTok{abs}\NormalTok{(z))), }\AttributeTok{kanan =} \DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(z), }\AttributeTok{kiri =} \FunctionTok{pnorm}\NormalTok{(z))}
+\NormalTok{  kritis }\OtherTok{\textless{}{-}} \ControlFlowTok{switch}\NormalTok{(arah, }\AttributeTok{dua =} \FunctionTok{qnorm}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ alpha }\SpecialCharTok{/} \DecValTok{2}\NormalTok{), }\AttributeTok{kanan =} \FunctionTok{qnorm}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ alpha), }\AttributeTok{kiri =} \FunctionTok{qnorm}\NormalTok{(alpha))}
   \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{z =} \FunctionTok{round}\NormalTok{(z, }\DecValTok{4}\NormalTok{), }\AttributeTok{z\_kritis =} \FunctionTok{round}\NormalTok{(kritis, }\DecValTok{4}\NormalTok{), }\AttributeTok{p\_value =} \FunctionTok{signif}\NormalTok{(p, }\DecValTok{4}\NormalTok{),}
              \AttributeTok{keputusan =} \FunctionTok{ifelse}\NormalTok{(p }\SpecialCharTok{\textless{}=}\NormalTok{ alpha, }\StringTok{"Tolak H0"}\NormalTok{, }\StringTok{"Gagal menolak H0"}\NormalTok{))}
 \NormalTok{\}}
 \end{Highlighting}
 \end{Shaded}
 
-\section{Contoh 1 (Dua Arah): Mesin Pengisi
+\subsection{Contoh 1 (Dua Arah): Mesin Pengisi
 Kopi}\label{contoh-1-dua-arah-mesin-pengisi-kopi}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \(H_0: \mu = 250\) gram (mesin tepat); \(H_1: \mu \neq 250\) gram
+  \(H_0: \mu = 250\) gram (mesin tepat); \(H_1: \mu \ne 250\) gram
   (mesin perlu dikalibrasi).
 \item
   \(\alpha = 0{,}05\).
@@ -2278,11 +2460,11 @@ Kopi}\label{contoh-1-dua-arah-mesin-pengisi-kopi}
 \item
   \textbf{Kesimpulan:} pada taraf signifikansi 5\%, terdapat bukti yang
   cukup bahwa rata-rata pengisian mesin berbeda dari 250 gram (data
-  menunjukkan cenderung \textbf{kurang}). Mesin sebaiknya diperiksa dan
+  menunjukkan cenderung kurang). Mesin sebaiknya diperiksa dan
   dikalibrasi.
 \end{enumerate}
 
-\section{Contoh 2 (Satu Arah Kanan): Klaim Waktu
+\subsection{Contoh 2 (Satu Arah Kanan): Klaim Waktu
 Pengiriman}\label{contoh-2-satu-arah-kanan-klaim-waktu-pengiriman}
 
 Sebuah layanan logistik mengklaim rata-rata waktu pengirimannya
@@ -2294,7 +2476,7 @@ pengiriman menghasilkan \(\bar{x} = 50{,}1\) jam.
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \(H_0: \mu \leq 48\) (klaim benar); \(H_1: \mu > 48\) (klaim tidak
+  \(H_0: \mu \le 48\) (klaim benar); \(H_1: \mu > 48\) (klaim tidak
   benar -- lebih lama).
 \item
   \(\alpha = 0{,}05\).
@@ -2302,8 +2484,7 @@ pengiriman menghasilkan \(\bar{x} = 50{,}1\) jam.
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{contoh2 }\OtherTok{\textless{}{-}} \FunctionTok{uji\_z}\NormalTok{(}\AttributeTok{xbar =} \FloatTok{50.1}\NormalTok{, }\AttributeTok{mu0 =} \DecValTok{48}\NormalTok{, }\AttributeTok{sigma =} \DecValTok{10}\NormalTok{, }\AttributeTok{n =} \DecValTok{50}\NormalTok{, }\AttributeTok{arah =} \StringTok{"kanan"}\NormalTok{)}
-\NormalTok{contoh2}
+\FunctionTok{uji\_z}\NormalTok{(}\AttributeTok{xbar =} \FloatTok{50.1}\NormalTok{, }\AttributeTok{mu0 =} \DecValTok{48}\NormalTok{, }\AttributeTok{sigma =} \DecValTok{10}\NormalTok{, }\AttributeTok{n =} \DecValTok{50}\NormalTok{, }\AttributeTok{arah =} \StringTok{"kanan"}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
@@ -2312,29 +2493,22 @@ pengiriman menghasilkan \(\bar{x} = 50{,}1\) jam.
 1 1.4849   1.6449 0.06878 Gagal menolak H0
 \end{verbatim}
 
-\textbf{Kesimpulan:} \emph{p-value} \(\approx\) 0.069 \(> 0{,}05\),
+\textbf{Kesimpulan:} \emph{p-value} \(\approx 0{,}069 > 0{,}05\),
 sehingga \textbf{gagal menolak \(H_0\)}. Pada taraf 5\%, bukti belum
 cukup untuk menyatakan rata-rata waktu pengiriman melebihi 48 jam. Ini
 \textbf{tidak} membuktikan klaim perusahaan benar; dengan \emph{p-value}
 0,07, ada indikasi lemah yang layak ditindaklanjuti dengan sampel lebih
 besar.
 
-\begin{quote}
-\textbf{Perhatikan:} jika asosiasi konsumen memakai uji dua arah,
-\emph{p-value}-nya menjadi dua kali lipat (sekitar 0.14). Arah uji harus
+Perhatikan: jika asosiasi konsumen memakai uji dua arah,
+\emph{p-value}-nya menjadi dua kali lipat (sekitar 0,14). Arah uji harus
 ditentukan dari pertanyaan penelitian \textbf{sebelum} melihat data.
-\end{quote}
 
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
-
-\bookmarksetup{startatroot}
-
-\chapter{Hubungan Uji Dua Arah dan Selang
+\section{Hubungan Uji Dua Arah dan Selang
 Kepercayaan}\label{hubungan-uji-dua-arah-dan-selang-kepercayaan}
 
 Uji dua arah dengan taraf \(\alpha\) setara dengan memeriksa apakah
-\(\mu_0\) berada di dalam selang kepercayaan
-\((1-\alpha) \times 100\%\):
+\(\mu_0\) berada di dalam selang kepercayaan \((1-\alpha)\times 100\%\):
 
 \begin{itemize}
 \tightlist
@@ -2367,18 +2541,15 @@ Uji dua arah dengan taraf \(\alpha\) setara dengan memeriksa apakah
 \end{verbatim}
 
 Selang kepercayaan lebih informatif: selain keputusan, ia menunjukkan
-\textbf{rentang nilai \(\mu\) yang masuk akal} -- di sini rata-rata
-pengisian kemungkinan antara 245.6 dan 249.6 gram, sehingga
-kekurangannya kemungkinan antara 0.4 dan 4.4 gram per kemasan.
+rentang nilai \(\mu\) yang masuk akal -- di sini rata-rata pengisian
+kemungkinan antara \textbf{245.6} dan \textbf{249.6} gram, sehingga
+kekurangannya kemungkinan antara \textbf{0.4} dan \textbf{4.4} gram per
+kemasan.
 
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
-
-\bookmarksetup{startatroot}
-
-\chapter{Kesalahan Tipe I, Tipe II, dan
+\section{Kesalahan Tipe I, Tipe II, dan
 Power}\label{kesalahan-tipe-i-tipe-ii-dan-power}
 
-\section{Tabel Keputusan}\label{tabel-keputusan}
+\subsection{Tabel Keputusan}\label{tabel-keputusan}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -2396,12 +2567,12 @@ Power}\label{kesalahan-tipe-i-tipe-ii-dan-power}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\textbf{Tolak \(H_0\)} & \textbf{Kesalahan Tipe I} (\emph{false
-positive}), peluang \(= \alpha\) & Keputusan benar, peluang =
-\textbf{power} \(= 1 - \beta\) \\
-\textbf{Gagal menolak \(H_0\)} & Keputusan benar, peluang
-\(= 1 - \alpha\) & \textbf{Kesalahan Tipe II} (\emph{false negative}),
-peluang \(= \beta\) \\
+\textbf{Tolak \(H_0\)} & Kesalahan \textbf{Tipe I} (\emph{false
+positive}), peluang \(= \alpha\) & Keputusan benar, peluang \(=\)
+\textbf{power} \(= 1-\beta\) \\
+\textbf{Gagal menolak \(H_0\)} & Keputusan benar, peluang \(= 1-\alpha\)
+& Kesalahan \textbf{Tipe II} (\emph{false negative}), peluang
+\(= \beta\) \\
 \end{longtable}
 }
 
@@ -2435,7 +2606,7 @@ lebih baik \\
 \end{longtable}
 }
 
-\section{\texorpdfstring{Simulasi: Kesalahan Tipe I Terjadi Sekitar
+\subsection{\texorpdfstring{Simulasi: Kesalahan Tipe I Terjadi Sekitar
 \(\alpha\) dari
 Waktu}{Simulasi: Kesalahan Tipe I Terjadi Sekitar \textbackslash alpha dari Waktu}}\label{simulasi-kesalahan-tipe-i-terjadi-sekitar-alpha-dari-waktu}
 
@@ -2461,21 +2632,28 @@ sampel berbeda, berapa kali kita keliru menolak \(H_0\)?
 \begin{Shaded}
 \begin{Highlighting}[]
 \FunctionTok{hist}\NormalTok{(p\_values\_H0, }\AttributeTok{breaks =} \DecValTok{20}\NormalTok{, }\AttributeTok{col =} \StringTok{"\#c6dbef"}\NormalTok{, }\AttributeTok{border =} \StringTok{"white"}\NormalTok{,}
-     \AttributeTok{main =} \StringTok{"Distribusi p{-}value ketika H0 BENAR: seragam"}\NormalTok{,}
-     \AttributeTok{xlab =} \StringTok{"p{-}value"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Frekuensi"}\NormalTok{)}
+     \AttributeTok{main =} \StringTok{"Distribusi p{-}value ketika H0 BENAR: seragam"}\NormalTok{, }\AttributeTok{xlab =} \StringTok{"p{-}value"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Frekuensi"}\NormalTok{)}
 \FunctionTok{abline}\NormalTok{(}\AttributeTok{v =} \FloatTok{0.05}\NormalTok{, }\AttributeTok{col =} \StringTok{"firebrick"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
-\begin{center}
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/2_Hypothesis_Testing_files/figure-pdf/sim-tipe1-1.pdf}}
-\end{center}
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-2_files/figure-pdf/fig-tipe1-1.pdf}}
+
+}
+
+\caption{\label{fig-tipe1}Distribusi p-value ketika H0 benar}
+
+\end{figure}%
 
 Ketika \(H_0\) benar, \emph{p-value} tersebar \textbf{merata} antara 0
 dan 1; sekitar 5\% di antaranya jatuh di bawah 0,05 murni karena
 kebetulan. Itulah makna \(\alpha\).
 
-\section{Simulasi: Kesalahan Tipe II dan
+\subsection{Simulasi: Kesalahan Tipe II dan
 Power}\label{simulasi-kesalahan-tipe-ii-dan-power}
 
 Sekarang anggap mesin \textbf{benar-benar} mengisi rata-rata 248 gram
@@ -2489,16 +2667,13 @@ Sekarang anggap mesin \textbf{benar-benar} mengisi rata-rata 248 gram
     \DecValTok{2} \SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(}\FunctionTok{abs}\NormalTok{(z))) }\SpecialCharTok{\textless{}=}\NormalTok{ alpha}
 \NormalTok{  \}))}
 \NormalTok{\}}
-
 \NormalTok{power\_teori }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(mu\_benar, n, }\AttributeTok{alpha =} \FloatTok{0.05}\NormalTok{) \{}
 \NormalTok{  k }\OtherTok{\textless{}{-}} \FunctionTok{qnorm}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ alpha }\SpecialCharTok{/} \DecValTok{2}\NormalTok{); d }\OtherTok{\textless{}{-}}\NormalTok{ (mu\_benar }\SpecialCharTok{{-}} \DecValTok{250}\NormalTok{) }\SpecialCharTok{/}\NormalTok{ (}\DecValTok{6} \SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(n))}
   \FunctionTok{pnorm}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{k }\SpecialCharTok{{-}}\NormalTok{ d) }\SpecialCharTok{+} \DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(k }\SpecialCharTok{{-}}\NormalTok{ d)}
 \NormalTok{\}}
-
 \FunctionTok{set.seed}\NormalTok{(}\DecValTok{102}\NormalTok{)}
-\FunctionTok{c}\NormalTok{(}\AttributeTok{Power\_simulasi =} \FunctionTok{power\_sim}\NormalTok{(}\DecValTok{248}\NormalTok{, }\DecValTok{36}\NormalTok{),}
-  \AttributeTok{Power\_teori    =} \FunctionTok{round}\NormalTok{(}\FunctionTok{power\_teori}\NormalTok{(}\DecValTok{248}\NormalTok{, }\DecValTok{36}\NormalTok{), }\DecValTok{4}\NormalTok{),}
-  \AttributeTok{Beta\_teori     =} \FunctionTok{round}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{power\_teori}\NormalTok{(}\DecValTok{248}\NormalTok{, }\DecValTok{36}\NormalTok{), }\DecValTok{4}\NormalTok{))}
+\FunctionTok{c}\NormalTok{(}\AttributeTok{Power\_simulasi =} \FunctionTok{power\_sim}\NormalTok{(}\DecValTok{248}\NormalTok{, }\DecValTok{36}\NormalTok{), }\AttributeTok{Power\_teori =} \FunctionTok{round}\NormalTok{(}\FunctionTok{power\_teori}\NormalTok{(}\DecValTok{248}\NormalTok{, }\DecValTok{36}\NormalTok{), }\DecValTok{4}\NormalTok{),}
+  \AttributeTok{Beta\_teori =} \FunctionTok{round}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{power\_teori}\NormalTok{(}\DecValTok{248}\NormalTok{, }\DecValTok{36}\NormalTok{), }\DecValTok{4}\NormalTok{))}
 \end{Highlighting}
 \end{Shaded}
 
@@ -2507,11 +2682,11 @@ Power_simulasi    Power_teori     Beta_teori
         0.5078         0.5160         0.4840 
 \end{verbatim}
 
-Dengan \(n = 36\), uji hanya mendeteksi selisih 2 gram sekitar 52\% dari
-waktu; sekitar 48\% dari waktu mesin yang salah setel \textbf{lolos}
-(kesalahan Tipe II).
+Dengan \(n = 36\), uji hanya mendeteksi selisih 2 gram sekitar
+\textbf{52\%} dari waktu; sekitar \textbf{48\%} dari waktu mesin yang
+salah setel \textbf{lolos} (kesalahan Tipe II).
 
-\section{Kurva Power: Faktor yang
+\subsection{Kurva Power: Faktor yang
 Memengaruhi}\label{kurva-power-faktor-yang-memengaruhi}
 
 \begin{Shaded}
@@ -2523,15 +2698,22 @@ Memengaruhi}\label{kurva-power-faktor-yang-memengaruhi}
 \FunctionTok{lines}\NormalTok{(mu\_seq, }\FunctionTok{power\_teori}\NormalTok{(mu\_seq, }\DecValTok{100}\NormalTok{), }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{col =} \StringTok{"\#DD8452"}\NormalTok{)}
 \FunctionTok{lines}\NormalTok{(mu\_seq, }\FunctionTok{power\_teori}\NormalTok{(mu\_seq, }\DecValTok{36}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.01}\NormalTok{), }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{, }\AttributeTok{col =} \StringTok{"\#4C72B0"}\NormalTok{)}
 \FunctionTok{abline}\NormalTok{(}\AttributeTok{h =} \FunctionTok{c}\NormalTok{(}\FloatTok{0.05}\NormalTok{, }\FloatTok{0.8}\NormalTok{), }\AttributeTok{lty =} \DecValTok{3}\NormalTok{, }\AttributeTok{col =} \StringTok{"grey50"}\NormalTok{)}
-\FunctionTok{legend}\NormalTok{(}\StringTok{"top"}\NormalTok{, }\AttributeTok{bty =} \StringTok{"n"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{lty =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{),}
-       \AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#4C72B0"}\NormalTok{, }\StringTok{"\#DD8452"}\NormalTok{, }\StringTok{"\#4C72B0"}\NormalTok{), }\AttributeTok{cex =} \FloatTok{0.8}\NormalTok{,}
+\FunctionTok{legend}\NormalTok{(}\StringTok{"top"}\NormalTok{, }\AttributeTok{bty =} \StringTok{"n"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{lty =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{), }\AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#4C72B0"}\NormalTok{, }\StringTok{"\#DD8452"}\NormalTok{, }\StringTok{"\#4C72B0"}\NormalTok{), }\AttributeTok{cex =} \FloatTok{0.8}\NormalTok{,}
        \AttributeTok{legend =} \FunctionTok{c}\NormalTok{(}\StringTok{"n = 36, alpha = 0,05"}\NormalTok{, }\StringTok{"n = 100, alpha = 0,05"}\NormalTok{, }\StringTok{"n = 36, alpha = 0,01"}\NormalTok{))}
 \end{Highlighting}
 \end{Shaded}
 
-\begin{center}
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/2_Hypothesis_Testing_files/figure-pdf/kurva-power-1.pdf}}
-\end{center}
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-2_files/figure-pdf/fig-power-1.pdf}}
+
+}
+
+\caption{\label{fig-power}Kurva power uji dua arah}
+
+\end{figure}%
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -2550,8 +2732,8 @@ Power
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Besar efek sebenarnya (\(\lvert \mu - \mu_0 \rvert\)) & Selisih makin
-besar & \textbf{Naik} \\
+Besar efek sebenarnya (\(\lvert\mu-\mu_0\rvert\)) & Selisih makin besar
+& \textbf{Naik} \\
 Ukuran sampel \(n\) & SE mengecil & \textbf{Naik} \\
 \(\alpha\) & Daerah penolakan melebar & \textbf{Naik} (tetapi risiko
 Tipe I naik) \\
@@ -2561,12 +2743,12 @@ Variabilitas \(\sigma\) & SE membesar & \textbf{Turun} \\
 
 Tepat di \(\mu = 250\) (saat \(H_0\) benar), kurva menyentuh
 \(0{,}05 = \alpha\). \textbf{Trade-off:} memperkecil \(\alpha\) (garis
-putus-putus) mengurangi kesalahan Tipe I tetapi menurunkan power
+putus-putus) mengurangi kesalahan Tipe I tetapi menurunkan \emph{power}
 (menambah kesalahan Tipe II). Satu-satunya cara mengurangi keduanya
 sekaligus adalah \textbf{memperbesar sampel}.
 
-Konvensi yang umum dipakai: rancang studi agar \textbf{power minimal
-0,80} untuk efek terkecil yang dianggap penting.
+Konvensi yang umum dipakai: rancang studi agar \emph{power} minimal 0,80
+untuk efek terkecil yang dianggap penting.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -2581,14 +2763,10 @@ Konvensi yang umum dipakai: rancang studi agar \textbf{power minimal
 [1] 71
 \end{verbatim}
 
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
-
-\bookmarksetup{startatroot}
-
-\chapter{Menafsirkan Hasil Uji dengan
+\section{Menafsirkan Hasil Uji dengan
 Bijak}\label{menafsirkan-hasil-uji-dengan-bijak}
 
-\section{Signifikansi Statistik vs Signifikansi
+\subsection{Signifikansi Statistik vs Signifikansi
 Praktis}\label{signifikansi-statistik-vs-signifikansi-praktis}
 
 Dengan sampel sangat besar, selisih yang sangat kecil pun menjadi
@@ -2596,7 +2774,7 @@ Dengan sampel sangat besar, selisih yang sangat kecil pun menjadi
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\FunctionTok{kable}\NormalTok{(}\FunctionTok{rbind}\NormalTok{(}
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}\FunctionTok{rbind}\NormalTok{(}
   \StringTok{"n = 36"}      \OtherTok{=} \FunctionTok{uji\_z}\NormalTok{(}\AttributeTok{xbar =} \FloatTok{249.8}\NormalTok{, }\AttributeTok{mu0 =} \DecValTok{250}\NormalTok{, }\AttributeTok{sigma =} \DecValTok{6}\NormalTok{, }\AttributeTok{n =} \DecValTok{36}\NormalTok{),}
   \StringTok{"n = 100.000"} \OtherTok{=} \FunctionTok{uji\_z}\NormalTok{(}\AttributeTok{xbar =} \FloatTok{249.8}\NormalTok{, }\AttributeTok{mu0 =} \DecValTok{250}\NormalTok{, }\AttributeTok{sigma =} \DecValTok{6}\NormalTok{, }\AttributeTok{n =} \DecValTok{100000}\NormalTok{)}
 \NormalTok{), }\AttributeTok{caption =} \StringTok{"Selisih 0,2 gram: tidak signifikan vs sangat signifikan"}\NormalTok{)}
@@ -2620,22 +2798,23 @@ n = 36 & -0.2000 & 1.96 & 0.8415 & Gagal menolak H0 \\
 n = 100.000 & -10.5409 & 1.96 & 0.0000 & Tolak H0 \\
 \end{longtable}
 
-Selisih 0,2 gram per kemasan (0,08\%) kemungkinan \textbf{tidak penting
-secara praktis}, meskipun signifikan secara statistik pada
-\(n = 100.000\). Karena itu, \textbf{selalu laporkan besar efek}
-(selisih dan selang kepercayaannya), bukan hanya \emph{p-value}.
+Selisih 0,2 gram per kemasan (0,08\%) kemungkinan tidak penting secara
+praktis, meskipun signifikan secara statistik pada \(n = 100.000\).
+Karena itu, \textbf{selalu laporkan besar efek} (selisih dan selang
+kepercayaannya), bukan hanya \emph{p-value}.
 
-\section{Miskonsepsi tentang P-Value}\label{miskonsepsi-tentang-p-value}
+\subsection{Miskonsepsi tentang
+P-Value}\label{miskonsepsi-tentang-p-value}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Pernyataan
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Benar/Salah
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Penjelasan
@@ -2644,35 +2823,33 @@ Penjelasan
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-``p = 0,016 berarti peluang \(H_0\) benar adalah 1,6\%.'' &
-\textbf{Salah} & \emph{P-value} dihitung \emph{dengan asumsi} \(H_0\)
-benar; ia bukan peluang \(H_0\) benar \\
+``p = 0,016 berarti peluang \(H_0\) benar adalah 1,6\%.'' & Salah &
+\emph{P-value} dihitung dengan asumsi \(H_0\) benar; ia bukan peluang
+\(H_0\) benar \\
 ``p = 0,016 berarti peluang hasil ini terjadi karena kebetulan adalah
-1,6\%.'' & \textbf{Salah} & Sama dengan di atas, dengan kata-kata
-berbeda \\
-``p \textgreater{} 0,05 membuktikan tidak ada efek.'' & \textbf{Salah} &
-Bisa jadi power rendah (sampel kecil) \\
-``p yang lebih kecil berarti efeknya lebih besar.'' & \textbf{Salah} &
+1,6\%.'' & Salah & Sama dengan di atas, dengan kata-kata berbeda \\
+``p \textgreater{} 0,05 membuktikan tidak ada efek.'' & Salah & Bisa
+jadi \emph{power} rendah (sampel kecil) \\
+``p yang lebih kecil berarti efeknya lebih besar.'' & Salah &
 \emph{P-value} dipengaruhi besar efek \textbf{dan} ukuran sampel \\
-``p = 0,049 dan p = 0,051 memberi bukti yang sangat berbeda.'' &
-\textbf{Salah} & Keduanya menunjukkan kekuatan bukti yang hampir sama \\
+``p = 0,049 dan p = 0,051 memberi bukti yang sangat berbeda.'' & Salah &
+Keduanya menunjukkan kekuatan bukti yang hampir sama \\
 ``Jika \(H_0\) benar, \emph{p-value} kurang dari 0,05 terjadi sekitar
-5\% dari waktu.'' & \textbf{Benar} & Inilah makna \(\alpha\) \\
+5\% dari waktu.'' & Benar & Inilah makna \(\alpha\) \\
 \end{longtable}
 }
 
-\section{Bahaya Uji Berganda
+\subsection{Bahaya Uji Berganda
 (P-Hacking)}\label{bahaya-uji-berganda-p-hacking}
 
 Jika kita menguji banyak hipotesis sekaligus -- atau mencoba banyak cara
-analisis sampai ada yang ``signifikan'' -- peluang \textbf{setidaknya
-satu} kesalahan Tipe I melonjak.
+analisis sampai ada yang ``signifikan'' -- peluang setidaknya satu
+kesalahan Tipe I melonjak.
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \NormalTok{k }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{5}\NormalTok{, }\DecValTok{10}\NormalTok{, }\DecValTok{20}\NormalTok{, }\DecValTok{50}\NormalTok{)}
-\FunctionTok{data.frame}\NormalTok{(}\AttributeTok{Banyak\_uji =}\NormalTok{ k,}
-           \AttributeTok{P\_minimal\_satu\_false\_positive =} \FunctionTok{round}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}} \FloatTok{0.05}\NormalTok{)}\SpecialCharTok{\^{}}\NormalTok{k, }\DecValTok{3}\NormalTok{))}
+\FunctionTok{data.frame}\NormalTok{(}\AttributeTok{Banyak\_uji =}\NormalTok{ k, }\AttributeTok{P\_minimal\_satu\_false\_positive =} \FunctionTok{round}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}} \FloatTok{0.05}\NormalTok{)}\SpecialCharTok{\^{}}\NormalTok{k, }\DecValTok{3}\NormalTok{))}
 \end{Highlighting}
 \end{Shaded}
 
@@ -2689,10 +2866,7 @@ satu} kesalahan Tipe I melonjak.
 \begin{Highlighting}[]
 \FunctionTok{set.seed}\NormalTok{(}\DecValTok{103}\NormalTok{)}
 \CommentTok{\# 20 "fitur" acak tanpa hubungan apa pun dengan target, masing{-}masing diuji}
-\NormalTok{p20 }\OtherTok{\textless{}{-}} \FunctionTok{replicate}\NormalTok{(}\DecValTok{20}\NormalTok{, \{}
-\NormalTok{  x }\OtherTok{\textless{}{-}} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{30}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{)}
-  \DecValTok{2} \SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(}\FunctionTok{abs}\NormalTok{(}\FunctionTok{mean}\NormalTok{(x) }\SpecialCharTok{/}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(}\DecValTok{30}\NormalTok{)))))}
-\NormalTok{\})}
+\NormalTok{p20 }\OtherTok{\textless{}{-}} \FunctionTok{replicate}\NormalTok{(}\DecValTok{20}\NormalTok{, \{ x }\OtherTok{\textless{}{-}} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{30}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{); }\DecValTok{2} \SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(}\FunctionTok{abs}\NormalTok{(}\FunctionTok{mean}\NormalTok{(x) }\SpecialCharTok{/}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(}\DecValTok{30}\NormalTok{))))) \})}
 \FunctionTok{sum}\NormalTok{(p20 }\SpecialCharTok{\textless{}=} \FloatTok{0.05}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
@@ -2727,17 +2901,13 @@ sebelum melihat data.
 [1] 0.766256 1.000000 1.000000
 \end{verbatim}
 
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
-
-\bookmarksetup{startatroot}
-
-\chapter{Studi Kasus Komprehensif: Kepatuhan Baku Mutu
+\section{Studi Kasus Komprehensif: Kepatuhan Baku Mutu
 TSS}\label{studi-kasus-komprehensif-kepatuhan-baku-mutu-tss}
 
 \textbf{Konteks:} Sebuah perusahaan membuang air olahan ke sungai dengan
-baku mutu TSS (misalnya) \textbf{50 mg/L} untuk rata-rata bulanan.
-Regulator mengambil 30 sampel acak dalam sebulan. Dari pemantauan
-panjang, simpangan baku pengukuran diketahui \(\sigma = 12\) mg/L.
+baku mutu TSS (misalnya) 50 mg/L untuk rata-rata bulanan. Regulator
+mengambil 30 sampel acak dalam sebulan. Dari pemantauan panjang,
+simpangan baku pengukuran diketahui \(\sigma = 12\) mg/L.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -2752,11 +2922,11 @@ panjang, simpangan baku pengukuran diketahui \(\sigma = 12\) mg/L.
  30.00  53.13  13.15  52.50 
 \end{verbatim}
 
-\section{Langkah 1: Merumuskan Hipotesis -- Siapa yang Menanggung Beban
+\subsection{Langkah 1: Merumuskan Hipotesis -- Siapa yang Menanggung
+Beban
 Pembuktian?}\label{langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian}
 
-Ada dua cara merumuskan hipotesis, dan pilihannya \textbf{bukan sekadar
-teknis}:
+Ada dua cara merumuskan hipotesis, dan pilihannya bukan sekadar teknis:
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -2778,23 +2948,22 @@ Artinya
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-A (praduga patuh) & \(\mu \leq 50\) & \(\mu > 50\) & Perusahaan dianggap
-patuh sampai ada bukti kuat melanggar \\
-B (praduga melanggar) & \(\mu \geq 50\) & \(\mu < 50\) & Perusahaan
-harus membuktikan dirinya patuh \\
+\textbf{A} (praduga patuh) & \(\mu \le 50\) & \(\mu > 50\) & Perusahaan
+dianggap patuh sampai ada bukti kuat melanggar \\
+\textbf{B} (praduga melanggar) & \(\mu \ge 50\) & \(\mu < 50\) &
+Perusahaan harus membuktikan dirinya patuh \\
 \end{longtable}
 }
 
-\section{Langkah 2--4: Menjalankan Kedua
+\subsection{Langkah 2--4: Menjalankan Kedua
 Rumusan}\label{langkah-24-menjalankan-kedua-rumusan}
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{hasil\_tss }\OtherTok{\textless{}{-}} \FunctionTok{rbind}\NormalTok{(}
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}\FunctionTok{rbind}\NormalTok{(}
   \StringTok{"A: H1 mu \textgreater{} 50 (melanggar)"} \OtherTok{=} \FunctionTok{uji\_z}\NormalTok{(}\FunctionTok{mean}\NormalTok{(tss), }\DecValTok{50}\NormalTok{, }\AttributeTok{sigma =} \DecValTok{12}\NormalTok{, }\AttributeTok{n =} \DecValTok{30}\NormalTok{, }\AttributeTok{arah =} \StringTok{"kanan"}\NormalTok{),}
   \StringTok{"B: H1 mu \textless{} 50 (patuh)"}     \OtherTok{=} \FunctionTok{uji\_z}\NormalTok{(}\FunctionTok{mean}\NormalTok{(tss), }\DecValTok{50}\NormalTok{, }\AttributeTok{sigma =} \DecValTok{12}\NormalTok{, }\AttributeTok{n =} \DecValTok{30}\NormalTok{, }\AttributeTok{arah =} \StringTok{"kiri"}\NormalTok{)}
-\NormalTok{)}
-\FunctionTok{kable}\NormalTok{(hasil\_tss, }\AttributeTok{caption =} \StringTok{"Data yang sama, dua rumusan hipotesis"}\NormalTok{)}
+\NormalTok{), }\AttributeTok{caption =} \StringTok{"Data yang sama, dua rumusan hipotesis"}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
@@ -2839,16 +3008,16 @@ B: H1 mu \textless{} 50 (patuh) & 1.4286 & -1.6449 & 0.92340 & Gagal
 menolak H0 \\
 \end{longtable}
 
-\section{Langkah 5: Konsekuensi
+\subsection{Langkah 5: Konsekuensi
 Kesalahan}\label{langkah-5-konsekuensi-kesalahan}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}@{}}
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
+\begin{minipage}[b]{\linewidth}\centering
 Rumusan
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Kesalahan Tipe I
@@ -2871,9 +3040,7 @@ Perusahaan patuh gagal membuktikan kepatuhannya \\
 \CommentTok{\# Power rumusan A untuk mendeteksi pelanggaran nyata sebesar 5 mg/L (mu = 55)}
 \NormalTok{power\_kanan }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(mu\_benar, mu0, sigma, n, }\AttributeTok{alpha =} \FloatTok{0.05}\NormalTok{)}
   \DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(}\FunctionTok{qnorm}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ alpha) }\SpecialCharTok{{-}}\NormalTok{ (mu\_benar }\SpecialCharTok{{-}}\NormalTok{ mu0) }\SpecialCharTok{/}\NormalTok{ (sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(n)))}
-
-\FunctionTok{round}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\AttributeTok{Power\_n30 =} \FunctionTok{power\_kanan}\NormalTok{(}\DecValTok{55}\NormalTok{, }\DecValTok{50}\NormalTok{, }\DecValTok{12}\NormalTok{, }\DecValTok{30}\NormalTok{),}
-        \AttributeTok{Power\_n60 =} \FunctionTok{power\_kanan}\NormalTok{(}\DecValTok{55}\NormalTok{, }\DecValTok{50}\NormalTok{, }\DecValTok{12}\NormalTok{, }\DecValTok{60}\NormalTok{)), }\DecValTok{3}\NormalTok{)}
+\FunctionTok{round}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\AttributeTok{Power\_n30 =} \FunctionTok{power\_kanan}\NormalTok{(}\DecValTok{55}\NormalTok{, }\DecValTok{50}\NormalTok{, }\DecValTok{12}\NormalTok{, }\DecValTok{30}\NormalTok{), }\AttributeTok{Power\_n60 =} \FunctionTok{power\_kanan}\NormalTok{(}\DecValTok{55}\NormalTok{, }\DecValTok{50}\NormalTok{, }\DecValTok{12}\NormalTok{, }\DecValTok{60}\NormalTok{)), }\DecValTok{3}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
@@ -2882,30 +3049,30 @@ Power_n30 Power_n60
     0.738     0.943 
 \end{verbatim}
 
-\section{Pertanyaan Diskusi dan
+\subsection{Pertanyaan Diskusi dan
 Jawaban}\label{pertanyaan-diskusi-dan-jawaban-1}
 
 \textbf{1. Apa kesimpulan rumusan A?}
 
-\emph{P-value} = 0.0766. Pada taraf 5\% bukti belum cukup untuk
+\emph{P-value} = 0.07655. Pada taraf 5\% bukti belum cukup untuk
 menyatakan rata-rata TSS melebihi 50 mg/L, meskipun rata-rata sampel di
 atas baku mutu.
 
 \textbf{2. Mengapa rumusan B lebih ``protektif'' terhadap lingkungan?}
 
 Pada rumusan B, kesalahan yang dikendalikan ketat (\(\alpha = 5\%\))
-adalah \emph{menyatakan patuh padahal melanggar}. Beban pembuktian ada
-pada perusahaan: rata-rata sampel harus cukup jauh \textbf{di bawah} 50
-mg/L agar dinyatakan patuh. Pada data ini, rumusan B jelas gagal
-membuktikan kepatuhan.
+adalah menyatakan patuh padahal melanggar. Beban pembuktian ada pada
+perusahaan: rata-rata sampel harus cukup jauh di bawah 50 mg/L agar
+dinyatakan patuh. Pada data ini, rumusan B jelas gagal membuktikan
+kepatuhan.
 
 \textbf{3. Mengapa power penting bagi regulator?}
 
 Dengan rumusan A dan \(n = 30\), pelanggaran nyata sebesar 5 mg/L hanya
 terdeteksi sekitar 74\% dari waktu. Sisanya lolos. Menambah sampel
-menjadi 60 menaikkan power menjadi sekitar 94\%. Keputusan jumlah sampel
-pemantauan adalah keputusan tentang \textbf{seberapa sering pelanggaran
-boleh lolos}.
+menjadi 60 menaikkan \emph{power} menjadi sekitar 94\%. Keputusan jumlah
+sampel pemantauan adalah keputusan tentang seberapa sering pelanggaran
+boleh lolos.
 
 \textbf{4. Apa pelajaran umumnya?}
 
@@ -2914,13 +3081,9 @@ keraguan}. Pilihan itu harus didasarkan pada konsekuensi kesalahan di
 dunia nyata, ditetapkan sebelum data dilihat, dan dilaporkan secara
 terbuka.
 
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+\section{Latihan Mandiri}\label{latihan-mandiri-1}
 
-\bookmarksetup{startatroot}
-
-\chapter{Latihan Mandiri}\label{latihan-mandiri-1}
-
-\section{Latihan Utama: Umur Baterai
+\subsection{Latihan Utama: Umur Baterai
 Ponsel}\label{latihan-utama-umur-baterai-ponsel}
 
 \textbf{Konteks:} Produsen mengklaim baterai ponselnya bertahan
@@ -2940,16 +3103,16 @@ unit. Dari spesifikasi pengujian standar, \(\sigma = 2{,}5\) jam.
 40.000 19.160  2.086 
 \end{verbatim}
 
-\subsection{Tugas 1: Rumuskan
+\subsubsection{Tugas 1: Rumuskan
 hipotesis}\label{tugas-1-rumuskan-hipotesis}
 
 Lembaga konsumen curiga umur baterai \textbf{kurang} dari yang diklaim.
 
-\textbf{Jawaban:} \(H_0: \mu \geq 20\) jam (klaim benar);
+\textbf{Jawaban:} \(H_0: \mu \ge 20\) jam (klaim benar);
 \(H_1: \mu < 20\) jam (klaim berlebihan). Uji satu arah kiri.
 
-\subsection{\texorpdfstring{Tugas 2: Hitung statistik uji, nilai kritis,
-dan p-value
+\subsubsection{\texorpdfstring{Tugas 2: Hitung statistik uji, nilai
+kritis, dan p-value
 (\(\alpha = 0{,}05\))}{Tugas 2: Hitung statistik uji, nilai kritis, dan p-value (\textbackslash alpha = 0\{,\}05)}}\label{tugas-2-hitung-statistik-uji-nilai-kritis-dan-p-value-alpha-005}
 
 \begin{Shaded}
@@ -2964,21 +3127,20 @@ dan p-value
 1 -2.1251  -1.6449 0.01679  Tolak H0
 \end{verbatim}
 
-\subsection{Tugas 3: Ambil keputusan dan tuliskan kesimpulan dalam
+\subsubsection{Tugas 3: Ambil keputusan dan tuliskan kesimpulan dalam
 konteks}\label{tugas-3-ambil-keputusan-dan-tuliskan-kesimpulan-dalam-konteks}
 
 \textbf{Jawaban:} statistik uji \(z\) = -2.1251 dengan \emph{p-value}
-0.01679. Karena \emph{p-value} kurang dari 0,05, \(H_0\) ditolak:
-terdapat bukti yang cukup bahwa rata-rata umur baterai kurang dari 20
-jam seperti yang diklaim.
+0.01679. Karena \emph{p-value} kurang dari 0,05, H0 ditolak: terdapat
+bukti yang cukup bahwa rata-rata umur baterai kurang dari 20 jam seperti
+yang diklaim.
 
-\subsection{\texorpdfstring{Tugas 4: Bagaimana keputusannya jika
+\subsubsection{\texorpdfstring{Tugas 4: Bagaimana keputusannya jika
 \(\alpha = 0{,}01\)?}{Tugas 4: Bagaimana keputusannya jika \textbackslash alpha = 0\{,\}01?}}\label{tugas-4-bagaimana-keputusannya-jika-alpha-001}
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{hasil\_lat01 }\OtherTok{\textless{}{-}} \FunctionTok{uji\_z}\NormalTok{(}\FunctionTok{mean}\NormalTok{(umur), }\AttributeTok{mu0 =} \DecValTok{20}\NormalTok{, }\AttributeTok{sigma =} \FloatTok{2.5}\NormalTok{, }\AttributeTok{n =} \DecValTok{40}\NormalTok{, }\AttributeTok{arah =} \StringTok{"kiri"}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.01}\NormalTok{)}
-\NormalTok{hasil\_lat01}
+\FunctionTok{uji\_z}\NormalTok{(}\FunctionTok{mean}\NormalTok{(umur), }\AttributeTok{mu0 =} \DecValTok{20}\NormalTok{, }\AttributeTok{sigma =} \FloatTok{2.5}\NormalTok{, }\AttributeTok{n =} \DecValTok{40}\NormalTok{, }\AttributeTok{arah =} \StringTok{"kiri"}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.01}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
@@ -2990,10 +3152,11 @@ jam seperti yang diklaim.
 \textbf{Jawaban:} pada \(\alpha = 0{,}01\) nilai kritisnya -2.326,
 sehingga keputusannya menjadi \textbf{Gagal menolak H0}. Keputusan dapat
 berubah menurut \(\alpha\) -- itulah sebabnya \(\alpha\) harus
-ditetapkan sebelum melihat data, dan \emph{p-value} sebaiknya dilaporkan
-apa adanya agar pembaca dapat menilai sendiri kekuatan buktinya.
+ditetapkan \textbf{sebelum} melihat data, dan \emph{p-value} sebaiknya
+dilaporkan apa adanya agar pembaca dapat menilai sendiri kekuatan
+buktinya.
 
-\subsection{Tugas 5: Jelaskan kesalahan Tipe I dan II dalam konteks
+\subsubsection{Tugas 5: Jelaskan kesalahan Tipe I dan II dalam konteks
 ini}\label{tugas-5-jelaskan-kesalahan-tipe-i-dan-ii-dalam-konteks-ini}
 
 \textbf{Jawaban:} \textbf{Tipe I} -- lembaga menyatakan klaim produsen
@@ -3002,17 +3165,16 @@ berlebihan padahal baterai sebenarnya bertahan rata-rata 20 jam
 tidak ada bukti klaim berlebihan padahal baterai sebenarnya bertahan
 kurang dari 20 jam (merugikan konsumen).
 
-\subsection{Tugas 6 (Tantangan): Power dan ukuran
+\subsubsection{Tugas 6 (Tantangan): Power dan ukuran
 sampel}\label{tugas-6-tantangan-power-dan-ukuran-sampel}
 
-Hitung power uji ini untuk mendeteksi umur sebenarnya 19 jam, lalu
-tentukan \(n\) agar power-nya 90\%.
+Hitung \emph{power} uji ini untuk mendeteksi umur sebenarnya 19 jam,
+lalu tentukan \(n\) agar \emph{power}-nya 90\%.
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \NormalTok{power\_kiri }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(mu\_benar, mu0, sigma, n, }\AttributeTok{alpha =} \FloatTok{0.05}\NormalTok{)}
   \FunctionTok{pnorm}\NormalTok{(}\FunctionTok{qnorm}\NormalTok{(alpha) }\SpecialCharTok{{-}}\NormalTok{ (mu\_benar }\SpecialCharTok{{-}}\NormalTok{ mu0) }\SpecialCharTok{/}\NormalTok{ (sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(n)))}
-
 \FunctionTok{round}\NormalTok{(}\FunctionTok{power\_kiri}\NormalTok{(}\DecValTok{19}\NormalTok{, }\DecValTok{20}\NormalTok{, }\FloatTok{2.5}\NormalTok{, }\DecValTok{40}\NormalTok{), }\DecValTok{3}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
@@ -3032,25 +3194,24 @@ tentukan \(n\) agar power-nya 90\%.
 \end{verbatim}
 
 \textbf{Jawaban:} dengan 40 unit, selisih 1 jam terdeteksi sekitar 81\%
-dari waktu. Untuk power 90\% dibutuhkan sekitar 54 unit.
+dari waktu. Untuk \emph{power} 90\% dibutuhkan sekitar 54 unit.
 
-\section{Latihan Tambahan
-(Self-Check)}\label{latihan-tambahan-self-check}
+\subsection{Latihan Tambahan
+(Self-Check)}\label{latihan-tambahan-self-check-1}
 
 Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban
 pada komentar kode.
 
 \textbf{Soal A.} Tuliskan \(H_0\) dan \(H_1\): (1) Apakah rata-rata
-waktu respons server \textbf{berubah} dari 200 ms setelah pembaruan? (2)
-Apakah pelatihan \textbf{menaikkan} rata-rata skor tes di atas 70? (3)
-Apakah rata-rata kadar gula minuman \textbf{kurang dari} 10 g seperti
-label?
+waktu respons server berubah dari 200 ms setelah pembaruan? (2) Apakah
+pelatihan menaikkan rata-rata skor tes di atas 70? (3) Apakah rata-rata
+kadar gula minuman kurang dari 10 g seperti label?
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \CommentTok{\# Kunci jawaban:}
-\CommentTok{\# (1) H0: mu = 200  vs  H1: mu != 200  (dua arah)}
-\CommentTok{\# (2) H0: mu \textless{}= 70  vs  H1: mu \textgreater{} 70    (kanan)}
+\CommentTok{\# (1) H0: mu = 200 vs H1: mu != 200 (dua arah)}
+\CommentTok{\# (2) H0: mu \textless{}= 70 vs H1: mu \textgreater{} 70 (kanan)}
 \CommentTok{\# (3) Jika pemeriksa ingin membuktikan label benar: H0: mu \textgreater{}= 10 vs H1: mu \textless{} 10 (kiri).}
 \CommentTok{\#     Jika pemeriksa curiga kadar gula melebihi label: H0: mu \textless{}= 10 vs H1: mu \textgreater{} 10 (kanan).}
 \CommentTok{\#     Rumusan bergantung pada klaim yang ingin dibuktikan.}
@@ -3065,26 +3226,13 @@ Bagaimana jika ujinya satu arah kanan?
 \begin{Highlighting}[]
 \CommentTok{\# Kunci jawaban:}
 \DecValTok{2} \SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(}\FloatTok{1.80}\NormalTok{))   }\CommentTok{\# 0.0719 {-}\textgreater{} gagal tolak (0.05), tolak (0.10)}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{verbatim}
-[1] 0.07186064
-\end{verbatim}
-
-\begin{Shaded}
-\begin{Highlighting}[]
 \DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(}\FloatTok{1.80}\NormalTok{)         }\CommentTok{\# 0.0359 {-}\textgreater{} tolak pada 0.05 (jika arah kanan ditetapkan SEBELUM melihat data)}
 \end{Highlighting}
 \end{Shaded}
 
-\begin{verbatim}
-[1] 0.03593032
-\end{verbatim}
-
-\textbf{Soal C.} Seorang analis melaporkan: ``\emph{p-value} = 0,23,
-jadi \textbf{terbukti} kampanye iklan tidak berpengaruh terhadap
-penjualan.'' Kritik pernyataan ini.
+\textbf{Soal C.} Seorang analis melaporkan: \emph{``p-value = 0,23, jadi
+terbukti kampanye iklan tidak berpengaruh terhadap penjualan.''} Kritik
+pernyataan ini.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -3098,80 +3246,59 @@ penjualan.'' Kritik pernyataan ini.
 
 \textbf{Soal D.} Sebuah tim menguji 15 variasi warna tombol terhadap
 warna lama, masing-masing dengan \(\alpha = 0{,}05\), dan melaporkan
-satu variasi yang ``signifikan'' (p = 0,03). Berapa peluang setidaknya
-satu hasil signifikan jika sebenarnya tidak ada variasi yang lebih baik?
-Apakah temuan itu meyakinkan dengan koreksi Bonferroni?
+satu variasi yang ``signifikan'' (\(p = 0{,}03\)). Berapa peluang
+setidaknya satu hasil signifikan jika sebenarnya tidak ada variasi yang
+lebih baik? Apakah temuan itu meyakinkan dengan koreksi Bonferroni?
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \CommentTok{\# Kunci jawaban:}
 \DecValTok{1} \SpecialCharTok{{-}} \FloatTok{0.95}\SpecialCharTok{\^{}}\DecValTok{15}   \CommentTok{\# sekitar 0.537 {-}\textgreater{} lebih dari separuh kemungkinan ada "temuan" palsu}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{verbatim}
-[1] 0.5367088
-\end{verbatim}
-
-\begin{Shaded}
-\begin{Highlighting}[]
 \FloatTok{0.05} \SpecialCharTok{/} \DecValTok{15}     \CommentTok{\# batas Bonferroni = 0.0033; p = 0.03 \textgreater{} 0.0033 {-}\textgreater{} TIDAK signifikan setelah koreksi}
 \end{Highlighting}
 \end{Shaded}
 
-\begin{verbatim}
-[1] 0.003333333
-\end{verbatim}
-
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
-
-\bookmarksetup{startatroot}
-
-\chapter{Kesalahan Umum dalam Uji
+\section{Kesalahan Umum dalam Uji
 Hipotesis}\label{kesalahan-umum-dalam-uji-hipotesis}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Menulis hipotesis tentang statistik sampel}
-  (\(H_0: \bar{x} = 250\)) -- hipotesis selalu tentang parameter.
+  Menulis hipotesis tentang statistik sampel (\(H_0: \bar{x} = 250\)) --
+  hipotesis selalu tentang \textbf{parameter}.
 \item
-  \textbf{Menaruh kesamaan di \(H_1\)} -- tanda \(=\), \(\leq\),
-  \(\geq\) selalu berada di \(H_0\).
+  Menaruh kesamaan di \(H_1\) -- tanda \(=, \le, \ge\) selalu berada di
+  \(H_0\).
 \item
-  \textbf{Memilih arah uji setelah melihat data} -- \emph{p-value}
+  Memilih arah uji \textbf{setelah} melihat data -- \emph{p-value}
   menjadi tidak sah.
 \item
-  \textbf{``Menerima \(H_0\)''} -- yang benar adalah ``gagal menolak
-  \(H_0\)''; ketiadaan bukti bukan bukti ketiadaan.
+  ``Menerima \(H_0\)'' -- yang benar adalah ``gagal menolak \(H_0\)'';
+  ketiadaan bukti bukan bukti ketiadaan.
 \item
-  \textbf{Menafsirkan \emph{p-value} sebagai peluang \(H_0\) benar.}
+  Menafsirkan \emph{p-value} sebagai peluang \(H_0\) benar.
 \item
-  \textbf{Menyamakan signifikansi statistik dengan kepentingan praktis}
-  -- selalu laporkan besar efek dan CI.
+  Menyamakan signifikansi statistik dengan kepentingan praktis -- selalu
+  laporkan besar efek dan CI.
 \item
-  \textbf{Menetapkan \(\alpha\) setelah melihat \emph{p-value}} agar
-  hasilnya ``signifikan''.
+  Menetapkan \(\alpha\) setelah melihat \emph{p-value} agar hasilnya
+  ``signifikan''.
 \item
-  \textbf{Menguji banyak hipotesis tanpa koreksi} -- peluang \emph{false
+  Menguji banyak hipotesis tanpa koreksi -- peluang \emph{false
   positive} melonjak.
 \item
-  \textbf{Mengabaikan power} -- studi dengan sampel kecil sering gagal
+  Mengabaikan \emph{power} -- studi dengan sampel kecil sering gagal
   mendeteksi efek nyata, lalu disimpulkan ``tidak ada efek''.
 \item
-  \textbf{Hanya menulis ``tolak \(H_0\)''} tanpa kesimpulan dalam
-  konteks -- pembaca perlu tahu artinya bagi masalah nyata.
+  Hanya menulis ``tolak \(H_0\)'' tanpa kesimpulan dalam konteks --
+  pembaca perlu tahu artinya bagi masalah nyata.
 \item
-  \textbf{Mengabaikan konsekuensi dunia nyata saat merumuskan \(H_0\)}
-  -- rumusan menentukan siapa yang diuntungkan oleh keraguan.
+  Mengabaikan konsekuensi dunia nyata saat merumuskan \(H_0\) -- rumusan
+  menentukan siapa yang diuntungkan oleh keraguan.
 \end{enumerate}
 
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
-
-\bookmarksetup{startatroot}
-
-\chapter{Cheat Sheet: Fungsi R yang
+\section{Cheat Sheet: Fungsi R yang
 Digunakan}\label{cheat-sheet-fungsi-r-yang-digunakan-1}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -3190,7 +3317,7 @@ Kegunaan
 \endlastfoot
 \texttt{qnorm(1\ -\ alpha/2)}, \texttt{qnorm(1\ -\ alpha)},
 \texttt{qnorm(alpha)} & Nilai kritis z dua arah, kanan, kiri \\
-\texttt{pnorm(z)} & \(P(Z \leq z)\); dasar \emph{p-value} \\
+\texttt{pnorm(z)} & \(P(Z \le z)\); dasar \emph{p-value} \\
 \texttt{2\ *\ (1\ -\ pnorm(abs(z)))} & \emph{P-value} dua arah \\
 \texttt{1\ -\ pnorm(z)} / \texttt{pnorm(z)} & \emph{P-value} satu arah
 kanan / kiri \\
@@ -3198,7 +3325,8 @@ kanan / kiri \\
 \texttt{polygon()} & Mengarsir daerah di bawah kurva \\
 \texttt{match.arg()}, \texttt{switch()} & Memilih arah uji dalam fungsi
 buatan \\
-\texttt{replicate(B,\ ...)} & Simulasi kesalahan Tipe I dan power \\
+\texttt{replicate(B,\ ...)} & Simulasi kesalahan Tipe I dan
+\emph{power} \\
 \texttt{p.adjust(p,\ method\ =\ "bonferroni")} & Koreksi uji berganda \\
 \texttt{ceiling()} & Membulatkan ukuran sampel ke atas \\
 \texttt{ifelse(p\ \textless{}=\ alpha,\ ...)} & Menuliskan keputusan
@@ -3206,11 +3334,7 @@ otomatis \\
 \end{longtable}
 }
 
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
-
-\bookmarksetup{startatroot}
-
-\chapter{Glosarium Istilah}\label{glosarium-istilah-1}
+\section{Glosarium Istilah}\label{glosarium-istilah-1}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -3249,7 +3373,8 @@ Kesalahan Tipe I & Menolak \(H_0\) yang benar (\emph{false positive}) \\
 Kesalahan Tipe II & Gagal menolak \(H_0\) yang salah (\emph{false
 negative}) \\
 \(\beta\) & Peluang kesalahan Tipe II \\
-Power & \(1 - \beta\); peluang mendeteksi efek yang benar-benar ada \\
+\emph{Power} & \(1-\beta\); peluang mendeteksi efek yang benar-benar
+ada \\
 Besar Efek & Ukuran seberapa besar perbedaan/efek, terlepas dari ukuran
 sampel \\
 Signifikansi Praktis & Apakah besar efek cukup penting di dunia nyata \\
@@ -3259,76 +3384,93 @@ Koreksi Bonferroni & Memakai \(\alpha/k\) untuk setiap dari \(k\) uji \\
 \end{longtable}
 }
 
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
-
-\bookmarksetup{startatroot}
-
-\chapter{Rangkuman dan Kesimpulan}\label{rangkuman-dan-kesimpulan-1}
+\section{Rangkuman dan Kesimpulan}\label{rangkuman-dan-kesimpulan-1}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Logika uji hipotesis} sama dengan pengadilan: asumsikan
-  \(H_0\) benar, lalu nilai seberapa mengejutkan data; tolak \(H_0\)
-  hanya jika bukti kuat.
+  Logika uji hipotesis sama dengan pengadilan: asumsikan \(H_0\) benar,
+  lalu nilai seberapa mengejutkan data; tolak \(H_0\) hanya jika bukti
+  kuat.
 \item
-  \textbf{Hipotesis} dinyatakan tentang parameter; \(H_0\) selalu memuat
+  Hipotesis dinyatakan tentang parameter; \(H_0\) selalu memuat
   kesamaan; arah uji ditentukan dari pertanyaan penelitian
   \textbf{sebelum} melihat data.
 \item
-  \textbf{Statistik uji} mengukur jarak estimasi dari \(H_0\) dalam
-  satuan SE. Keputusan dapat diambil dengan \textbf{nilai kritis} atau
-  \textbf{\emph{p-value}} -- keduanya setara.
+  Statistik uji mengukur jarak estimasi dari \(H_0\) dalam satuan SE.
+  Keputusan dapat diambil dengan nilai kritis atau \emph{p-value} --
+  keduanya setara.
 \item
-  \textbf{\emph{P-value}} adalah peluang hasil seekstrem ini
-  \textbf{jika \(H_0\) benar} -- bukan peluang \(H_0\) benar.
+  \emph{P-value} adalah peluang hasil seekstrem ini \textbf{jika \(H_0\)
+  benar} -- bukan peluang \(H_0\) benar.
 \item
-  \textbf{Kesalahan Tipe I (\(\alpha\)) dan Tipe II (\(\beta\))} saling
+  Kesalahan Tipe I (\(\alpha\)) dan Tipe II (\(\beta\)) saling
   tarik-menarik; hanya sampel lebih besar yang dapat mengurangi keduanya
-  sekaligus. Rancang studi dengan \textbf{power} memadai.
+  sekaligus. Rancang studi dengan \emph{power} memadai.
 \item
-  \textbf{Signifikan secara statistik belum tentu penting secara
-  praktis}; laporkan besar efek dan selang kepercayaan, dan waspadai uji
-  berganda.
+  Signifikan secara statistik belum tentu penting secara praktis;
+  laporkan besar efek dan selang kepercayaan, dan waspadai uji berganda.
 \end{enumerate}
 
-\begin{quote}
 \textbf{Jembatan ke sesi berikutnya:} hari ini kita memakai uji z dengan
 \(\sigma\) diketahui sebagai kendaraan untuk memahami konsep. Pertemuan
-11 membahas situasi yang jauh lebih sering dijumpai -- \(\sigma\)
-\textbf{tidak diketahui} -- dengan uji t satu sampel, dua sampel
-independen, dan berpasangan, beserta uji z dua sampel.
-\end{quote}
+11 membahas situasi yang jauh lebih sering dijumpai -- \(\sigma\) tidak
+diketahui -- dengan uji t satu sampel, dua sampel independen, dan
+berpasangan, beserta uji z dua sampel.
 
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+\section{Interpretasi Pemahaman
+Pribadi}\label{interpretasi-pemahaman-pribadi-1}
 
-\bookmarksetup{startatroot}
-
-\chapter{Referensi Pendukung}\label{referensi-pendukung-1}
-
-Materi ini merangkum konsep dasar uji hipotesis (\emph{fundamentals of
-hypothesis testing}) yang umum dibahas pada buku teks pengantar
-statistika bisnis/data science. Mahasiswa disarankan melengkapi
-pemahaman dengan merujuk pada:
-
-\begin{itemize}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  Modul/slide perkuliahan ``Introduction to Statistics (SDT-1102)'' --
-  Pertemuan 10: Konsep dan Uji Hipotesis.
+  Uji hipotesis bekerja layaknya sidang pengadilan dengan asas praduga
+  tak bersalah, di mana kita mengasumsikan kondisi awal (\(H_0\)) benar
+  sampai bukti dari data sampel cukup kuat untuk menolaknya.
 \item
-  Wasserstein, R. L., \& Lazar, N. A. (2016). The ASA Statement on
-  p-Values: Context, Process, and Purpose. \emph{The American
-  Statistician}, 70(2), 129--133.
+  Hipotesis nol (\(H_0\)) dan alternatif (\(H_1\)) selalu dirumuskan
+  untuk parameter populasi (\(\mu\) atau \(p\)), dengan tanda sama
+  dengan (\(=, \le, \ge\)) wajib berada di \(H_0\) serta arah pengujian
+  di \(H_1\) (dua arah \(\neq\), kanan \(>\), atau kiri \(<\)) harus
+  ditetapkan sebelum melihat data.
 \item
-  Buku teks pengantar statistika pada bab \emph{Fundamentals of
-  Hypothesis Testing: One-Sample Tests}.
+  Tingkat signifikansi (\(\alpha\)) merupakan batas toleransi peluang
+  terjadinya kesalahan dalam menolak \(H_0\) yang sebenarnya benar, dan
+  nilai batas ini wajib ditentukan di awal sebelum data dianalisis.
 \item
-  Dokumentasi resmi R: \texttt{?pnorm}, \texttt{?qnorm},
-  \texttt{?p.adjust}, \texttt{?polygon} (dapat diakses langsung di
-  R/RStudio).
-\end{itemize}
+  Statistik uji mengukur seberapa jauh posisi hasil estimasi sampel kita
+  dibandingkan nilai klaim pada \(H_0\) dalam satuan standard error.
+\item
+  P-value adalah peluang memperoleh hasil sampel seekstrem yang teramati
+  apabila \(H_0\) diasumsikan benar, bukan peluang bahwa \(H_0\) itu
+  sendiri benar.
+\item
+  Keputusan menolak \(H_0\) diambil jika p-value lebih kecil atau sama
+  dengan \(\alpha\) (atau statistik uji masuk ke daerah penolakan),
+  sedangkan jika lebih besar maka keputusannya adalah gagal menolak
+  \(H_0\) karena bukti belum cukup kuat, bukan membuktikan \(H_0\)
+  benar.
+\item
+  Hasil uji hipotesis dua arah pada taraf signifikansi \(\alpha\) selalu
+  selaras dengan mengecek apakah nilai klaim di \(H_0\) berada di luar
+  atau di dalam rentang selang kepercayaan \((1-\alpha) \times 100\%\).
+\item
+  Kesalahan Tipe I (\(\alpha\)) terjadi ketika kita menolak \(H_0\) yang
+  sesungguhnya benar, sedangkan kesalahan Tipe II (\(\beta\)) terjadi
+  ketika kita gagal menolak \(H_0\) yang keliru, dan memperbesar ukuran
+  sampel menjadi satu-satunya cara menekan keduanya sekaligus serta
+  meningkatkan power (\(1-\beta\)).
+\item
+  Hasil yang signifikan secara statistik, terutama pada ukuran sampel
+  yang sangat besar, belum tentu berdampak penting di dunia nyata
+  sehingga besar selisih atau efek tetap perlu dilihat selain p-value.
+\item
+  Melakukan banyak pengujian sekaligus tanpa koreksi seperti Bonferroni
+  dapat melambungkan peluang munculnya temuan palsu yang terlihat
+  signifikan hanya karena kebetulan (p-hacking).
+\end{enumerate}
 
 \bookmarksetup{startatroot}
 
