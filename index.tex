@@ -230,7 +230,7 @@
 
 \title{Belajar statistika}
 \author{Wahyu Darmawan}
-\date{2026-11-29}
+\date{2026-12-03}
 \begin{document}
 \frontmatter
 \maketitle
@@ -3391,7 +3391,1606 @@ saja yang kelihatan signifikan padahal cuma kebetulan.
 
 \chapter{Bab3}\label{bab3}
 
-\section{Praktikum}\label{praktikum}
+\bookmarksetup{startatroot}
+
+\chapter{2 Memilih Uji yang Tepat}\label{memilih-uji-yang-tepat}
+
+\section{2.1 Pertanyaan Kunci}\label{pertanyaan-kunci}
+
+Tentukan jenis uji berdasarkan jumlah kelompok, hubungan antar data, dan
+pengetahuan tentang simpangan baku populasi.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Pertanyaan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pilihan
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Berapa kelompok/pengukuran yang dibandingkan? & Satu kelompok dengan
+angka acuan atau dua kelompok \\
+Jika dua kelompok, apakah datanya berpasangan? & Subjek sama diukur dua
+kali = berpasangan; subjek berbeda = independen \\
+Apakah simpangan baku populasi (σ) diketahui? & Diketahui = uji z; tidak
+diketahui = uji t \\
+\end{longtable}
+}
+
+\section{2.2 Tabel Ringkas Pemilihan
+Uji}\label{tabel-ringkas-pemilihan-uji}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Desain
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+σ diketahui
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+σ tidak diketahui
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fungsi R
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Satu sampel vs μ0 & Uji z satu sampel & Uji t satu sampel &
+\texttt{t.test(x,\ mu\ =\ mu0)} \\
+Dua sampel independen & Uji z dua sampel & Uji t independen
+(Welch/pooled) & \texttt{t.test(x,\ y)} \\
+Dua pengukuran berpasangan & Jarang digunakan & Uji t berpasangan &
+\texttt{t.test(x,\ y,\ paired\ =\ TRUE)} \\
+\end{longtable}
+}
+
+\textbf{Catatan:} Dalam praktik, uji t menjadi pilihan utama ketika σ
+populasi tidak diketahui. Uji z digunakan ketika σ diketahui atau ukuran
+sampel sangat besar.
+
+\bookmarksetup{startatroot}
+
+\chapter{3 Uji z}\label{uji-z}
+
+\section{3.1 Uji z Satu Sampel}\label{uji-z-satu-sampel}
+
+Rumus: \texttt{z\ =\ (mean(x)\ -\ mu0)\ /\ (sigma\ /\ sqrt(n))}.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{uji\_z1 }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(x, mu0, sigma, }\AttributeTok{arah =} \FunctionTok{c}\NormalTok{(}\StringTok{"dua"}\NormalTok{, }\StringTok{"kanan"}\NormalTok{, }\StringTok{"kiri"}\NormalTok{)) \{}
+\NormalTok{  arah }\OtherTok{\textless{}{-}} \FunctionTok{match.arg}\NormalTok{(arah)}
+\NormalTok{  z }\OtherTok{\textless{}{-}}\NormalTok{ (}\FunctionTok{mean}\NormalTok{(x) }\SpecialCharTok{{-}}\NormalTok{ mu0) }\SpecialCharTok{/}\NormalTok{ (sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(}\FunctionTok{length}\NormalTok{(x)))}
+\NormalTok{  p }\OtherTok{\textless{}{-}} \ControlFlowTok{switch}\NormalTok{(arah,}
+              \AttributeTok{dua =} \DecValTok{2} \SpecialCharTok{*} \FunctionTok{pnorm}\NormalTok{(}\SpecialCharTok{{-}}\FunctionTok{abs}\NormalTok{(z)),}
+              \AttributeTok{kanan =} \DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(z),}
+              \AttributeTok{kiri =} \FunctionTok{pnorm}\NormalTok{(z))}
+  \FunctionTok{c}\NormalTok{(}\AttributeTok{mean\_sampel =} \FunctionTok{mean}\NormalTok{(x), }\AttributeTok{z =}\NormalTok{ z, }\AttributeTok{p\_value =}\NormalTok{ p)}
+\NormalTok{\}}
+
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{111}\NormalTok{)}
+\NormalTok{berat }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(}\FunctionTok{rnorm}\NormalTok{(}\DecValTok{36}\NormalTok{, }\AttributeTok{mean =} \FloatTok{247.8}\NormalTok{, }\AttributeTok{sd =} \DecValTok{6}\NormalTok{), }\DecValTok{1}\NormalTok{)}
+\NormalTok{hasil\_z1 }\OtherTok{\textless{}{-}} \FunctionTok{uji\_z1}\NormalTok{(berat, }\AttributeTok{mu0 =} \DecValTok{250}\NormalTok{, }\AttributeTok{sigma =} \DecValTok{6}\NormalTok{)}
+\FunctionTok{round}\NormalTok{(hasil\_z1, }\DecValTok{4}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+mean_sampel           z     p_value 
+   245.9639     -4.0361      0.0001 
+\end{verbatim}
+
+\section{3.2 Uji z Dua Sampel}\label{uji-z-dua-sampel}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{uji\_z2 }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(x1, x2, }\AttributeTok{sigma1 =} \FunctionTok{sd}\NormalTok{(x1), }\AttributeTok{sigma2 =} \FunctionTok{sd}\NormalTok{(x2),}
+                   \AttributeTok{selisih0 =} \DecValTok{0}\NormalTok{, }\AttributeTok{conf =} \FloatTok{0.95}\NormalTok{) \{}
+\NormalTok{  se }\OtherTok{\textless{}{-}} \FunctionTok{sqrt}\NormalTok{(sigma1}\SpecialCharTok{\^{}}\DecValTok{2} \SpecialCharTok{/} \FunctionTok{length}\NormalTok{(x1) }\SpecialCharTok{+}\NormalTok{ sigma2}\SpecialCharTok{\^{}}\DecValTok{2} \SpecialCharTok{/} \FunctionTok{length}\NormalTok{(x2))}
+\NormalTok{  selisih }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(x1) }\SpecialCharTok{{-}} \FunctionTok{mean}\NormalTok{(x2)}
+\NormalTok{  z }\OtherTok{\textless{}{-}}\NormalTok{ (selisih }\SpecialCharTok{{-}}\NormalTok{ selisih0) }\SpecialCharTok{/}\NormalTok{ se}
+\NormalTok{  z\_kritis }\OtherTok{\textless{}{-}} \FunctionTok{qnorm}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ conf) }\SpecialCharTok{/} \DecValTok{2}\NormalTok{)}
+\NormalTok{  ci }\OtherTok{\textless{}{-}}\NormalTok{ selisih }\SpecialCharTok{+} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{) }\SpecialCharTok{*}\NormalTok{ z\_kritis }\SpecialCharTok{*}\NormalTok{ se}
+  \FunctionTok{c}\NormalTok{(}\AttributeTok{selisih =}\NormalTok{ selisih, }\AttributeTok{SE =}\NormalTok{ se, }\AttributeTok{z =}\NormalTok{ z,}
+    \AttributeTok{p\_value =} \DecValTok{2} \SpecialCharTok{*} \FunctionTok{pnorm}\NormalTok{(}\SpecialCharTok{{-}}\FunctionTok{abs}\NormalTok{(z)),}
+    \AttributeTok{CI\_bawah =}\NormalTok{ ci[}\DecValTok{1}\NormalTok{], }\AttributeTok{CI\_atas =}\NormalTok{ ci[}\DecValTok{2}\NormalTok{])}
+\NormalTok{\}}
+
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{112}\NormalTok{)}
+\NormalTok{bandung }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(}\FunctionTok{rlnorm}\NormalTok{(}\DecValTok{420}\NormalTok{, }\FunctionTok{log}\NormalTok{(}\DecValTok{185000}\NormalTok{), }\FloatTok{0.5}\NormalTok{), }\SpecialCharTok{{-}}\DecValTok{2}\NormalTok{)}
+\NormalTok{surabaya }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(}\FunctionTok{rlnorm}\NormalTok{(}\DecValTok{380}\NormalTok{, }\FunctionTok{log}\NormalTok{(}\DecValTok{172000}\NormalTok{), }\FloatTok{0.5}\NormalTok{), }\SpecialCharTok{{-}}\DecValTok{2}\NormalTok{)}
+
+\FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{Kota =} \FunctionTok{c}\NormalTok{(}\StringTok{"Bandung"}\NormalTok{, }\StringTok{"Surabaya"}\NormalTok{),}
+  \AttributeTok{Jumlah =} \FunctionTok{c}\NormalTok{(}\FunctionTok{length}\NormalTok{(bandung), }\FunctionTok{length}\NormalTok{(surabaya)),}
+  \AttributeTok{Rata\_rata =} \FunctionTok{c}\NormalTok{(}\FunctionTok{mean}\NormalTok{(bandung), }\FunctionTok{mean}\NormalTok{(surabaya)),}
+  \AttributeTok{SD =} \FunctionTok{c}\NormalTok{(}\FunctionTok{sd}\NormalTok{(bandung), }\FunctionTok{sd}\NormalTok{(surabaya))}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+      Kota Jumlah Rata_rata       SD
+1  Bandung    420  215654.3 113633.8
+2 Surabaya    380  204398.4 122396.1
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{round}\NormalTok{(}\FunctionTok{uji\_z2}\NormalTok{(bandung, surabaya), }\DecValTok{4}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   selisih         SE          z    p_value   CI_bawah    CI_atas 
+11255.8647  8376.6077     1.3437     0.1790 -5161.9848 27673.7141 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{boxplot}\NormalTok{(}\FunctionTok{list}\NormalTok{(}\AttributeTok{Bandung =}\NormalTok{ bandung, }\AttributeTok{Surabaya =}\NormalTok{ surabaya),}
+        \AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"skyblue"}\NormalTok{, }\StringTok{"wheat"}\NormalTok{),}
+        \AttributeTok{main =} \StringTok{"Perbandingan Nilai Belanja"}\NormalTok{,}
+        \AttributeTok{ylab =} \StringTok{"Nilai belanja (Rp)"}\NormalTok{, }\AttributeTok{las =} \DecValTok{1}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-3_files/figure-pdf/unnamed-chunk-3-1.pdf}}
+
+\textbf{Interpretasi:} Perhatikan p-value dan interval kepercayaan. Jika
+p-value \textgreater{} 0,05, bukti belum cukup untuk menyatakan
+rata-rata kedua kota berbeda.
+
+\bookmarksetup{startatroot}
+
+\chapter{4 Distribusi t dan Asumsinya}\label{distribusi-t-dan-asumsinya}
+
+Distribusi t memiliki ekor lebih tebal daripada distribusi normal,
+terutama ketika derajat bebas kecil.
+
+\section{4.1 Perbandingan Nilai Kritis Distribusi
+t}\label{perbandingan-nilai-kritis-distribusi-t}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df\_list }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{, }\DecValTok{5}\NormalTok{, }\DecValTok{10}\NormalTok{, }\DecValTok{30}\NormalTok{, }\DecValTok{100}\NormalTok{)}
+\NormalTok{tabel\_df }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{df =}\NormalTok{ df\_list,}
+  \AttributeTok{t\_kritis\_dua\_arah\_5\_persen =} \FunctionTok{round}\NormalTok{(}\FunctionTok{qt}\NormalTok{(}\FloatTok{0.975}\NormalTok{, df\_list), }\DecValTok{3}\NormalTok{),}
+  \AttributeTok{peluang\_dua\_arah\_jika\_batas\_1\_96 =} \FunctionTok{round}\NormalTok{(}\DecValTok{2} \SpecialCharTok{*} \FunctionTok{pt}\NormalTok{(}\SpecialCharTok{{-}}\FloatTok{1.96}\NormalTok{, df\_list), }\DecValTok{4}\NormalTok{)}
+\NormalTok{)}
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(tabel\_df, }\AttributeTok{caption =} \StringTok{"Nilai kritis distribusi t"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}rrr@{}}
+\caption{Nilai kritis distribusi t}\tabularnewline
+\toprule\noalign{}
+df & t\_kritis\_dua\_arah\_5\_persen &
+peluang\_dua\_arah\_jika\_batas\_1\_96 \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+df & t\_kritis\_dua\_arah\_5\_persen &
+peluang\_dua\_arah\_jika\_batas\_1\_96 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & 4.303 & 0.1891 \\
+5 & 2.571 & 0.1073 \\
+10 & 2.228 & 0.0784 \\
+30 & 2.042 & 0.0593 \\
+100 & 1.984 & 0.0528 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{curve}\NormalTok{(}\FunctionTok{dt}\NormalTok{(x, }\AttributeTok{df =} \DecValTok{2}\NormalTok{), }\AttributeTok{from =} \SpecialCharTok{{-}}\DecValTok{4}\NormalTok{, }\AttributeTok{to =} \DecValTok{4}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{,}
+      \AttributeTok{ylim =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\FloatTok{0.42}\NormalTok{), }\AttributeTok{main =} \StringTok{"Perbandingan Distribusi Normal dan t"}\NormalTok{,}
+      \AttributeTok{xlab =} \StringTok{"Nilai"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Kepadatan"}\NormalTok{)}
+\FunctionTok{curve}\NormalTok{(}\FunctionTok{dt}\NormalTok{(x, }\AttributeTok{df =} \DecValTok{5}\NormalTok{), }\AttributeTok{add =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{curve}\NormalTok{(}\FunctionTok{dt}\NormalTok{(x, }\AttributeTok{df =} \DecValTok{30}\NormalTok{), }\AttributeTok{add =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{lty =} \DecValTok{3}\NormalTok{)}
+\FunctionTok{curve}\NormalTok{(}\FunctionTok{dnorm}\NormalTok{(x), }\AttributeTok{add =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{lty =} \DecValTok{4}\NormalTok{)}
+\FunctionTok{legend}\NormalTok{(}\StringTok{"topright"}\NormalTok{,}
+       \AttributeTok{legend =} \FunctionTok{c}\NormalTok{(}\StringTok{"t df=2"}\NormalTok{, }\StringTok{"t df=5"}\NormalTok{, }\StringTok{"t df=30"}\NormalTok{, }\StringTok{"Normal"}\NormalTok{),}
+       \AttributeTok{lty =} \DecValTok{1}\SpecialCharTok{:}\DecValTok{4}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{bty =} \StringTok{"n"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-3_files/figure-pdf/unnamed-chunk-5-1.pdf}}
+
+\section{4.2 Asumsi Uji t}\label{asumsi-uji-t}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Asumsi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Arti
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cara memeriksa
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Sampel acak/independen & Observasi tidak saling memengaruhi & Periksa
+desain pengumpulan data \\
+Normalitas & Populasi atau selisih pasangan kira-kira normal &
+Histogram, boxplot, QQ-plot \\
+Kesamaan varians (pooled) & Varians dua populasi dianggap sama &
+Bandingkan SD; gunakan Welch bila ragu \\
+\end{longtable}
+}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Ukuran sampel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Syarat praktis normalitas
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+n \textless{} 15 & Data sebaiknya kira-kira normal dan tanpa outlier \\
+15 ≤ n \textless{} 40 & Sedikit menceng masih dapat diterima, tanpa
+outlier ekstrem \\
+n ≥ 40 & Umumnya lebih aman karena CLT \\
+\end{longtable}
+}
+
+\section{4.3 QQ-Plot: Memeriksa
+Normalitas}\label{qq-plot-memeriksa-normalitas}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{113}\NormalTok{)}
+\NormalTok{contoh\_normal }\OtherTok{\textless{}{-}} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{30}\NormalTok{, }\DecValTok{50}\NormalTok{, }\DecValTok{10}\NormalTok{)}
+\NormalTok{contoh\_menceng }\OtherTok{\textless{}{-}} \FunctionTok{rexp}\NormalTok{(}\DecValTok{30}\NormalTok{, }\FloatTok{0.1}\NormalTok{)}
+\NormalTok{contoh\_outlier }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FunctionTok{rnorm}\NormalTok{(}\DecValTok{29}\NormalTok{, }\DecValTok{50}\NormalTok{, }\DecValTok{5}\NormalTok{), }\DecValTok{95}\NormalTok{)}
+
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{3}\NormalTok{), }\AttributeTok{mar =} \FunctionTok{c}\NormalTok{(}\DecValTok{4}\NormalTok{, }\DecValTok{4}\NormalTok{, }\DecValTok{3}\NormalTok{, }\DecValTok{1}\NormalTok{))}
+\FunctionTok{qqnorm}\NormalTok{(contoh\_normal, }\AttributeTok{main =} \StringTok{"Data Normal"}\NormalTok{, }\AttributeTok{pch =} \DecValTok{16}\NormalTok{)}
+\FunctionTok{qqline}\NormalTok{(contoh\_normal, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{qqnorm}\NormalTok{(contoh\_menceng, }\AttributeTok{main =} \StringTok{"Menjulur Kanan"}\NormalTok{, }\AttributeTok{pch =} \DecValTok{16}\NormalTok{)}
+\FunctionTok{qqline}\NormalTok{(contoh\_menceng, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{qqnorm}\NormalTok{(contoh\_outlier, }\AttributeTok{main =} \StringTok{"Ada Outlier"}\NormalTok{, }\AttributeTok{pch =} \DecValTok{16}\NormalTok{)}
+\FunctionTok{qqline}\NormalTok{(contoh\_outlier, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-3_files/figure-pdf/unnamed-chunk-6-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+Titik yang mengikuti garis menunjukkan data mendekati normal. Pola
+melengkung dapat menunjukkan kemencengan, sedangkan titik yang jauh dari
+garis dapat menunjukkan outlier.
+
+\bookmarksetup{startatroot}
+
+\chapter{5 Uji t Satu Sampel}\label{uji-t-satu-sampel}
+
+Contoh: target rata-rata waktu penyelesaian tiket adalah paling lama 24
+jam. Apakah rata-rata waktu melebihi 24 jam?
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tiket }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FloatTok{22.5}\NormalTok{, }\FloatTok{27.1}\NormalTok{, }\FloatTok{25.8}\NormalTok{, }\FloatTok{19.4}\NormalTok{, }\FloatTok{30.2}\NormalTok{, }\FloatTok{26.7}\NormalTok{, }\FloatTok{24.9}\NormalTok{, }\FloatTok{21.3}\NormalTok{, }\FloatTok{28.4}\NormalTok{,}
+           \FloatTok{26.0}\NormalTok{, }\FloatTok{23.7}\NormalTok{, }\FloatTok{29.5}\NormalTok{, }\FloatTok{25.1}\NormalTok{, }\FloatTok{22.8}\NormalTok{, }\FloatTok{27.9}\NormalTok{, }\FloatTok{24.4}\NormalTok{, }\FloatTok{31.0}\NormalTok{, }\FloatTok{26.3}\NormalTok{)}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}\FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{n =} \FunctionTok{length}\NormalTok{(tiket), }\AttributeTok{Mean =} \FunctionTok{mean}\NormalTok{(tiket), }\AttributeTok{SD =} \FunctionTok{sd}\NormalTok{(tiket)}
+\NormalTok{), }\AttributeTok{digits =} \DecValTok{3}\NormalTok{, }\AttributeTok{caption =} \StringTok{"Ringkasan waktu penyelesaian tiket"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}rrr@{}}
+\caption{Ringkasan waktu penyelesaian tiket}\tabularnewline
+\toprule\noalign{}
+n & Mean & SD \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+n & Mean & SD \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+18 & 25.722 & 3.094 \\
+\end{longtable}
+
+Hipotesis: H0: μ ≤ 24 jam; H1: μ \textgreater{} 24 jam; α = 0,05.
+
+\section{5.1 Pemeriksaan Data dan
+Normalitas}\label{pemeriksaan-data-dan-normalitas}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+\FunctionTok{hist}\NormalTok{(tiket, }\AttributeTok{breaks =} \DecValTok{6}\NormalTok{, }\AttributeTok{col =} \StringTok{"skyblue"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Histogram Waktu Penyelesaian"}\NormalTok{, }\AttributeTok{xlab =} \StringTok{"Jam"}\NormalTok{)}
+\FunctionTok{qqnorm}\NormalTok{(tiket, }\AttributeTok{pch =} \DecValTok{16}\NormalTok{, }\AttributeTok{main =} \StringTok{"QQ{-}Plot Waktu Tiket"}\NormalTok{)}
+\FunctionTok{qqline}\NormalTok{(tiket, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-3_files/figure-pdf/unnamed-chunk-8-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\section{5.2 Perhitungan Manual dan Uji
+t}\label{perhitungan-manual-dan-uji-t}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{n\_t }\OtherTok{\textless{}{-}} \FunctionTok{length}\NormalTok{(tiket)}
+\NormalTok{t\_hit }\OtherTok{\textless{}{-}}\NormalTok{ (}\FunctionTok{mean}\NormalTok{(tiket) }\SpecialCharTok{{-}} \DecValTok{24}\NormalTok{) }\SpecialCharTok{/}\NormalTok{ (}\FunctionTok{sd}\NormalTok{(tiket) }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(n\_t))}
+\NormalTok{df\_t }\OtherTok{\textless{}{-}}\NormalTok{ n\_t }\SpecialCharTok{{-}} \DecValTok{1}
+\NormalTok{p\_manual }\OtherTok{\textless{}{-}} \DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pt}\NormalTok{(t\_hit, df\_t)}
+
+\FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{t\_hitung =}\NormalTok{ t\_hit,}
+  \AttributeTok{df =}\NormalTok{ df\_t,}
+  \AttributeTok{t\_kritis =} \FunctionTok{qt}\NormalTok{(}\FloatTok{0.95}\NormalTok{, df\_t),}
+  \AttributeTok{p\_value =}\NormalTok{ p\_manual}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  t_hitung df t_kritis    p_value
+1  2.36179 17 1.739607 0.01519043
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{hasil\_tiket }\OtherTok{\textless{}{-}} \FunctionTok{t.test}\NormalTok{(tiket, }\AttributeTok{mu =} \DecValTok{24}\NormalTok{, }\AttributeTok{alternative =} \StringTok{"greater"}\NormalTok{)}
+\NormalTok{hasil\_tiket}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    One Sample t-test
+
+data:  tiket
+t = 2.3618, df = 17, p-value = 0.01519
+alternative hypothesis: true mean is greater than 24
+95 percent confidence interval:
+ 24.4537     Inf
+sample estimates:
+mean of x 
+ 25.72222 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Interval kepercayaan dua arah 95\%}
+\FunctionTok{t.test}\NormalTok{(tiket)}\SpecialCharTok{$}\NormalTok{conf.int}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 24.18374 27.26070
+attr(,"conf.level")
+[1] 0.95
+\end{verbatim}
+
+\textbf{Kesimpulan:} Jika p-value \textless{} 0,05, H0 ditolak.
+Berdasarkan data contoh, rata-rata waktu penyelesaian tiket secara
+signifikan melebihi target 24 jam.
+
+\bookmarksetup{startatroot}
+
+\chapter{6 Uji t Dua Sampel
+Independen}\label{uji-t-dua-sampel-independen}
+
+Uji ini membandingkan rata-rata dua kelompok berbeda yang tidak
+berpasangan.
+
+\section{6.1 Pooled dan Welch}\label{pooled-dan-welch}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Aspek
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pooled
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Welch
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Asumsi varians & Varians dianggap sama & Tidak harus sama \\
+Derajat bebas & n1 + n2 - 2 & Rumus Welch-Satterthwaite \\
+Fungsi R & \texttt{t.test(x,\ y,\ var.equal\ =\ TRUE)} &
+\texttt{t.test(x,\ y)} \\
+Rekomendasi & Jika asumsi varians sama masuk akal & Pilihan bawaan yang
+lebih aman \\
+\end{longtable}
+}
+
+\section{6.2 Contoh Uji A/B Waktu
+Checkout}\label{contoh-uji-ab-waktu-checkout}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{114}\NormalTok{)}
+\NormalTok{desain\_A }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(}\FunctionTok{rnorm}\NormalTok{(}\DecValTok{28}\NormalTok{, }\AttributeTok{mean =} \DecValTok{74}\NormalTok{, }\AttributeTok{sd =} \DecValTok{14}\NormalTok{), }\DecValTok{1}\NormalTok{)}
+\NormalTok{desain\_B }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(}\FunctionTok{rnorm}\NormalTok{(}\DecValTok{32}\NormalTok{, }\AttributeTok{mean =} \DecValTok{65}\NormalTok{, }\AttributeTok{sd =} \DecValTok{11}\NormalTok{), }\DecValTok{1}\NormalTok{)}
+
+\NormalTok{ringkas }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(x) \{}
+  \FunctionTok{c}\NormalTok{(}\AttributeTok{n =} \FunctionTok{length}\NormalTok{(x), }\AttributeTok{Mean =} \FunctionTok{mean}\NormalTok{(x), }\AttributeTok{SD =} \FunctionTok{sd}\NormalTok{(x), }\AttributeTok{Median =} \FunctionTok{median}\NormalTok{(x))}
+\NormalTok{\}}
+
+\NormalTok{tabel\_checkout }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(}\FunctionTok{rbind}\NormalTok{(}
+  \AttributeTok{A\_lama =} \FunctionTok{ringkas}\NormalTok{(desain\_A),}
+  \AttributeTok{B\_baru =} \FunctionTok{ringkas}\NormalTok{(desain\_B)}
+\NormalTok{), }\DecValTok{2}\NormalTok{)}
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(tabel\_checkout, }\AttributeTok{caption =} \StringTok{"Ringkasan waktu checkout (detik)"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrrrr@{}}
+\caption{Ringkasan waktu checkout (detik)}\tabularnewline
+\toprule\noalign{}
+& n & Mean & SD & Median \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+& n & Mean & SD & Median \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A\_lama & 28 & 73.50 & 15.41 & 75.50 \\
+B\_baru & 32 & 65.83 & 10.19 & 64.15 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{boxplot}\NormalTok{(}\FunctionTok{list}\NormalTok{(}\StringTok{"A (lama)"} \OtherTok{=}\NormalTok{ desain\_A, }\StringTok{"B (baru)"} \OtherTok{=}\NormalTok{ desain\_B),}
+        \AttributeTok{horizontal =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"wheat"}\NormalTok{, }\StringTok{"skyblue"}\NormalTok{),}
+        \AttributeTok{main =} \StringTok{"Perbandingan Waktu Checkout"}\NormalTok{,}
+        \AttributeTok{xlab =} \StringTok{"Waktu checkout (detik)"}\NormalTok{, }\AttributeTok{las =} \DecValTok{1}\NormalTok{)}
+\FunctionTok{stripchart}\NormalTok{(}\FunctionTok{list}\NormalTok{(desain\_A, desain\_B), }\AttributeTok{add =} \ConstantTok{TRUE}\NormalTok{,}
+           \AttributeTok{method =} \StringTok{"jitter"}\NormalTok{, }\AttributeTok{pch =} \DecValTok{16}\NormalTok{, }\AttributeTok{col =} \StringTok{"darkgray"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-3_files/figure-pdf/unnamed-chunk-12-1.pdf}}
+
+Hipotesis: H0: μA = μB; H1: μA ≠ μB; α = 0,05.
+
+\subsection{6.2.1 Perhitungan Manual
+Welch}\label{perhitungan-manual-welch}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{n1 }\OtherTok{\textless{}{-}} \FunctionTok{length}\NormalTok{(desain\_A)}
+\NormalTok{n2 }\OtherTok{\textless{}{-}} \FunctionTok{length}\NormalTok{(desain\_B)}
+\NormalTok{v1 }\OtherTok{\textless{}{-}} \FunctionTok{var}\NormalTok{(desain\_A)}
+\NormalTok{v2 }\OtherTok{\textless{}{-}} \FunctionTok{var}\NormalTok{(desain\_B)}
+\NormalTok{se\_w }\OtherTok{\textless{}{-}} \FunctionTok{sqrt}\NormalTok{(v1 }\SpecialCharTok{/}\NormalTok{ n1 }\SpecialCharTok{+}\NormalTok{ v2 }\SpecialCharTok{/}\NormalTok{ n2)}
+\NormalTok{t\_w }\OtherTok{\textless{}{-}}\NormalTok{ (}\FunctionTok{mean}\NormalTok{(desain\_A) }\SpecialCharTok{{-}} \FunctionTok{mean}\NormalTok{(desain\_B)) }\SpecialCharTok{/}\NormalTok{ se\_w}
+\NormalTok{df\_w }\OtherTok{\textless{}{-}}\NormalTok{ (v1 }\SpecialCharTok{/}\NormalTok{ n1 }\SpecialCharTok{+}\NormalTok{ v2 }\SpecialCharTok{/}\NormalTok{ n2)}\SpecialCharTok{\^{}}\DecValTok{2} \SpecialCharTok{/}
+\NormalTok{  ((v1 }\SpecialCharTok{/}\NormalTok{ n1)}\SpecialCharTok{\^{}}\DecValTok{2} \SpecialCharTok{/}\NormalTok{ (n1 }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{) }\SpecialCharTok{+}\NormalTok{ (v2 }\SpecialCharTok{/}\NormalTok{ n2)}\SpecialCharTok{\^{}}\DecValTok{2} \SpecialCharTok{/}\NormalTok{ (n2 }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{))}
+\NormalTok{p\_w }\OtherTok{\textless{}{-}} \DecValTok{2} \SpecialCharTok{*} \FunctionTok{pt}\NormalTok{(}\SpecialCharTok{{-}}\FunctionTok{abs}\NormalTok{(t\_w), df\_w)}
+
+\FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{selisih\_mean =} \FunctionTok{mean}\NormalTok{(desain\_A) }\SpecialCharTok{{-}} \FunctionTok{mean}\NormalTok{(desain\_B),}
+  \AttributeTok{SE =}\NormalTok{ se\_w, }\AttributeTok{t =}\NormalTok{ t\_w, }\AttributeTok{df =}\NormalTok{ df\_w, }\AttributeTok{p\_value =}\NormalTok{ p\_w}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  selisih_mean       SE        t       df    p_value
+1     7.671429 3.424663 2.240053 45.77805 0.02998521
+\end{verbatim}
+
+\subsection{6.2.2 Dengan t.test()}\label{dengan-t.test}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{hasil\_welch }\OtherTok{\textless{}{-}} \FunctionTok{t.test}\NormalTok{(desain\_A, desain\_B)}
+\NormalTok{hasil\_pooled }\OtherTok{\textless{}{-}} \FunctionTok{t.test}\NormalTok{(desain\_A, desain\_B, }\AttributeTok{var.equal =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{hasil\_welch}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    Welch Two Sample t-test
+
+data:  desain_A and desain_B
+t = 2.2401, df = 45.778, p-value = 0.02999
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+  0.7770369 14.5658202
+sample estimates:
+mean of x mean of y 
+ 73.49643  65.82500 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{hasil\_pooled}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    Two Sample t-test
+
+data:  desain_A and desain_B
+t = 2.3004, df = 58, p-value = 0.02504
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+  0.9959503 14.3469068
+sample estimates:
+mean of x mean of y 
+ 73.49643  65.82500 
+\end{verbatim}
+
+\subsection{6.2.3 Besar Efek Cohen's d}\label{besar-efek-cohens-d}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{cohen\_d }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(x, y) \{}
+\NormalTok{  sp }\OtherTok{\textless{}{-}} \FunctionTok{sqrt}\NormalTok{(((}\FunctionTok{length}\NormalTok{(x) }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{) }\SpecialCharTok{*} \FunctionTok{var}\NormalTok{(x) }\SpecialCharTok{+}
+\NormalTok{                (}\FunctionTok{length}\NormalTok{(y) }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{) }\SpecialCharTok{*} \FunctionTok{var}\NormalTok{(y)) }\SpecialCharTok{/}
+\NormalTok{               (}\FunctionTok{length}\NormalTok{(x) }\SpecialCharTok{+} \FunctionTok{length}\NormalTok{(y) }\SpecialCharTok{{-}} \DecValTok{2}\NormalTok{))}
+\NormalTok{  (}\FunctionTok{mean}\NormalTok{(x) }\SpecialCharTok{{-}} \FunctionTok{mean}\NormalTok{(y)) }\SpecialCharTok{/}\NormalTok{ sp}
+\NormalTok{\}}
+
+\NormalTok{d\_checkout }\OtherTok{\textless{}{-}} \FunctionTok{cohen\_d}\NormalTok{(desain\_A, desain\_B)}
+\NormalTok{d\_checkout}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 0.5952758
+\end{verbatim}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Nilai absolut Cohen's d & Interpretasi \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Sekitar 0,2 & Kecil \\
+Sekitar 0,5 & Sedang \\
+0,8 atau lebih & Besar \\
+\end{longtable}
+}
+
+\textbf{Kesimpulan:} Bandingkan p-value dengan 0,05. Pada data contoh,
+desain baru memiliki rata-rata waktu checkout lebih rendah daripada
+desain lama.
+
+\section{6.3 Simulasi Mengapa Welch Lebih
+Aman}\label{simulasi-mengapa-welch-lebih-aman}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{115}\NormalTok{)}
+\NormalTok{sim\_tipe1 }\OtherTok{\textless{}{-}} \FunctionTok{replicate}\NormalTok{(}\DecValTok{5000}\NormalTok{, \{}
+\NormalTok{  x }\OtherTok{\textless{}{-}} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{10}\NormalTok{, }\DecValTok{50}\NormalTok{, }\DecValTok{15}\NormalTok{)}
+\NormalTok{  y }\OtherTok{\textless{}{-}} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{40}\NormalTok{, }\DecValTok{50}\NormalTok{, }\DecValTok{5}\NormalTok{)}
+  \FunctionTok{c}\NormalTok{(}\AttributeTok{Pooled =} \FunctionTok{t.test}\NormalTok{(x, y, }\AttributeTok{var.equal =} \ConstantTok{TRUE}\NormalTok{)}\SpecialCharTok{$}\NormalTok{p.value }\SpecialCharTok{\textless{}=} \FloatTok{0.05}\NormalTok{,}
+    \AttributeTok{Welch =} \FunctionTok{t.test}\NormalTok{(x, y)}\SpecialCharTok{$}\NormalTok{p.value }\SpecialCharTok{\textless{}=} \FloatTok{0.05}\NormalTok{)}
+\NormalTok{\})}
+
+\NormalTok{tingkat\_error }\OtherTok{\textless{}{-}} \FunctionTok{rowMeans}\NormalTok{(sim\_tipe1)}
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}\FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{Metode =} \FunctionTok{names}\NormalTok{(tingkat\_error),}
+  \AttributeTok{Proporsi\_menolak\_H0 =} \FunctionTok{as.numeric}\NormalTok{(tingkat\_error)}
+\NormalTok{), }\AttributeTok{digits =} \DecValTok{3}\NormalTok{, }\AttributeTok{caption =} \StringTok{"Simulasi kesalahan Tipe I"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lr@{}}
+\caption{Simulasi kesalahan Tipe I}\tabularnewline
+\toprule\noalign{}
+Metode & Proporsi\_menolak\_H0 \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Metode & Proporsi\_menolak\_H0 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Pooled & 0.255 \\
+Welch & 0.052 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{barplot}\NormalTok{(tingkat\_error, }\AttributeTok{ylim =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\FunctionTok{max}\NormalTok{(tingkat\_error) }\SpecialCharTok{*} \FloatTok{1.2}\NormalTok{),}
+        \AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"salmon"}\NormalTok{, }\StringTok{"skyblue"}\NormalTok{),}
+        \AttributeTok{main =} \StringTok{"Perbandingan Tingkat Kesalahan Tipe I"}\NormalTok{,}
+        \AttributeTok{ylab =} \StringTok{"Proporsi menolak H0"}\NormalTok{,}
+        \AttributeTok{xlab =} \StringTok{"Metode uji"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{h =} \FloatTok{0.05}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{)}
+\FunctionTok{legend}\NormalTok{(}\StringTok{"topright"}\NormalTok{, }\StringTok{"Batas alpha = 0,05"}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{bty =} \StringTok{"n"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-3_files/figure-pdf/unnamed-chunk-17-1.pdf}}
+
+\bookmarksetup{startatroot}
+
+\chapter{7 Uji t Berpasangan}\label{uji-t-berpasangan}
+
+Uji berpasangan digunakan ketika dua pengukuran berasal dari subjek yang
+sama. Analisis dilakukan pada selisih setiap pasangan.
+
+\section{7.1 Contoh Skor Sebelum dan Sesudah
+Pelatihan}\label{contoh-skor-sebelum-dan-sesudah-pelatihan}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pelatihan }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{karyawan =} \FunctionTok{paste0}\NormalTok{(}\StringTok{"K"}\NormalTok{, }\FunctionTok{sprintf}\NormalTok{(}\StringTok{"\%02d"}\NormalTok{, }\DecValTok{1}\SpecialCharTok{:}\DecValTok{12}\NormalTok{)),}
+  \AttributeTok{sebelum =} \FunctionTok{c}\NormalTok{(}\DecValTok{52}\NormalTok{, }\DecValTok{68}\NormalTok{, }\DecValTok{45}\NormalTok{, }\DecValTok{71}\NormalTok{, }\DecValTok{60}\NormalTok{, }\DecValTok{55}\NormalTok{, }\DecValTok{80}\NormalTok{, }\DecValTok{48}\NormalTok{, }\DecValTok{63}\NormalTok{, }\DecValTok{58}\NormalTok{, }\DecValTok{74}\NormalTok{, }\DecValTok{66}\NormalTok{),}
+  \AttributeTok{sesudah =} \FunctionTok{c}\NormalTok{(}\DecValTok{58}\NormalTok{, }\DecValTok{72}\NormalTok{, }\DecValTok{50}\NormalTok{, }\DecValTok{74}\NormalTok{, }\DecValTok{67}\NormalTok{, }\DecValTok{57}\NormalTok{, }\DecValTok{84}\NormalTok{, }\DecValTok{55}\NormalTok{, }\DecValTok{66}\NormalTok{, }\DecValTok{65}\NormalTok{, }\DecValTok{77}\NormalTok{, }\DecValTok{70}\NormalTok{)}
+\NormalTok{)}
+\NormalTok{pelatihan}\SpecialCharTok{$}\NormalTok{selisih }\OtherTok{\textless{}{-}}\NormalTok{ pelatihan}\SpecialCharTok{$}\NormalTok{sesudah }\SpecialCharTok{{-}}\NormalTok{ pelatihan}\SpecialCharTok{$}\NormalTok{sebelum}
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(pelatihan, }\AttributeTok{caption =} \StringTok{"Skor karyawan sebelum dan sesudah pelatihan"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrrr@{}}
+\caption{Skor karyawan sebelum dan sesudah pelatihan}\tabularnewline
+\toprule\noalign{}
+karyawan & sebelum & sesudah & selisih \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+karyawan & sebelum & sesudah & selisih \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+K01 & 52 & 58 & 6 \\
+K02 & 68 & 72 & 4 \\
+K03 & 45 & 50 & 5 \\
+K04 & 71 & 74 & 3 \\
+K05 & 60 & 67 & 7 \\
+K06 & 55 & 57 & 2 \\
+K07 & 80 & 84 & 4 \\
+K08 & 48 & 55 & 7 \\
+K09 & 63 & 66 & 3 \\
+K10 & 58 & 65 & 7 \\
+K11 & 74 & 77 & 3 \\
+K12 & 66 & 70 & 4 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}\FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{Rata\_rata\_selisih =} \FunctionTok{mean}\NormalTok{(pelatihan}\SpecialCharTok{$}\NormalTok{selisih),}
+  \AttributeTok{SD\_selisih =} \FunctionTok{sd}\NormalTok{(pelatihan}\SpecialCharTok{$}\NormalTok{selisih)}
+\NormalTok{), }\AttributeTok{digits =} \DecValTok{3}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rr@{}}
+\toprule\noalign{}
+Rata\_rata\_selisih & SD\_selisih \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+4.583 & 1.782 \\
+\end{longtable}
+}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+\FunctionTok{matplot}\NormalTok{(}\FunctionTok{t}\NormalTok{(pelatihan[, }\FunctionTok{c}\NormalTok{(}\StringTok{"sebelum"}\NormalTok{, }\StringTok{"sesudah"}\NormalTok{)]),}
+        \AttributeTok{type =} \StringTok{"b"}\NormalTok{, }\AttributeTok{pch =} \DecValTok{16}\NormalTok{, }\AttributeTok{lty =} \DecValTok{1}\NormalTok{,}
+        \AttributeTok{xaxt =} \StringTok{"n"}\NormalTok{, }\AttributeTok{xlim =} \FunctionTok{c}\NormalTok{(}\FloatTok{0.8}\NormalTok{, }\FloatTok{2.2}\NormalTok{),}
+        \AttributeTok{ylab =} \StringTok{"Skor tes"}\NormalTok{, }\AttributeTok{main =} \StringTok{"Skor Setiap Karyawan"}\NormalTok{)}
+\FunctionTok{axis}\NormalTok{(}\DecValTok{1}\NormalTok{, }\AttributeTok{at =} \DecValTok{1}\SpecialCharTok{:}\DecValTok{2}\NormalTok{, }\AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Sebelum"}\NormalTok{, }\StringTok{"Sesudah"}\NormalTok{))}
+\FunctionTok{hist}\NormalTok{(pelatihan}\SpecialCharTok{$}\NormalTok{selisih, }\AttributeTok{breaks =} \FunctionTok{seq}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{8}\NormalTok{, }\AttributeTok{by =} \DecValTok{1}\NormalTok{),}
+     \AttributeTok{col =} \StringTok{"lightgreen"}\NormalTok{, }\AttributeTok{main =} \StringTok{"Distribusi Selisih"}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"Sesudah {-} Sebelum"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =} \DecValTok{0}\NormalTok{, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-3_files/figure-pdf/unnamed-chunk-20-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+Hipotesis: H0: μd ≤ 0; H1: μd \textgreater{} 0; α = 0,05.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{hasil\_paired }\OtherTok{\textless{}{-}} \FunctionTok{t.test}\NormalTok{(}
+\NormalTok{  pelatihan}\SpecialCharTok{$}\NormalTok{sesudah, pelatihan}\SpecialCharTok{$}\NormalTok{sebelum,}
+  \AttributeTok{paired =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{alternative =} \StringTok{"greater"}
+\NormalTok{)}
+\NormalTok{hasil\_paired}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    Paired t-test
+
+data:  pelatihan$sesudah and pelatihan$sebelum
+t = 8.9115, df = 11, p-value = 1.154e-06
+alternative hypothesis: true mean difference is greater than 0
+95 percent confidence interval:
+ 3.659682      Inf
+sample estimates:
+mean difference 
+       4.583333 
+\end{verbatim}
+
+\section{7.2 Mengapa Pasangan Penting?}\label{mengapa-pasangan-penting}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{hasil\_benar }\OtherTok{\textless{}{-}} \FunctionTok{t.test}\NormalTok{(pelatihan}\SpecialCharTok{$}\NormalTok{sesudah, pelatihan}\SpecialCharTok{$}\NormalTok{sebelum,}
+                      \AttributeTok{paired =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{hasil\_keliru }\OtherTok{\textless{}{-}} \FunctionTok{t.test}\NormalTok{(pelatihan}\SpecialCharTok{$}\NormalTok{sesudah, pelatihan}\SpecialCharTok{$}\NormalTok{sebelum)}
+
+\NormalTok{perbandingan }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{Analisis =} \FunctionTok{c}\NormalTok{(}\StringTok{"Berpasangan (benar)"}\NormalTok{, }\StringTok{"Independen (keliru)"}\NormalTok{),}
+  \AttributeTok{t =} \FunctionTok{c}\NormalTok{(}\FunctionTok{unname}\NormalTok{(hasil\_benar}\SpecialCharTok{$}\NormalTok{statistic), }\FunctionTok{unname}\NormalTok{(hasil\_keliru}\SpecialCharTok{$}\NormalTok{statistic)),}
+  \AttributeTok{p\_value =} \FunctionTok{c}\NormalTok{(hasil\_benar}\SpecialCharTok{$}\NormalTok{p.value, hasil\_keliru}\SpecialCharTok{$}\NormalTok{p.value)}
+\NormalTok{)}
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(perbandingan, }\AttributeTok{digits =} \DecValTok{4}\NormalTok{,}
+             \AttributeTok{caption =} \StringTok{"Perbandingan analisis data yang sama"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrr@{}}
+\caption{Perbandingan analisis data yang sama}\tabularnewline
+\toprule\noalign{}
+Analisis & t & p\_value \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Analisis & t & p\_value \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Berpasangan (benar) & 8.9115 & 0.0000 \\
+Independen (keliru) & 1.0888 & 0.2881 \\
+\end{longtable}
+
+Data berpasangan mengurangi variasi antarindividu dan berfokus pada
+perubahan setiap orang. Jangan menggunakan uji berpasangan jika tidak
+ada hubungan alami antara observasi.
+
+\bookmarksetup{startatroot}
+
+\chapter{8 Menafsirkan dan Melaporkan
+Hasil}\label{menafsirkan-dan-melaporkan-hasil}
+
+\section{8.1 Anatomi Output t.test()}\label{anatomi-output-t.test}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Bagian output
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Arti
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{t} & Statistik uji \\
+\texttt{df} & Derajat bebas \\
+\texttt{p-value} & Peluang memperoleh hasil seekstrem ini jika H0
+benar \\
+\texttt{alternative\ hypothesis} & Arah hipotesis alternatif \\
+\texttt{confidence\ interval} & Rentang nilai yang masuk akal untuk
+parameter \\
+\texttt{sample\ estimates} & Rata-rata sampel atau rata-rata selisih \\
+\end{longtable}
+}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{hasil }\OtherTok{\textless{}{-}} \FunctionTok{t.test}\NormalTok{(desain\_A, desain\_B)}
+\FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{t =} \FunctionTok{unname}\NormalTok{(hasil}\SpecialCharTok{$}\NormalTok{statistic),}
+  \AttributeTok{df =} \FunctionTok{unname}\NormalTok{(hasil}\SpecialCharTok{$}\NormalTok{parameter),}
+  \AttributeTok{p\_value =}\NormalTok{ hasil}\SpecialCharTok{$}\NormalTok{p.value,}
+  \AttributeTok{CI\_bawah =}\NormalTok{ hasil}\SpecialCharTok{$}\NormalTok{conf.int[}\DecValTok{1}\NormalTok{],}
+  \AttributeTok{CI\_atas =}\NormalTok{ hasil}\SpecialCharTok{$}\NormalTok{conf.int[}\DecValTok{2}\NormalTok{]}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+         t       df    p_value  CI_bawah  CI_atas
+1 2.240053 45.77805 0.02998521 0.7770369 14.56582
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{hasil}\SpecialCharTok{$}\NormalTok{estimate}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+mean of x mean of y 
+ 73.49643  65.82500 
+\end{verbatim}
+
+\section{8.2 Format Pelaporan}\label{format-pelaporan}
+
+Contoh kalimat laporan:
+
+``Uji t Welch menunjukkan waktu checkout desain baru lebih cepat
+daripada desain lama. Hasil dilaporkan dengan nilai t, derajat bebas,
+p-value, selisih rata-rata, interval kepercayaan 95\%, dan Cohen's d.''
+
+\bookmarksetup{startatroot}
+
+\chapter{9 Studi Kasus: Evaluasi Program Pelatihan
+Analitik}\label{studi-kasus-evaluasi-program-pelatihan-analitik}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{2026}\NormalTok{)}
+\NormalTok{n\_lur }\OtherTok{\textless{}{-}} \DecValTok{20}
+\NormalTok{n\_dar }\OtherTok{\textless{}{-}} \DecValTok{24}
+\NormalTok{kasus }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{format =} \FunctionTok{c}\NormalTok{(}\FunctionTok{rep}\NormalTok{(}\StringTok{"Luring"}\NormalTok{, n\_lur), }\FunctionTok{rep}\NormalTok{(}\StringTok{"Daring"}\NormalTok{, n\_dar)),}
+  \AttributeTok{pre =} \FunctionTok{round}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\FunctionTok{rnorm}\NormalTok{(n\_lur, }\DecValTok{58}\NormalTok{, }\DecValTok{10}\NormalTok{), }\FunctionTok{rnorm}\NormalTok{(n\_dar, }\DecValTok{57}\NormalTok{, }\DecValTok{11}\NormalTok{)))}
+\NormalTok{)}
+\NormalTok{kasus}\SpecialCharTok{$}\NormalTok{post }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(kasus}\SpecialCharTok{$}\NormalTok{pre }\SpecialCharTok{+}
+  \FunctionTok{ifelse}\NormalTok{(kasus}\SpecialCharTok{$}\NormalTok{format }\SpecialCharTok{==} \StringTok{"Luring"}\NormalTok{,}
+         \FunctionTok{rnorm}\NormalTok{(n\_lur, }\DecValTok{14}\NormalTok{, }\DecValTok{5}\NormalTok{), }\FunctionTok{rnorm}\NormalTok{(n\_dar, }\DecValTok{10}\NormalTok{, }\DecValTok{6}\NormalTok{)))}
+\NormalTok{kasus}\SpecialCharTok{$}\NormalTok{gain }\OtherTok{\textless{}{-}}\NormalTok{ kasus}\SpecialCharTok{$}\NormalTok{post }\SpecialCharTok{{-}}\NormalTok{ kasus}\SpecialCharTok{$}\NormalTok{pre}
+
+\NormalTok{ringkasan\_kasus }\OtherTok{\textless{}{-}} \FunctionTok{aggregate}\NormalTok{(}
+  \FunctionTok{cbind}\NormalTok{(pre, post, gain) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ format,}
+  \AttributeTok{data =}\NormalTok{ kasus, }\AttributeTok{FUN =}\NormalTok{ mean}
+\NormalTok{)}
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(ringkasan\_kasus, }\AttributeTok{digits =} \DecValTok{2}\NormalTok{,}
+             \AttributeTok{caption =} \StringTok{"Rata{-}rata pre{-}test, post{-}test, dan gain"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrrr@{}}
+\caption{Rata-rata pre-test, post-test, dan gain}\tabularnewline
+\toprule\noalign{}
+format & pre & post & gain \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+format & pre & post & gain \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Daring & 59.29 & 68.79 & 9.5 \\
+Luring & 54.05 & 67.05 & 13.0 \\
+\end{longtable}
+
+\section{9.1 Pertanyaan 1: Apakah Rata-rata Post-test Mencapai
+70?}\label{pertanyaan-1-apakah-rata-rata-post-test-mencapai-70}
+
+H0: μ ≤ 70; H1: μ \textgreater{} 70.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{q1 }\OtherTok{\textless{}{-}} \FunctionTok{t.test}\NormalTok{(kasus}\SpecialCharTok{$}\NormalTok{post, }\AttributeTok{mu =} \DecValTok{70}\NormalTok{, }\AttributeTok{alternative =} \StringTok{"greater"}\NormalTok{)}
+\NormalTok{q1}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    One Sample t-test
+
+data:  kasus$post
+t = -1.3012, df = 43, p-value = 0.8999
+alternative hypothesis: true mean is greater than 70
+95 percent confidence interval:
+ 65.41608      Inf
+sample estimates:
+mean of x 
+       68 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{hist}\NormalTok{(kasus}\SpecialCharTok{$}\NormalTok{post, }\AttributeTok{col =} \StringTok{"skyblue"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Distribusi Nilai Post{-}test"}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"Nilai post{-}test"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =} \DecValTok{70}\NormalTok{, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-3_files/figure-pdf/unnamed-chunk-26-1.pdf}}
+
+\section{9.2 Pertanyaan 2: Apakah Pelatihan Meningkatkan
+Skor?}\label{pertanyaan-2-apakah-pelatihan-meningkatkan-skor}
+
+H0: μd ≤ 0; H1: μd \textgreater{} 0.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{q2 }\OtherTok{\textless{}{-}} \FunctionTok{t.test}\NormalTok{(kasus}\SpecialCharTok{$}\NormalTok{post, kasus}\SpecialCharTok{$}\NormalTok{pre,}
+             \AttributeTok{paired =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{alternative =} \StringTok{"greater"}\NormalTok{)}
+\NormalTok{q2}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    Paired t-test
+
+data:  kasus$post and kasus$pre
+t = 13.093, df = 43, p-value < 2.2e-16
+alternative hypothesis: true mean difference is greater than 0
+95 percent confidence interval:
+ 9.666886      Inf
+sample estimates:
+mean difference 
+       11.09091 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{boxplot}\NormalTok{(kasus}\SpecialCharTok{$}\NormalTok{gain, }\AttributeTok{horizontal =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{col =} \StringTok{"lightgreen"}\NormalTok{,}
+        \AttributeTok{main =} \StringTok{"Distribusi Kenaikan Skor"}\NormalTok{,}
+        \AttributeTok{xlab =} \StringTok{"Kenaikan skor (post{-}test {-} pre{-}test)"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-3_files/figure-pdf/unnamed-chunk-28-1.pdf}}
+
+\section{9.3 Pertanyaan 3: Apakah Kenaikan Berbeda antara Luring dan
+Daring?}\label{pertanyaan-3-apakah-kenaikan-berbeda-antara-luring-dan-daring}
+
+H0: μ\_luring = μ\_daring; H1: μ\_luring ≠ μ\_daring.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{gain\_lur }\OtherTok{\textless{}{-}}\NormalTok{ kasus}\SpecialCharTok{$}\NormalTok{gain[kasus}\SpecialCharTok{$}\NormalTok{format }\SpecialCharTok{==} \StringTok{"Luring"}\NormalTok{]}
+\NormalTok{gain\_dar }\OtherTok{\textless{}{-}}\NormalTok{ kasus}\SpecialCharTok{$}\NormalTok{gain[kasus}\SpecialCharTok{$}\NormalTok{format }\SpecialCharTok{==} \StringTok{"Daring"}\NormalTok{]}
+
+\NormalTok{q3 }\OtherTok{\textless{}{-}} \FunctionTok{t.test}\NormalTok{(gain\_lur, gain\_dar)}
+\NormalTok{q3}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    Welch Two Sample t-test
+
+data:  gain_lur and gain_dar
+t = 2.248, df = 37.199, p-value = 0.03059
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ 0.3459328 6.6540672
+sample estimates:
+mean of x mean of y 
+     13.0       9.5 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cohen\_d}\NormalTok{(gain\_lur, gain\_dar)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 0.6483388
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{boxplot}\NormalTok{(}\FunctionTok{list}\NormalTok{(}\AttributeTok{Luring =}\NormalTok{ gain\_lur, }\AttributeTok{Daring =}\NormalTok{ gain\_dar),}
+        \AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"lightgreen"}\NormalTok{, }\StringTok{"skyblue"}\NormalTok{),}
+        \AttributeTok{main =} \StringTok{"Kenaikan Skor menurut Format Pelatihan"}\NormalTok{,}
+        \AttributeTok{ylab =} \StringTok{"Kenaikan skor"}\NormalTok{)}
+\FunctionTok{stripchart}\NormalTok{(}\FunctionTok{list}\NormalTok{(gain\_lur, gain\_dar), }\AttributeTok{add =} \ConstantTok{TRUE}\NormalTok{,}
+           \AttributeTok{vertical =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{method =} \StringTok{"jitter"}\NormalTok{,}
+           \AttributeTok{pch =} \DecValTok{16}\NormalTok{, }\AttributeTok{col =} \StringTok{"darkgray"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-3_files/figure-pdf/unnamed-chunk-30-1.pdf}}
+
+\section{9.4 Tabel Ringkasan Tiga
+Pertanyaan}\label{tabel-ringkasan-tiga-pertanyaan}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tabel\_q }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{Pertanyaan =} \FunctionTok{c}\NormalTok{(}\StringTok{"Post{-}test dibanding 70"}\NormalTok{,}
+                 \StringTok{"Peningkatan pre{-}post"}\NormalTok{,}
+                 \StringTok{"Gain luring vs daring"}\NormalTok{),}
+  \AttributeTok{Jenis\_uji =} \FunctionTok{c}\NormalTok{(}\StringTok{"t satu sampel"}\NormalTok{, }\StringTok{"t berpasangan"}\NormalTok{, }\StringTok{"t independen Welch"}\NormalTok{),}
+  \AttributeTok{Statistik\_t =} \FunctionTok{c}\NormalTok{(}\FunctionTok{unname}\NormalTok{(q1}\SpecialCharTok{$}\NormalTok{statistic),}
+                  \FunctionTok{unname}\NormalTok{(q2}\SpecialCharTok{$}\NormalTok{statistic),}
+                  \FunctionTok{unname}\NormalTok{(q3}\SpecialCharTok{$}\NormalTok{statistic)),}
+  \AttributeTok{df =} \FunctionTok{c}\NormalTok{(}\FunctionTok{unname}\NormalTok{(q1}\SpecialCharTok{$}\NormalTok{parameter),}
+         \FunctionTok{unname}\NormalTok{(q2}\SpecialCharTok{$}\NormalTok{parameter),}
+         \FunctionTok{unname}\NormalTok{(q3}\SpecialCharTok{$}\NormalTok{parameter)),}
+  \AttributeTok{p\_value =} \FunctionTok{c}\NormalTok{(q1}\SpecialCharTok{$}\NormalTok{p.value, q2}\SpecialCharTok{$}\NormalTok{p.value, q3}\SpecialCharTok{$}\NormalTok{p.value)}
+\NormalTok{)}
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(tabel\_q, }\AttributeTok{digits =} \DecValTok{4}\NormalTok{,}
+             \AttributeTok{caption =} \StringTok{"Ringkasan hasil studi kasus"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3286}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2714}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1714}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1143}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1143}}@{}}
+\caption{Ringkasan hasil studi kasus}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Pertanyaan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Jenis\_uji
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Statistik\_t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+df
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p\_value
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Pertanyaan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Jenis\_uji
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Statistik\_t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+df
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p\_value
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Post-test dibanding 70 & t satu sampel & -1.3012 & 43.0000 & 0.8999 \\
+Peningkatan pre-post & t berpasangan & 13.0929 & 43.0000 & 0.0000 \\
+Gain luring vs daring & t independen Welch & 2.2480 & 37.1993 &
+0.0306 \\
+\end{longtable}
+
+\textbf{Pembahasan:} Pertanyaan pertama membandingkan satu kelompok
+dengan angka acuan. Pertanyaan kedua membandingkan dua pengukuran pada
+orang yang sama. Pertanyaan ketiga membandingkan dua kelompok peserta
+yang berbeda. Penggunaan gain membantu memperhitungkan perbedaan skor
+awal, tetapi kesimpulan sebab-akibat tetap memerlukan desain penelitian
+yang baik.
+
+\bookmarksetup{startatroot}
+
+\chapter{10 Latihan Mandiri}\label{latihan-mandiri-2}
+
+\section{10.1 Latihan A: Dataset sleep (Uji t
+Berpasangan)}\label{latihan-a-dataset-sleep-uji-t-berpasangan}
+
+Setiap pasien menerima kedua obat, sehingga datanya berpasangan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{sleep\_wide }\OtherTok{\textless{}{-}} \FunctionTok{reshape}\NormalTok{(sleep, }\AttributeTok{idvar =} \StringTok{"ID"}\NormalTok{,}
+                      \AttributeTok{timevar =} \StringTok{"group"}\NormalTok{, }\AttributeTok{direction =} \StringTok{"wide"}\NormalTok{)}
+\FunctionTok{names}\NormalTok{(sleep\_wide) }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"ID"}\NormalTok{, }\StringTok{"obat1"}\NormalTok{, }\StringTok{"obat2"}\NormalTok{)}
+\NormalTok{sleep\_wide}\SpecialCharTok{$}\NormalTok{selisih }\OtherTok{\textless{}{-}}\NormalTok{ sleep\_wide}\SpecialCharTok{$}\NormalTok{obat2 }\SpecialCharTok{{-}}\NormalTok{ sleep\_wide}\SpecialCharTok{$}\NormalTok{obat1}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(sleep\_wide, }\AttributeTok{digits =} \DecValTok{2}\NormalTok{,}
+             \AttributeTok{caption =} \StringTok{"Data tambahan jam tidur untuk dua obat"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrrr@{}}
+\caption{Data tambahan jam tidur untuk dua obat}\tabularnewline
+\toprule\noalign{}
+ID & obat1 & obat2 & selisih \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+ID & obat1 & obat2 & selisih \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 0.7 & 1.9 & 1.2 \\
+2 & -1.6 & 0.8 & 2.4 \\
+3 & -0.2 & 1.1 & 1.3 \\
+4 & -1.2 & 0.1 & 1.3 \\
+5 & -0.1 & -0.1 & 0.0 \\
+6 & 3.4 & 4.4 & 1.0 \\
+7 & 3.7 & 5.5 & 1.8 \\
+8 & 0.8 & 1.6 & 0.8 \\
+9 & 0.0 & 4.6 & 4.6 \\
+10 & 2.0 & 3.4 & 1.4 \\
+\end{longtable}
+
+\subsection{Tugas 1 dan 2: Tentukan Uji dan Bandingkan
+Hasil}\label{tugas-1-dan-2-tentukan-uji-dan-bandingkan-hasil}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{sleep\_paired }\OtherTok{\textless{}{-}} \FunctionTok{t.test}\NormalTok{(sleep\_wide}\SpecialCharTok{$}\NormalTok{obat2, sleep\_wide}\SpecialCharTok{$}\NormalTok{obat1,}
+                       \AttributeTok{paired =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{sleep\_independen }\OtherTok{\textless{}{-}} \FunctionTok{t.test}\NormalTok{(sleep\_wide}\SpecialCharTok{$}\NormalTok{obat2, sleep\_wide}\SpecialCharTok{$}\NormalTok{obat1)}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}\FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{Metode =} \FunctionTok{c}\NormalTok{(}\StringTok{"Berpasangan (benar)"}\NormalTok{, }\StringTok{"Independen (keliru)"}\NormalTok{),}
+  \AttributeTok{t =} \FunctionTok{c}\NormalTok{(}\FunctionTok{unname}\NormalTok{(sleep\_paired}\SpecialCharTok{$}\NormalTok{statistic),}
+        \FunctionTok{unname}\NormalTok{(sleep\_independen}\SpecialCharTok{$}\NormalTok{statistic)),}
+  \AttributeTok{p\_value =} \FunctionTok{c}\NormalTok{(sleep\_paired}\SpecialCharTok{$}\NormalTok{p.value, sleep\_independen}\SpecialCharTok{$}\NormalTok{p.value)}
+\NormalTok{), }\AttributeTok{digits =} \DecValTok{4}\NormalTok{, }\AttributeTok{caption =} \StringTok{"Perbandingan uji pada dataset sleep"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrr@{}}
+\caption{Perbandingan uji pada dataset sleep}\tabularnewline
+\toprule\noalign{}
+Metode & t & p\_value \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Metode & t & p\_value \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Berpasangan (benar) & 4.0621 & 0.0028 \\
+Independen (keliru) & 1.8608 & 0.0794 \\
+\end{longtable}
+
+\subsection{Tugas 3: Periksa Normalitas
+Selisih}\label{tugas-3-periksa-normalitas-selisih}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{qqnorm}\NormalTok{(sleep\_wide}\SpecialCharTok{$}\NormalTok{selisih, }\AttributeTok{pch =} \DecValTok{16}\NormalTok{,}
+       \AttributeTok{main =} \StringTok{"QQ{-}Plot Selisih Obat 2 {-} Obat 1"}\NormalTok{)}
+\FunctionTok{qqline}\NormalTok{(sleep\_wide}\SpecialCharTok{$}\NormalTok{selisih, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-3_files/figure-pdf/unnamed-chunk-34-1.pdf}}
+
+\textbf{Jawaban:} Uji yang tepat adalah uji t berpasangan. Pada data
+ini, uji berpasangan menghasilkan p-value sekitar 0,0028, sedangkan
+analisis independen yang keliru menghasilkan sekitar 0,0794.
+
+\section{10.2 Latihan B: Dataset ToothGrowth (Uji t
+Independen)}\label{latihan-b-dataset-toothgrowth-uji-t-independen}
+
+\subsection{Tugas 4: Bandingkan OJ dan VC pada Dosis 0,5
+mg/hari}\label{tugas-4-bandingkan-oj-dan-vc-pada-dosis-05-mghari}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tg }\OtherTok{\textless{}{-}} \FunctionTok{subset}\NormalTok{(ToothGrowth, dose }\SpecialCharTok{==} \FloatTok{0.5}\NormalTok{)}
+
+\NormalTok{ringkas\_tg }\OtherTok{\textless{}{-}} \FunctionTok{aggregate}\NormalTok{(}
+\NormalTok{  len }\SpecialCharTok{\textasciitilde{}}\NormalTok{ supp, }\AttributeTok{data =}\NormalTok{ tg,}
+  \AttributeTok{FUN =} \ControlFlowTok{function}\NormalTok{(x) }\FunctionTok{c}\NormalTok{(}\AttributeTok{n =} \FunctionTok{length}\NormalTok{(x), }\AttributeTok{mean =} \FunctionTok{mean}\NormalTok{(x), }\AttributeTok{sd =} \FunctionTok{sd}\NormalTok{(x))}
+\NormalTok{)}
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}\FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{Suplemen =} \FunctionTok{c}\NormalTok{(}\StringTok{"OJ"}\NormalTok{, }\StringTok{"VC"}\NormalTok{),}
+  \AttributeTok{n =} \FunctionTok{c}\NormalTok{(}\FunctionTok{sum}\NormalTok{(tg}\SpecialCharTok{$}\NormalTok{supp }\SpecialCharTok{==} \StringTok{"OJ"}\NormalTok{), }\FunctionTok{sum}\NormalTok{(tg}\SpecialCharTok{$}\NormalTok{supp }\SpecialCharTok{==} \StringTok{"VC"}\NormalTok{)),}
+  \AttributeTok{Mean =} \FunctionTok{c}\NormalTok{(}\FunctionTok{mean}\NormalTok{(tg}\SpecialCharTok{$}\NormalTok{len[tg}\SpecialCharTok{$}\NormalTok{supp }\SpecialCharTok{==} \StringTok{"OJ"}\NormalTok{]),}
+           \FunctionTok{mean}\NormalTok{(tg}\SpecialCharTok{$}\NormalTok{len[tg}\SpecialCharTok{$}\NormalTok{supp }\SpecialCharTok{==} \StringTok{"VC"}\NormalTok{])),}
+  \AttributeTok{SD =} \FunctionTok{c}\NormalTok{(}\FunctionTok{sd}\NormalTok{(tg}\SpecialCharTok{$}\NormalTok{len[tg}\SpecialCharTok{$}\NormalTok{supp }\SpecialCharTok{==} \StringTok{"OJ"}\NormalTok{]),}
+         \FunctionTok{sd}\NormalTok{(tg}\SpecialCharTok{$}\NormalTok{len[tg}\SpecialCharTok{$}\NormalTok{supp }\SpecialCharTok{==} \StringTok{"VC"}\NormalTok{]))}
+\NormalTok{), }\AttributeTok{digits =} \DecValTok{2}\NormalTok{, }\AttributeTok{caption =} \StringTok{"Ringkasan ToothGrowth dosis 0,5"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrrr@{}}
+\caption{Ringkasan ToothGrowth dosis 0,5}\tabularnewline
+\toprule\noalign{}
+Suplemen & n & Mean & SD \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Suplemen & n & Mean & SD \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+OJ & 10 & 13.23 & 4.46 \\
+VC & 10 & 7.98 & 2.75 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{hasil\_tg }\OtherTok{\textless{}{-}} \FunctionTok{t.test}\NormalTok{(len }\SpecialCharTok{\textasciitilde{}}\NormalTok{ supp, }\AttributeTok{data =}\NormalTok{ tg)}
+\NormalTok{hasil\_tg}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    Welch Two Sample t-test
+
+data:  len by supp
+t = 3.1697, df = 14.969, p-value = 0.006359
+alternative hypothesis: true difference in means between group OJ and group VC is not equal to 0
+95 percent confidence interval:
+ 1.719057 8.780943
+sample estimates:
+mean in group OJ mean in group VC 
+           13.23             7.98 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cohen\_d}\NormalTok{(tg}\SpecialCharTok{$}\NormalTok{len[tg}\SpecialCharTok{$}\NormalTok{supp }\SpecialCharTok{==} \StringTok{"OJ"}\NormalTok{],}
+\NormalTok{        tg}\SpecialCharTok{$}\NormalTok{len[tg}\SpecialCharTok{$}\NormalTok{supp }\SpecialCharTok{==} \StringTok{"VC"}\NormalTok{])}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 1.417548
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{boxplot}\NormalTok{(len }\SpecialCharTok{\textasciitilde{}}\NormalTok{ supp, }\AttributeTok{data =}\NormalTok{ tg,}
+        \AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"skyblue"}\NormalTok{, }\StringTok{"wheat"}\NormalTok{),}
+        \AttributeTok{main =} \StringTok{"Panjang Odontoblas: OJ dan VC (Dosis 0,5)"}\NormalTok{,}
+        \AttributeTok{xlab =} \StringTok{"Jenis suplemen"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Panjang odontoblas"}\NormalTok{)}
+\FunctionTok{stripchart}\NormalTok{(len }\SpecialCharTok{\textasciitilde{}}\NormalTok{ supp, }\AttributeTok{data =}\NormalTok{ tg, }\AttributeTok{add =} \ConstantTok{TRUE}\NormalTok{,}
+           \AttributeTok{method =} \StringTok{"jitter"}\NormalTok{, }\AttributeTok{pch =} \DecValTok{16}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-3_files/figure-pdf/unnamed-chunk-37-1.pdf}}
+
+\textbf{Kesimpulan:} Pada dosis 0,5 mg/hari, rata-rata panjang
+odontoblas kelompok OJ lebih tinggi daripada VC. Hasil uji Welch pada
+materi menunjukkan t sekitar 3,17 dan p-value sekitar 0,0064.
+
+\subsection{Tugas 5: Kesimpulan
+Lengkap}\label{tugas-5-kesimpulan-lengkap}
+
+Laporkan rata-rata masing-masing kelompok, statistik t, df, p-value,
+interval kepercayaan, dan Cohen's d.~P-value yang lebih kecil dari 0,05
+menunjukkan perbedaan rata-rata yang signifikan.
+
+\subsection{Tugas 6: Uji t Satu Sampel pada VC Dosis 2
+mg/hari}\label{tugas-6-uji-t-satu-sampel-pada-vc-dosis-2-mghari}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{vc2 }\OtherTok{\textless{}{-}}\NormalTok{ ToothGrowth}\SpecialCharTok{$}\NormalTok{len[}
+\NormalTok{  ToothGrowth}\SpecialCharTok{$}\NormalTok{supp }\SpecialCharTok{==} \StringTok{"VC"} \SpecialCharTok{\&}\NormalTok{ ToothGrowth}\SpecialCharTok{$}\NormalTok{dose }\SpecialCharTok{==} \DecValTok{2}
+\NormalTok{]}
+\NormalTok{hasil\_vc2 }\OtherTok{\textless{}{-}} \FunctionTok{t.test}\NormalTok{(vc2, }\AttributeTok{mu =} \DecValTok{25}\NormalTok{)}
+\NormalTok{hasil\_vc2}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    One Sample t-test
+
+data:  vc2
+t = 0.7514, df = 9, p-value = 0.4716
+alternative hypothesis: true mean is not equal to 25
+95 percent confidence interval:
+ 22.70791 29.57209
+sample estimates:
+mean of x 
+    26.14 
+\end{verbatim}
+
+\textbf{Jawaban:} Berdasarkan materi, p-value sekitar 0,4716. Belum ada
+bukti bahwa rata-rata kelompok VC dosis 2 mg/hari berbeda dari 25.
+
+\section{10.3 Latihan Tambahan
+(Self-Check)}\label{latihan-tambahan-self-check-2}
+
+\subsection{Soal A: Menentukan Uji yang
+Tepat}\label{soal-a-menentukan-uji-yang-tepat}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Kasus
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Uji yang tepat
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Rata-rata gaji lulusan dua universitas & Uji t independen Welch \\
+Tekanan darah sebelum dan sesudah terapi pada pasien yang sama & Uji t
+berpasangan \\
+Rata-rata isi botol dibanding 600 ml, σ mesin diketahui 4 ml & Uji z
+satu sampel \\
+TSS hulu dan hilir pada 20 hari yang sama & Uji t berpasangan \\
+\end{longtable}
+}
+
+\subsection{Soal B: Uji Manual}\label{soal-b-uji-manual}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{t\_B }\OtherTok{\textless{}{-}}\NormalTok{ (}\FloatTok{103.2} \SpecialCharTok{{-}} \DecValTok{100}\NormalTok{) }\SpecialCharTok{/}\NormalTok{ (}\FloatTok{6.4} \SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(}\DecValTok{16}\NormalTok{))}
+\NormalTok{df\_B }\OtherTok{\textless{}{-}} \DecValTok{16} \SpecialCharTok{{-}} \DecValTok{1}
+\FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{t\_hitung =}\NormalTok{ t\_B,}
+  \AttributeTok{t\_kritis =} \FunctionTok{qt}\NormalTok{(}\FloatTok{0.975}\NormalTok{, df\_B),}
+  \AttributeTok{p\_value =} \DecValTok{2} \SpecialCharTok{*} \FunctionTok{pt}\NormalTok{(}\SpecialCharTok{{-}}\FunctionTok{abs}\NormalTok{(t\_B), df\_B)}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  t_hitung t_kritis    p_value
+1        2  2.13145 0.06394501
+\end{verbatim}
+
+\textbf{Jawaban:} p-value sekitar 0,064. Karena lebih besar dari 0,05,
+H0 tidak ditolak.
+
+\subsection{Soal C: Uji t Pooled dan Cohen's
+d}\label{soal-c-uji-t-pooled-dan-cohens-d}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{sp }\OtherTok{\textless{}{-}} \FunctionTok{sqrt}\NormalTok{((}\DecValTok{11} \SpecialCharTok{*} \DecValTok{5}\SpecialCharTok{\^{}}\DecValTok{2} \SpecialCharTok{+} \DecValTok{14} \SpecialCharTok{*} \DecValTok{6}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{) }\SpecialCharTok{/} \DecValTok{25}\NormalTok{)}
+\NormalTok{t\_C }\OtherTok{\textless{}{-}}\NormalTok{ (}\DecValTok{45} \SpecialCharTok{{-}} \DecValTok{40}\NormalTok{) }\SpecialCharTok{/}\NormalTok{ (sp }\SpecialCharTok{*} \FunctionTok{sqrt}\NormalTok{(}\DecValTok{1}\SpecialCharTok{/}\DecValTok{12} \SpecialCharTok{+} \DecValTok{1}\SpecialCharTok{/}\DecValTok{15}\NormalTok{))}
+\NormalTok{df\_C }\OtherTok{\textless{}{-}} \DecValTok{12} \SpecialCharTok{+} \DecValTok{15} \SpecialCharTok{{-}} \DecValTok{2}
+\NormalTok{p\_C }\OtherTok{\textless{}{-}} \DecValTok{2} \SpecialCharTok{*} \FunctionTok{pt}\NormalTok{(}\SpecialCharTok{{-}}\FunctionTok{abs}\NormalTok{(t\_C), df\_C)}
+\NormalTok{d\_C }\OtherTok{\textless{}{-}}\NormalTok{ (}\DecValTok{45} \SpecialCharTok{{-}} \DecValTok{40}\NormalTok{) }\SpecialCharTok{/}\NormalTok{ sp}
+
+\FunctionTok{data.frame}\NormalTok{(}\AttributeTok{sp =}\NormalTok{ sp, }\AttributeTok{t =}\NormalTok{ t\_C, }\AttributeTok{df =}\NormalTok{ df\_C,}
+           \AttributeTok{p\_value =}\NormalTok{ p\_C, }\AttributeTok{cohens\_d =}\NormalTok{ d\_C)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+        sp        t df    p_value cohens_d
+1 5.582114 2.312734 25 0.02925423 0.895718
+\end{verbatim}
+
+\subsection{Soal D: Kesalahan Analisis
+Kafein}\label{soal-d-kesalahan-analisis-kafein}
+
+Data peserta yang sama diuji dengan dan tanpa kafein, sehingga
+seharusnya memakai \texttt{t.test(kafein,\ tanpa,\ paired\ =\ TRUE)}.
+Gagal menolak H0 bukan bukti bahwa kafein sama sekali tidak berpengaruh.
+Periksa juga interval kepercayaan, besar efek, dan urutan perlakuan.
+
+\bookmarksetup{startatroot}
+
+\chapter{11 Kesalahan Umum dalam Uji z dan Uji
+t}\label{kesalahan-umum-dalam-uji-z-dan-uji-t}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Menganalisis data berpasangan sebagai independen.
+\item
+  Menganalisis data independen sebagai berpasangan hanya karena jumlah
+  datanya sama.
+\item
+  Memakai uji z untuk sampel kecil ketika σ tidak diketahui.
+\item
+  Memaksakan uji pooled ketika varians berbeda; gunakan Welch jika ragu.
+\item
+  Mengabaikan pemeriksaan asumsi pada sampel kecil.
+\item
+  Lupa mengatur \texttt{alternative} sesuai hipotesis.
+\item
+  Tertukar urutan kelompok pada \texttt{t.test(x,\ y)}.
+\item
+  Hanya melaporkan p-value tanpa selisih, CI, dan besar efek.
+\item
+  Menyimpulkan sebab-akibat dari kelompok yang tidak diacak.
+\item
+  Menyimpulkan efek pelatihan dari desain pre-post tanpa kelompok
+  kontrol.
+\item
+  Membandingkan post-test antarkelompok tanpa memperhitungkan skor awal.
+\end{enumerate}
+
+\bookmarksetup{startatroot}
+
+\chapter{12 Cheat Sheet: Fungsi R yang
+Digunakan}\label{cheat-sheet-fungsi-r-yang-digunakan-2}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Fungsi & Kegunaan \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{t.test(x,\ mu\ =\ mu0)} & Uji t satu sampel \\
+\texttt{t.test(x,\ y)} & Uji t independen Welch \\
+\texttt{t.test(x,\ y,\ var.equal\ =\ TRUE)} & Uji t pooled \\
+\texttt{t.test(y\ \textasciitilde{}\ g,\ data\ =\ df)} & Uji t
+independen dengan formula \\
+\texttt{t.test(x,\ y,\ paired\ =\ TRUE)} & Uji t berpasangan \\
+\texttt{alternative\ =\ "two.sided"} & Hipotesis dua arah \\
+\texttt{alternative\ =\ "greater"} & Hipotesis lebih besar \\
+\texttt{alternative\ =\ "less"} & Hipotesis lebih kecil \\
+\texttt{qt()} dan \texttt{pt()} & Nilai kritis dan peluang distribusi
+t \\
+\texttt{qnorm()} dan \texttt{pnorm()} & Nilai kritis dan peluang
+normal \\
+\texttt{qqnorm()} dan \texttt{qqline()} & Pemeriksaan normalitas \\
+\texttt{var()} dan \texttt{sd()} & Varians dan simpangan baku \\
+\texttt{reshape()} & Mengubah format data pasangan \\
+\texttt{matplot()} & Grafik garis sebelum-sesudah \\
+\texttt{tapply()} dan \texttt{aggregate()} & Ringkasan data per
+kelompok \\
+\end{longtable}
+}
+
+\bookmarksetup{startatroot}
+
+\chapter{13 Glosarium Istilah}\label{glosarium-istilah-2}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Istilah
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Definisi singkat
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Uji z satu sampel & Membandingkan satu mean dengan nilai acuan saat σ
+diketahui \\
+Uji z dua sampel & Membandingkan dua mean independen saat σ diketahui
+atau sampel besar \\
+Uji t satu sampel & Membandingkan satu mean dengan nilai acuan saat σ
+ditaksir dari sampel \\
+Uji t independen & Membandingkan mean dua kelompok yang tidak
+berpasangan \\
+Uji t pooled & Uji t independen dengan asumsi varians sama \\
+Uji t Welch & Uji t independen tanpa asumsi varians sama \\
+Uji t berpasangan & Uji t pada selisih dua pengukuran berpasangan \\
+Data berpasangan & Data yang setiap nilainya terhubung dengan nilai
+lain \\
+Derajat bebas (df) & Parameter distribusi t yang bergantung pada ukuran
+sampel dan jenis uji \\
+Simpangan baku gabungan & Taksiran SD bersama dari dua kelompok \\
+Cohen's d & Besar efek dalam satuan simpangan baku gabungan \\
+QQ-Plot & Grafik kuantil data dibandingkan kuantil normal \\
+Robust & Relatif tahan terhadap pelanggaran asumsi tertentu \\
+Gain score & Kenaikan skor, yaitu post-test dikurangi pre-test \\
+\end{longtable}
+}
+
+\bookmarksetup{startatroot}
+
+\chapter{14 Rangkuman dan Kesimpulan}\label{rangkuman-dan-kesimpulan-2}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Pilih uji berdasarkan desain data: satu sampel, dua kelompok
+  independen, atau dua pengukuran berpasangan.
+\item
+  Uji z digunakan bila σ diketahui atau sampel sangat besar; uji t
+  digunakan ketika σ ditaksir dari data.
+\item
+  Distribusi t memiliki ekor lebih tebal daripada normal pada sampel
+  kecil.
+\item
+  Uji t independen sebaiknya menggunakan Welch sebagai pilihan bawaan
+  ketika kesamaan varians belum dapat dipastikan.
+\item
+  Uji t berpasangan menganalisis selisih dan mengurangi variasi
+  antarindividu.
+\item
+  Laporan hasil perlu mencantumkan statistik uji, df, p-value, interval
+  kepercayaan, besar efek, dan kesimpulan dalam konteks.
+\end{enumerate}
+
+Uji t digunakan untuk membandingkan dua mean. Jika terdapat tiga
+kelompok atau lebih, materi berikutnya memperkenalkan uji F dan One-Way
+ANOVA.
+
+\bookmarksetup{startatroot}
+
+\chapter{15 Referensi Pendukung}\label{referensi-pendukung}
+
+\begin{itemize}
+\tightlist
+\item
+  Modul \emph{Introduction to Statistics (SDT-1102)} -- Pertemuan 11:
+  Uji z dan Uji t.
+\item
+  Delacre, M., Lakens, D., \& Leys, C. (2017). \emph{Why Psychologists
+  Should by Default Use Welch's t-test Instead of Student's t-test}.
+  International Review of Social Psychology, 30(1), 92--101.
+\item
+  Cohen, J. (1988). \emph{Statistical Power Analysis for the Behavioral
+  Sciences} (2nd ed.). Lawrence Erlbaum.
+\item
+  Dokumentasi R: \texttt{?t.test}, \texttt{?qt}, \texttt{?qqnorm},
+  \texttt{?sleep}, dan \texttt{?ToothGrowth}.
+\end{itemize}
 
 \bookmarksetup{startatroot}
 
