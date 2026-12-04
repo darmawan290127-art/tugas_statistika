@@ -1,11 +1,11 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.27)  3 DEC 2026 18:58
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.12.3)  4 DEC 2026 13:30
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
 **index.tex
 (./index.tex
 LaTeX2e <2026-11-01>
-L3 programming layer <2026-11-16>
+L3 programming layer <2026-11-26>
 (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/base/book.cls
 Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
 (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/base/bk10.clo
@@ -20,8 +20,8 @@ File: bk10.clo 2026-06-04 v1.4n Standard LaTeX file (size option)
 \c@subparagraph=\count279
 \c@figure=\count280
 \c@table=\count281
-\abovecaptionskip=\skip49
-\belowcaptionskip=\skip50
+\abovecaptionskip=\skip50
+\belowcaptionskip=\skip51
 \bibindent=\dimen150
 ) (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
@@ -42,7 +42,7 @@ Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
 ) (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
 Package: amsmath 2026-08-26 v2.18e AMS math features
-\@mathmargin=\skip51
+\@mathmargin=\skip52
 For additional information on amsmath, use the `?' option.
 (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty
 Package: amstext 2026/06/26 v2.01 AMS text
@@ -98,8 +98,8 @@ LaTeX Info: Redefining \Relbar on input line 942.
 \totwidth@=\dimen158
 \lineht@=\dimen159
 \@envbody=\toks20
-\multlinegap=\skip52
-\multlinetaggap=\skip53
+\multlinegap=\skip53
+\multlinetaggap=\skip54
 \mathdisplay@stack=\toks21
 LaTeX Info: Redefining \[ on input line 2937.
 LaTeX Info: Redefining \] on input line 2938.
@@ -115,9 +115,9 @@ LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 )) (c:/ProgramData/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty
 Package: iftex 2026/11/17 v1.0h TeX engine tests
 ) (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/unicode-math/unicode-math.sty (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/l3kernel/expl3.sty
-Package: expl3 2026-11-16 L3 programming layer (loader) 
+Package: expl3 2026-11-26 L3 programming layer (loader) 
 (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-xetex.def
-File: l3backend-xetex.def 2026-11-16 L3 backend support: XeTeX
+File: l3backend-xetex.def 2026-11-26 L3 backend support: XeTeX
 \g__graphics_track_int=\count294
 \g__pdfannot_backend_int=\count295
 \g__pdfannot_backend_link_int=\count296
@@ -349,7 +349,7 @@ LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
 File: microtype-xetex.def 2026/03/01 v3.2d Definitions specific to xetex (RS)
 LaTeX Info: Redefining \lsstyle on input line 443.
 LaTeX Info: Redefining \lslig on input line 451.
-\MT@outer@space=\skip54
+\MT@outer@space=\skip55
 )
 Package microtype Info: Loading configuration file microtype.cfg.
 (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/microtype/microtype.cfg
@@ -365,7 +365,7 @@ Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
 ) (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
 ))) (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/fancyvrb/fancyvrb.sty
-Package: fancyvrb 2026/10/20 4.8 verbatim text (tvz,hv)
+Package: fancyvrb 2026/12/01 5.0 verbatim text (tvz,hv)
 \c@FV@Env=\count314
 \FV@CodeLineNo=\count315
 \FV@InFile=\read2
@@ -375,17 +375,17 @@ Package: fancyvrb 2026/10/20 4.8 verbatim text (tvz,hv)
 \FV@OutFile=\write3
 ) (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/framed/framed.sty
 Package: framed 2011/10/22 v 0.96: framed or shaded text with page breaks
-\OuterFrameSep=\skip55
+\OuterFrameSep=\skip56
 \fb@frw=\dimen164
 \fb@frh=\dimen165
 \FrameRule=\dimen166
 \FrameSep=\dimen167
 ) (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/tools/longtable.sty
 Package: longtable 2026-10-05 v4.28 Multi-page Table package (DPC)
-\LTleft=\skip56
-\LTright=\skip57
-\LTpre=\skip58
-\LTpost=\skip59
+\LTleft=\skip57
+\LTright=\skip58
+\LTpre=\skip59
+\LTpost=\skip60
 \LTchunksize=\count318
 \LTcapwidth=\dimen168
 \LT@head=\box57
@@ -423,8 +423,8 @@ Package: array 2026/06/26 v2.7b Tabular extension package (FMi)
 \ar@mcellbox=\box62
 \extrarowheight=\dimen183
 \NC@list=\toks26
-\extratabsurround=\skip60
-\backup@length=\skip61
+\extratabsurround=\skip61
+\backup@length=\skip62
 \ar@cellbox=\box63
 )
 \c@none=\count327
@@ -434,12 +434,12 @@ Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
 \calc@Bcount=\count329
 \calc@Adimen=\dimen184
 \calc@Bdimen=\dimen185
-\calc@Askip=\skip62
-\calc@Bskip=\skip63
+\calc@Askip=\skip63
+\calc@Bskip=\skip64
 LaTeX Info: Redefining \setlength on input line 86.
 LaTeX Info: Redefining \addtolength on input line 87.
 \calc@Ccount=\count330
-\calc@Cskip=\skip64
+\calc@Cskip=\skip65
 ) (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/mdwtools/footnote.sty
 Package: footnote 1997/01/28 1.13 Save footnotes around boxes
 \fn@notes=\box64
@@ -595,7 +595,7 @@ Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
 )
-\Hy@SectionHShift=\skip65
+\Hy@SectionHShift=\skip66
 ) (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/bookmark/bkm-xetex.def
 File: bkm-xetex.def 2026-10-17 v1.33 bookmark driver for xetex (HO)
 \BKM@id=\count350
@@ -979,10 +979,10 @@ it was not a recognized image format.
 
  
 Here is how much of TeX's memory you used:
- 22257 strings out of 469520
- 411040 string characters out of 5459808
- 1002894 words of memory out of 5000000
- 51259 multiletter control sequences out of 15000+600000
+ 22296 strings out of 469500
+ 411856 string characters out of 5459506
+ 1003878 words of memory out of 5000000
+ 51318 multiletter control sequences out of 15000+600000
  629125 words of font info for 47 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
  90i,1n,114p,1002b,320s stack positions out of 10000i,1000n,20000p,200000b,200000s

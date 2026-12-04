@@ -6,6 +6,7 @@
 ._*
 *_cache/
 *_files/
+!docs/**/*_files/
 .quarto/
 _site/
 _book/
