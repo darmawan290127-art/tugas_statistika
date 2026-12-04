@@ -55,13 +55,13 @@ Biasanya $(\mu_1 - \mu_2)_0 = 0$ ("tidak ada perbedaan").
 
 ```{r}
 uji_z2 <-function(x1,x2,sigma1= sd(x1), sigma2= sd(x2), selisih0= 0, conf=
-0.95){ ↪
+0.95){ 
 se <-sqrt(sigma1^2/ length(x1) +sigma2^2 /length(x2))
 d <-mean(x1)-mean(x2)
 z <-(d-selisih0)/ se
 ci <-d +c(-1, 1) *qnorm(1-(1-conf) / 2)* se
 c(selisih = d, SE= se,z=z, p_value= 2* pnorm(-abs(z)),CI_bawah=ci[1],
-CI_atas= ci[2]) ↪
+CI_atas= ci[2]) 
 }
 set.seed(112)
 bandung <-round(rlnorm(420,log(185000), 0.5),-2)
@@ -93,7 +93,6 @@ df_list <- c(2, 5, 10, 30, 100)
 data.frame(df = df_list,
 t_kritis_dua_arah_5pct = round(qt(0.975, df_list), 3),
 P_T_lebih_dari_1.96 = round(2 * pt(-1.96, df_list), 4))
-knitr::kable(tabel_df, caption = "Nilai kritis distribusi t")
 ```
 
 ```{r}
@@ -176,8 +175,7 @@ Dengan 𝑛 = 18, data tampak kira-kira simetris dan titik QQ-plot mengikuti gar
 ## Langkah 3: Perhitungan Manual
 
 ```{r}
-n_t
-<- length(tiket)
+n_t <- length(tiket)
 t_hit <- (mean(tiket)- 24) / (sd(tiket) / sqrt(n_t))
 df_t <- n_t- 1
 c(t = round(t_hit, 4), df = df_t, t_kritis = round(qt(0.95, df_t), 4),
@@ -374,9 +372,9 @@ t.test(pelatihan$sesudah, pelatihan$sebelum, paired = TRUE, alternative =
 ##  Mengapa Pasangan Penting?
 Apa yang terjadi jika data yang sama keliru dianalisis sebagai dua kelompok independen?
 ```{r}
-able(data.frame(
+knitr::kable(data.frame(
 Analisis = c("Berpasangan (benar)", "Independen (keliru)"),
-t = round(c(t.test(pelatihan$sesudah, pelatihan$sebelumpaired =
+t = round(c(t.test(pelatihan$sesudah, pelatihan$sebelum, paired =
 TRUE)$statistic,
 t.test(pelatihan$sesudah, pelatihan$sebelum)$statistic), 3),
 p_value = signif(c(t.test(pelatihan$sesudah, pelatihan$sebelum, paired =
@@ -385,12 +383,6 @@ t.test(pelatihan$sesudah, pelatihan$sebelum)$p.value), 3)
 ), caption = "Data sama, desain analisis berbeda (dua arah)")
 ```
 
-| Analisis | t | p\_value |
-| :--- | ---: | ---: |
-| Berpasangan (benar) | 8.912 | 2.30e-06 |
-| Independen (keliru) | 1.089 | 2.88e-01 |
-
-: Data sama, desain analisis berbeda (dua arah)
 
 ```{r}
 round(c(SD_skor_sebelum = sd(pelatihan$sebelum), SD_selisih =
@@ -452,8 +444,6 @@ kasus$gain <- kasus$post - kasus$pre
 aggregate(cbind(pre, post, gain) ~ format, data = kasus, FUN = function(v)
 round(mean(v), 2))
 
-knitr::kable(ringkasan_kasus, digits = 2,
-             caption = "Rata-rata pre-test, post-test, dan gain")
 ```
 
 ## Pertanyaan 1: Apakah Rata-rata Post-test Seluruh Peserta Mencapai Standar Kompetensi 70?
@@ -621,8 +611,7 @@ pada𝛼=0,05secaramanual.
 t <-(103.2-100)/ (6.4/ sqrt(16)) #=2.0
 qt(0.975, 15) #tkritis=2.131
 2 *pt(-abs(t),15) #p=0.064->gagalmenolakH0pada5%
-#Catatan:dengan z(keliru),p = 0.0455->"signifikan".Pentingnyamemakait
-untuk n kecil!
+#Catatan:dengan z(keliru),p = 0.0455->"signifikan".Pentingnya memakai t untuk n kecil!
 ```
 
 *SoalC.*Kelompok1:𝑛=12, ̄𝑥=45,𝑠=5.Kelompok2:𝑛=15, ̄𝑥=40,𝑠=6.Hitungstatistik
