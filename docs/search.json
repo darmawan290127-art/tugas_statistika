@@ -628,5 +628,465 @@
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Uji z dan Uji t</span>"
     ]
+  },
+  {
+    "objectID": "chapters/bab-4.html",
+    "href": "chapters/bab-4.html",
+    "title": "4  Masalah Uji Berganda",
+    "section": "",
+    "text": "4.1 Simulasi Perbandingan Banyak Uji t dan ANOVA\nJika terdapat beberapa kelompok, melakukan uji t untuk setiap pasangan dapat meningkatkan peluang terjadinya kesalahan Tipe I (false positive). Banyaknya pasangan uji untuk (k) kelompok dihitung dengan kombinasi:\n[ = ]\nInterpretasi: Semakin banyak kelompok yang dibandingkan, semakin banyak uji t yang harus dilakukan. Pada enam kelompok terdapat 15 perbandingan dan peluang minimal satu false positive sekitar 0,537 atau 53,7%. Hal ini menunjukkan bahwa penggunaan banyak uji t tanpa koreksi dapat meningkatkan risiko kesalahan Tipe I.\nset.seed(1201)\n\nhasil &lt;- replicate(3000, {\n  y &lt;- rnorm(60, 50, 10)\n  g &lt;- factor(rep(1:6, each = 10))\n\n  p_t &lt;- pairwise.t.test(\n    y, g,\n    p.adjust.method = \"none\"\n  )$p.value\n\n  c(\n    Banyak_uji_t = any(p_t &lt;= 0.05, na.rm = TRUE),\n    Satu_ANOVA = summary(aov(y ~ g))[[1]][[\"Pr(&gt;F)\"]][1] &lt;= 0.05\n  )\n})\n\nround(rowMeans(hasil), 3)\n\nBanyak_uji_t   Satu_ANOVA \n       0.353        0.051\nInterpretasi: Simulasi dilakukan sebanyak 3.000 kali pada enam kelompok yang berasal dari populasi dengan rata-rata sama. Hasil simulasi pada materi menunjukkan bahwa banyak uji t tanpa koreksi lebih sering menghasilkan perbedaan palsu dibandingkan satu uji ANOVA. ANOVA lebih sesuai untuk menguji kesamaan rata-rata beberapa kelompok secara bersamaan karena tingkat kesalahan Tipe I keseluruhan lebih terkendali.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#distribusi-f",
+    "href": "chapters/bab-4.html#distribusi-f",
+    "title": "4  Masalah Uji Berganda",
+    "section": "5.1 Distribusi F",
+    "text": "5.1 Distribusi F\nDistribusi F digunakan untuk menganalisis rasio dua varians sampel. Nilai distribusi F selalu positif dan memiliki bentuk menceng ke kanan.\n\ncurve(\n  df(x, 2, 20),\n  from = 0, to = 5,\n  lwd = 2, col = \"#4C72B0\",\n  ylim = c(0, 1),\n  xlab = \"F\",\n  ylab = \"Kepadatan\",\n  main = \"Distribusi F untuk Beberapa Derajat Bebas\"\n)\n\ncurve(df(x, 5, 20), add = TRUE, lwd = 2, col = \"#DD8452\")\ncurve(df(x, 10, 50), add = TRUE, lwd = 2, col = \"#55A868\")\n\nlegend(\n  \"topright\",\n  bty = \"n\",\n  lwd = 2,\n  col = c(\"#4C72B0\", \"#DD8452\", \"#55A868\"),\n  legend = c(\"F(2, 20)\", \"F(5, 20)\", \"F(10, 50)\")\n)\n\n\n\n\n\n\n\n\nInterpretasi: Grafik menunjukkan beberapa bentuk distribusi F dengan derajat bebas berbeda. Distribusi F hanya memiliki nilai positif dan cenderung menceng ke kanan. Perubahan derajat bebas memengaruhi bentuk dan penyebaran kurva distribusi.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#contoh-konsistensi-dua-mesin-pengisi",
+    "href": "chapters/bab-4.html#contoh-konsistensi-dua-mesin-pengisi",
+    "title": "4  Masalah Uji Berganda",
+    "section": "5.2 Contoh: Konsistensi Dua Mesin Pengisi",
+    "text": "5.2 Contoh: Konsistensi Dua Mesin Pengisi\nContoh ini membandingkan varians hasil pengisian dua mesin. Hipotesis yang digunakan:\n\n(H_0): varians mesin A sama dengan varians mesin B.\n(H_1): varians mesin A berbeda dengan varians mesin B.\nTaraf signifikansi: (= 0,05).\n\n\nset.seed(1202)\n\nmesin_A &lt;- round(rnorm(21, 250, 6.5), 1)\nmesin_B &lt;- round(rnorm(16, 250, 3.8), 1)\n\nround(\n  c(Var_A = var(mesin_A), Var_B = var(mesin_B)),\n  3\n)\n\n Var_A  Var_B \n60.020 21.577 \n\n\nInterpretasi: Varians digunakan untuk melihat tingkat penyebaran hasil pengisian mesin. Varians yang lebih kecil menunjukkan hasil yang lebih konsisten. Pada data simulasi ini, varians mesin A lebih besar daripada varians mesin B.\n\nF_hit &lt;- var(mesin_A) / var(mesin_B)\n\ndf1 &lt;- length(mesin_A) - 1\ndf2 &lt;- length(mesin_B) - 1\n\np_dua &lt;- 2 * min(\n  pf(F_hit, df1, df2),\n  1 - pf(F_hit, df1, df2)\n)\n\nc(\n  F = round(F_hit, 3),\n  df1 = df1,\n  df2 = df2,\n  p_value = signif(p_dua, 4),\n  F_kritis_atas = round(qf(0.975, df1, df2), 3)\n)\n\n            F           df1           df2       p_value F_kritis_atas \n      2.78200      20.00000      15.00000       0.04803       2.75600 \n\n\n\nvar.test(mesin_A, mesin_B)\n\n\n    F test to compare two variances\n\ndata:  mesin_A and mesin_B\nF = 2.7816, num df = 20, denom df = 15, p-value = 0.04803\nalternative hypothesis: true ratio of variances is not equal to 1\n95 percent confidence interval:\n 1.009341 7.157439\nsample estimates:\nratio of variances \n          2.781645 \n\n\nInterpretasi: Berdasarkan hasil pada materi, nilai F sekitar 2,782 dengan p-value 0,04803. Karena p-value lebih kecil dari 0,05, maka (H_0) ditolak. Artinya, terdapat perbedaan varians yang signifikan antara kedua mesin. Varians mesin B lebih kecil sehingga mesin B menunjukkan hasil pengisian yang lebih konsisten. Uji F dua varians sensitif terhadap penyimpangan normalitas, sehingga asumsi normalitas perlu diperhatikan.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#hipotesis-one-way-anova",
+    "href": "chapters/bab-4.html#hipotesis-one-way-anova",
+    "title": "4  Masalah Uji Berganda",
+    "section": "6.1 Hipotesis One-Way ANOVA",
+    "text": "6.1 Hipotesis One-Way ANOVA\nOne-Way ANOVA digunakan untuk membandingkan rata-rata dari tiga kelompok atau lebih berdasarkan satu faktor.\n\n(H_0): seluruh rata-rata kelompok sama.\n(H_1): setidaknya terdapat satu rata-rata kelompok yang berbeda.\n\nPenolakan (H_0) tidak berarti seluruh kelompok berbeda satu sama lain. Uji lanjut diperlukan untuk mengetahui pasangan kelompok yang berbeda.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#perbandingan-variasi-antarkelompok-dan-dalam-kelompok",
+    "href": "chapters/bab-4.html#perbandingan-variasi-antarkelompok-dan-dalam-kelompok",
+    "title": "4  Masalah Uji Berganda",
+    "section": "6.2 Perbandingan Variasi Antarkelompok dan Dalam Kelompok",
+    "text": "6.2 Perbandingan Variasi Antarkelompok dan Dalam Kelompok\n\nset.seed(1203)\n\nmean_kel &lt;- c(A = 60, B = 65, C = 70)\n\nbuat &lt;- function(sd) {\n  y &lt;- unlist(lapply(mean_kel, function(m) {\n    z &lt;- rnorm(15)\n    m + sd * (z - mean(z)) / sd(z)\n  }))\n\n  data.frame(\n    y = y,\n    g = rep(names(mean_kel), each = 15)\n  )\n}\n\nsken1 &lt;- buat(sd = 2)\nsken2 &lt;- buat(sd = 9)\n\n\npar(mfrow = c(1, 2))\n\nfor (sk in list(\n  list(sken1, \"Skenario 1: sebaran dalam kecil\"),\n  list(sken2, \"Skenario 2: sebaran dalam besar\")\n)) {\n  stripchart(\n    y ~ g,\n    data = sk[[1]],\n    vertical = TRUE,\n    method = \"jitter\",\n    pch = 16,\n    col = c(\"#4C72B0\", \"#DD8452\", \"#55A868\"),\n    ylim = c(35, 95),\n    main = sk[[2]],\n    ylab = \"Nilai\"\n  )\n\n  points(1:3, mean_kel, pch = \"-\", cex = 4, col = \"black\")\n}\n\n\n\n\n\n\n\npar(mfrow = c(1, 1))\n\nInterpretasi: Pada kedua skenario, rata-rata kelompok tetap sama, yaitu 60, 65, dan 70. Perbedaannya terletak pada penyebaran data di dalam kelompok. Skenario pertama memiliki penyebaran lebih kecil sehingga perbedaan rata-rata terlihat lebih jelas. Skenario kedua memiliki penyebaran lebih besar sehingga data antarkelompok lebih banyak tumpang tindih.\n\nsapply(\n  list(Skenario_1 = sken1, Skenario_2 = sken2),\n  function(d) {\n    round(\n      summary(aov(y ~ g, data = d))[[1]][1, c(\"F value\", \"Pr(&gt;F)\")],\n      4\n    )\n  }\n)\n\n        Skenario_1 Skenario_2\nF value 93.75      4.6296    \nPr(&gt;F)  0          0.0152    \n\n\nInterpretasi: Nilai F pada skenario pertama lebih besar karena variasi dalam kelompok relatif kecil dibandingkan variasi antarkelompok. Pada skenario kedua, nilai F lebih kecil karena penyebaran data dalam kelompok lebih besar. Hasil ini menunjukkan bahwa ANOVA membandingkan variasi antarkelompok dengan variasi dalam kelompok.\nSecara umum:\n[ F = ]\nJika (H_0) benar, nilai F cenderung mendekati 1. Nilai F yang semakin besar dapat menjadi bukti bahwa rata-rata kelompok tidak seluruhnya sama.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#rumus-dekomposisi-variasi",
+    "href": "chapters/bab-4.html#rumus-dekomposisi-variasi",
+    "title": "4  Masalah Uji Berganda",
+    "section": "7.1 Rumus Dekomposisi Variasi",
+    "text": "7.1 Rumus Dekomposisi Variasi\nVariasi total dalam ANOVA dibagi menjadi tiga komponen:\n\nSST (Total Sum of Squares): variasi seluruh data terhadap rata-rata keseluruhan.\nSSB (Between Sum of Squares): variasi rata-rata kelompok terhadap rata-rata keseluruhan.\nSSW (Within Sum of Squares): variasi data terhadap rata-rata kelompok masing-masing.\n\nHubungan ketiganya adalah:\n[ SST = SSB + SSW ]",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#perhitungan-manual-tiga-metode-belajar",
+    "href": "chapters/bab-4.html#perhitungan-manual-tiga-metode-belajar",
+    "title": "4  Masalah Uji Berganda",
+    "section": "7.2 Perhitungan Manual: Tiga Metode Belajar",
+    "text": "7.2 Perhitungan Manual: Tiga Metode Belajar\nLima belas mahasiswa dibagi menjadi tiga kelompok metode belajar, yaitu Ceramah, Diskusi, dan Proyek.\n\nmetode &lt;- data.frame(\n  metode = factor(\n    rep(c(\"Ceramah\", \"Diskusi\", \"Proyek\"), each = 5)\n  ),\n  skor = c(\n    68, 72, 65, 70, 75,\n    74, 78, 80, 72, 76,\n    82, 79, 85, 88, 81\n  )\n)\n\ntapply(\n  metode$skor,\n  metode$metode,\n  function(v) {\n    c(\n      n = length(v),\n      Mean = mean(v),\n      SD = round(sd(v), 3)\n    )\n  }\n)\n\n$Ceramah\n     n   Mean     SD \n 5.000 70.000  3.808 \n\n$Diskusi\n     n   Mean     SD \n 5.000 76.000  3.162 \n\n$Proyek\n     n   Mean     SD \n 5.000 83.000  3.536 \n\n\nInterpretasi: Ringkasan data menunjukkan bahwa kelompok Ceramah memiliki rata-rata skor 70, kelompok Diskusi 76, dan kelompok Proyek 83. Berdasarkan rata-rata tersebut, kelompok Proyek memperoleh skor tertinggi, sedangkan kelompok Ceramah memperoleh skor terendah.\n\ny &lt;- metode$skor\ng &lt;- metode$metode\n\ngrand &lt;- mean(y)\nmean_g &lt;- tapply(y, g, mean)\nn_g &lt;- tapply(y, g, length)\n\nSST &lt;- sum((y - grand)^2)\nSSB &lt;- sum(n_g * (mean_g - grand)^2)\nSSW &lt;- sum((y - mean_g[g])^2)\n\nc(\n  Grand_mean = grand,\n  SST = SST,\n  SSB = SSB,\n  SSW = SSW,\n  SSB_plus_SSW = SSB + SSW\n)\n\n  Grand_mean          SST          SSB          SSW SSB_plus_SSW \n    76.33333    571.33333    423.33333    148.00000    571.33333 \n\n\nInterpretasi: Nilai SST menunjukkan variasi total seluruh skor mahasiswa. Nilai SSB menunjukkan variasi yang berasal dari perbedaan rata-rata ketiga metode belajar, sedangkan SSW menunjukkan variasi skor di dalam masing-masing metode. Nilai SSB ditambah SSW sama dengan SST, sehingga dekomposisi variasi telah sesuai.\n\ntabel_dekomposisi &lt;- data.frame(\n  Metode = names(mean_g),\n  n = as.numeric(n_g),\n  Mean = as.numeric(mean_g),\n  Deviasi_ke_grand = as.numeric(mean_g - grand),\n  Kontribusi_SSB = as.numeric(n_g * (mean_g - grand)^2),\n  Kontribusi_SSW = as.numeric(\n    tapply((y - mean_g[g])^2, g, sum)\n  )\n)\n\nknitr::kable(\n  tabel_dekomposisi,\n  digits = 2,\n  caption = \"Tabel bantu dekomposisi variasi\"\n)\n\n\nTabel bantu dekomposisi variasi\n\n\nMetode\nn\nMean\nDeviasi_ke_grand\nKontribusi_SSB\nKontribusi_SSW\n\n\n\n\nCeramah\n5\n70\n-6.33\n200.56\n58\n\n\nDiskusi\n5\n76\n-0.33\n0.56\n40\n\n\nProyek\n5\n83\n6.67\n222.22\n50\n\n\n\n\n\nInterpretasi: Tabel memperlihatkan kontribusi setiap metode terhadap variasi antarkelompok dan dalam kelompok. Metode Proyek memberikan kontribusi SSB terbesar karena rata-ratanya paling jauh dari rata-rata keseluruhan. Sementara itu, kontribusi SSW menunjukkan penyebaran skor mahasiswa di dalam masing-masing metode.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#menyusun-tabel-anova-secara-manual",
+    "href": "chapters/bab-4.html#menyusun-tabel-anova-secara-manual",
+    "title": "4  Masalah Uji Berganda",
+    "section": "8.1 Menyusun Tabel ANOVA Secara Manual",
+    "text": "8.1 Menyusun Tabel ANOVA Secara Manual\nTabel ANOVA memuat Sum of Squares (SS), derajat bebas (df), Mean Square (MS), statistik F, dan p-value.\n\nk_g &lt;- nlevels(g)\nN_g &lt;- length(y)\n\ndfB &lt;- k_g - 1\ndfW &lt;- N_g - k_g\n\nMSB &lt;- SSB / dfB\nMSW &lt;- SSW / dfW\n\nF_anova &lt;- MSB / MSW\np_anova &lt;- 1 - pf(F_anova, dfB, dfW)\n\ntabel_anova &lt;- data.frame(\n  Sumber = c(\n    \"Antarkelompok (metode)\",\n    \"Dalam kelompok (residual)\",\n    \"Total\"\n  ),\n  SS = c(SSB, SSW, SST),\n  df = c(dfB, dfW, N_g - 1),\n  MS = c(MSB, MSW, NA),\n  F = c(F_anova, NA, NA),\n  p_value = c(p_anova, NA, NA)\n)\n\nknitr::kable(\n  tabel_anova,\n  digits = 4,\n  caption = \"Tabel ANOVA (perhitungan manual)\"\n)\n\n\nTabel ANOVA (perhitungan manual)\n\n\nSumber\nSS\ndf\nMS\nF\np_value\n\n\n\n\nAntarkelompok (metode)\n423.3333\n2\n211.6667\n17.1622\n3e-04\n\n\nDalam kelompok (residual)\n148.0000\n12\n12.3333\nNA\nNA\n\n\nTotal\n571.3333\n14\nNA\nNA\nNA\n\n\n\n\n\nInterpretasi: Tabel ANOVA menunjukkan perbandingan variasi antarkelompok dan dalam kelompok. Nilai F diperoleh dari pembagian MSB dengan MSW. Jika nilai F besar dan p-value lebih kecil dari 0,05, terdapat bukti yang cukup untuk menyatakan bahwa setidaknya satu rata-rata kelompok berbeda.\n\nqf(0.95, dfB, dfW)\n\n[1] 3.885294\n\n\nInterpretasi: Nilai tersebut merupakan F kritis pada taraf signifikansi 5%. Nilai F hitung akan dibandingkan dengan F kritis untuk membantu menentukan keputusan pengujian.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#anova-menggunakan-fungsi-aov",
+    "href": "chapters/bab-4.html#anova-menggunakan-fungsi-aov",
+    "title": "4  Masalah Uji Berganda",
+    "section": "8.2 ANOVA Menggunakan Fungsi aov()",
+    "text": "8.2 ANOVA Menggunakan Fungsi aov()\n\nmodel_metode &lt;- aov(skor ~ metode, data = metode)\nsummary(model_metode)\n\n            Df Sum Sq Mean Sq F value   Pr(&gt;F)    \nmetode       2  423.3  211.67   17.16 0.000302 ***\nResiduals   12  148.0   12.33                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nInterpretasi: Berdasarkan hasil pada materi, diperoleh F hitung sebesar 17,16 dan p-value sebesar 0,000302. Karena p-value lebih kecil dari 0,05, maka (H_0) ditolak. Artinya, terdapat perbedaan rata-rata skor yang signifikan di antara setidaknya dua metode belajar. Hasil ini sejalan dengan perhitungan manual.\n\ncurve(\n  df(x, dfB, dfW),\n  from = 0,\n  to = max(15, F_anova + 2),\n  lwd = 2,\n  xlab = \"F\",\n  ylab = \"Kepadatan\",\n  main = paste0(\n    \"F(\", dfB, \", \", dfW,\n    \"): F hitung = \", round(F_anova, 2)\n  )\n)\n\nabline(\n  v = qf(0.95, dfB, dfW),\n  lty = 2,\n  col = \"firebrick\"\n)\n\nabline(v = F_anova, lwd = 2, col = \"#4C72B0\")\n\nlegend(\n  \"topright\",\n  bty = \"n\",\n  lty = c(2, 1),\n  lwd = c(1, 2),\n  col = c(\"firebrick\", \"#4C72B0\"),\n  legend = c(\"F kritis (alpha = 0,05)\", \"F hitung\")\n)\n\n\n\n\n\n\n\n\nInterpretasi: Garis F hitung menunjukkan posisi statistik pengujian pada distribusi F, sedangkan garis putus-putus menunjukkan nilai F kritis. Pada contoh ini, F hitung lebih besar daripada F kritis sehingga keputusan pengujian adalah menolak (H_0).\n\n8.2.1 Hubungan ANOVA dengan Uji t\nUntuk dua kelompok, One-Way ANOVA dengan asumsi varians sama setara dengan uji t pooled dua arah, yaitu (F = t^2).\n\ndua &lt;- droplevels(\n  subset(metode, metode != \"Proyek\")\n)\n\nc(\n  t_kuadrat = unname(\n    t.test(\n      skor ~ metode,\n      data = dua,\n      var.equal = TRUE\n    )$statistic^2\n  ),\n  F = summary(\n    aov(skor ~ metode, data = dua)\n  )[[1]][[\"F value\"]][1]\n)\n\nt_kuadrat         F \n 7.346939  7.346939 \n\n\nInterpretasi: Nilai kuadrat statistik t sama dengan nilai F dari ANOVA pada dua kelompok. Hal ini menunjukkan bahwa kedua metode pengujian memberikan hasil yang setara ketika hanya terdapat dua kelompok dan asumsi varians sama digunakan.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#pemeriksaan-residual",
+    "href": "chapters/bab-4.html#pemeriksaan-residual",
+    "title": "4  Masalah Uji Berganda",
+    "section": "9.1 Pemeriksaan Residual",
+    "text": "9.1 Pemeriksaan Residual\n\nres &lt;- residuals(model_metode)\n\npar(mfrow = c(1, 2))\n\nqqnorm(\n  res,\n  pch = 16,\n  col = \"#4C72B0\",\n  main = \"QQ-plot residual\"\n)\nqqline(res, col = \"firebrick\", lwd = 2)\n\nplot(\n  fitted(model_metode),\n  res,\n  pch = 16,\n  col = \"#4C72B0\",\n  xlab = \"Mean kelompok (fitted)\",\n  ylab = \"Residual\",\n  main = \"Residual vs fitted\"\n)\nabline(h = 0, lty = 2)\n\n\n\n\n\n\n\npar(mfrow = c(1, 1))\n\nInterpretasi: QQ-plot digunakan untuk memeriksa apakah residual mengikuti distribusi normal. Titik-titik yang berada di sekitar garis diagonal menunjukkan bahwa residual secara umum mendekati normal. Grafik residual terhadap nilai fitted digunakan untuk melihat pola penyebaran residual. Penyebaran yang relatif acak di sekitar garis nol merupakan indikasi yang baik.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#pemeriksaan-kesamaan-varians",
+    "href": "chapters/bab-4.html#pemeriksaan-kesamaan-varians",
+    "title": "4  Masalah Uji Berganda",
+    "section": "9.2 Pemeriksaan Kesamaan Varians",
+    "text": "9.2 Pemeriksaan Kesamaan Varians\n\nsd_g &lt;- tapply(metode$skor, metode$metode, sd)\n\nc(\n  Rasio_SD_maks_min = round(max(sd_g) / min(sd_g), 2)\n)\n\nRasio_SD_maks_min \n              1.2 \n\n\n\nbartlett.test(skor ~ metode, data = metode)\n\n\n    Bartlett test of homogeneity of variances\n\ndata:  skor by metode\nBartlett's K-squared = 0.12404, df = 2, p-value = 0.9399\n\n\nInterpretasi: Rasio standar deviasi pada contoh ini sekitar 1,2, sehingga perbedaan penyebaran antarkelompok relatif kecil. Hasil Bartlett pada materi memiliki p-value 0,9399, lebih besar dari 0,05. Dengan demikian, tidak terdapat bukti yang cukup untuk menyatakan bahwa varians ketiga kelompok berbeda. Asumsi kesamaan varians dapat dianggap terpenuhi secara wajar.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#welch-anova",
+    "href": "chapters/bab-4.html#welch-anova",
+    "title": "4  Masalah Uji Berganda",
+    "section": "9.3 Welch ANOVA",
+    "text": "9.3 Welch ANOVA\nWelch ANOVA digunakan sebagai alternatif apabila asumsi kesamaan varians tidak terpenuhi.\n\noneway.test(skor ~ metode, data = metode)\n\n\n    One-way analysis of means (not assuming equal variances)\n\ndata:  skor and metode\nF = 14.571, num df = 2.0000, denom df = 7.9524, p-value = 0.002191\n\n\nInterpretasi: Welch ANOVA menguji perbedaan rata-rata kelompok tanpa mengasumsikan varians yang sama. Berdasarkan hasil pada materi, p-value sebesar 0,002191 lebih kecil dari 0,05. Dengan demikian, terdapat perbedaan rata-rata yang signifikan di antara metode belajar.\n\noneway.test(\n  skor ~ metode,\n  data = metode,\n  var.equal = TRUE\n)\n\n\n    One-way analysis of means\n\ndata:  skor and metode\nF = 17.162, num df = 2, denom df = 12, p-value = 0.0003022\n\n\nInterpretasi: Ketika var.equal = TRUE, hasil pengujian sejalan dengan ANOVA klasik menggunakan aov(). Pada contoh ini, hasil ANOVA klasik dan Welch ANOVA sama-sama menunjukkan adanya perbedaan rata-rata yang signifikan.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#eta-squared",
+    "href": "chapters/bab-4.html#eta-squared",
+    "title": "4  Masalah Uji Berganda",
+    "section": "10.1 Eta Squared",
+    "text": "10.1 Eta Squared\nEta squared ((^2)) digunakan untuk mengetahui proporsi variasi total yang dapat dijelaskan oleh perbedaan kelompok.\n[ ^2 = ]\n\neta_kuadrat &lt;- SSB / SST\nround(eta_kuadrat, 3)\n\n[1] 0.741\n\n\nInterpretasi: Berdasarkan hasil pada materi, nilai eta squared sebesar 0,741. Artinya, sekitar 74,1% variasi skor tes dapat dijelaskan oleh perbedaan metode belajar. Sisanya berkaitan dengan variasi di dalam kelompok atau faktor lain yang tidak dijelaskan oleh model. Nilai ini menunjukkan bahwa metode belajar memiliki besar efek yang kuat pada data contoh.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#tukey-hsd",
+    "href": "chapters/bab-4.html#tukey-hsd",
+    "title": "4  Masalah Uji Berganda",
+    "section": "10.2 Tukey HSD",
+    "text": "10.2 Tukey HSD\nTukey HSD merupakan uji lanjut untuk mengetahui pasangan kelompok mana yang memiliki perbedaan rata-rata secara signifikan. Uji ini dilakukan setelah ANOVA menunjukkan hasil yang signifikan.\n\ntukey_metode &lt;- TukeyHSD(\n  model_metode,\n  conf.level = 0.95\n)\n\ntukey_metode\n\n  Tukey multiple comparisons of means\n    95% family-wise confidence level\n\nFit: aov(formula = skor ~ metode, data = metode)\n\n$metode\n                diff        lwr      upr     p adj\nDiskusi-Ceramah    6 0.07437914 11.92562 0.0471380\nProyek-Ceramah    13 7.07437914 18.92562 0.0002131\nProyek-Diskusi     7 1.07437914 12.92562 0.0211259\n\n\nInterpretasi: Hasil Tukey HSD membandingkan setiap pasangan metode belajar. Pasangan dinyatakan berbeda signifikan apabila nilai p adj lebih kecil atau sama dengan 0,05. Berdasarkan hasil pada materi, ketiga pasangan metode menunjukkan perbedaan signifikan. Metode Proyek memiliki rata-rata skor tertinggi.\n\npar(mar = c(5, 10, 3, 2))\n\nplot(\n  tukey_metode,\n  las = 1,\n  col = \"#4C72B0\"\n)\n\n\n\n\n\n\n\npar(mar = c(5, 4, 4, 2) + 0.1)\n\nInterpretasi: Grafik Tukey HSD memperlihatkan selisih rata-rata beserta interval kepercayaan untuk setiap pasangan metode. Interval yang tidak melewati angka nol menunjukkan adanya perbedaan rata-rata yang signifikan pada taraf 5%.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#langkah-1-eksplorasi-data",
+    "href": "chapters/bab-4.html#langkah-1-eksplorasi-data",
+    "title": "4  Masalah Uji Berganda",
+    "section": "11.1 Langkah 1: Eksplorasi Data",
+    "text": "11.1 Langkah 1: Eksplorasi Data\n\nck &lt;- chickwts\n\nck$feed &lt;- reorder(\n  ck$feed,\n  ck$weight,\n  FUN = median\n)\n\nringkasan_ck &lt;- do.call(\n  rbind,\n  tapply(\n    ck$weight,\n    ck$feed,\n    function(v) {\n      round(\n        c(\n          n = length(v),\n          Mean = mean(v),\n          SD = sd(v)\n        ),\n        1\n      )\n    }\n  )\n)\n\nknitr::kable(\n  ringkasan_ck,\n  caption = \"Berat anak ayam berdasarkan jenis pakan (gram)\"\n)\n\n\nBerat anak ayam berdasarkan jenis pakan (gram)\n\n\n\nn\nMean\nSD\n\n\n\n\nhorsebean\n10\n160.2\n38.6\n\n\nlinseed\n12\n218.8\n52.2\n\n\nsoybean\n14\n246.4\n54.1\n\n\nmeatmeal\n11\n276.9\n64.9\n\n\nsunflower\n12\n328.9\n48.8\n\n\ncasein\n12\n323.6\n64.4\n\n\n\n\n\nInterpretasi: Tabel menunjukkan jumlah pengamatan, rata-rata berat, dan standar deviasi untuk setiap jenis pakan. Berdasarkan materi, rata-rata berat tertinggi terdapat pada kelompok sunflower dan casein, sedangkan rata-rata terendah terdapat pada kelompok horsebean.\n\npar(mar = c(7, 4, 3, 1))\n\nboxplot(\n  weight ~ feed,\n  data = ck,\n  col = \"#c6dbef\",\n  las = 2,\n  xlab = \"\",\n  ylab = \"Berat (gram)\",\n  main = \"Berat Anak Ayam per Jenis Pakan\"\n)\n\nstripchart(\n  weight ~ feed,\n  data = ck,\n  vertical = TRUE,\n  add = TRUE,\n  method = \"jitter\",\n  pch = 16,\n  col = rgb(0, 0, 0, 0.4)\n)\n\n\n\n\n\n\n\npar(mar = c(5, 4, 4, 2) + 0.1)\n\nInterpretasi: Boxplot memperlihatkan perbedaan sebaran berat anak ayam pada enam jenis pakan. Kelompok sunflower dan casein cenderung memiliki berat lebih tinggi dibandingkan kelompok horsebean. Grafik ini memberikan gambaran awal bahwa jenis pakan mungkin berkaitan dengan perbedaan berat anak ayam.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#langkah-2-hipotesis-dan-anova",
+    "href": "chapters/bab-4.html#langkah-2-hipotesis-dan-anova",
+    "title": "4  Masalah Uji Berganda",
+    "section": "11.2 Langkah 2: Hipotesis dan ANOVA",
+    "text": "11.2 Langkah 2: Hipotesis dan ANOVA\nHipotesis yang digunakan:\n\n(H_0): rata-rata berat anak ayam sama untuk keenam jenis pakan.\n(H_1): setidaknya terdapat satu jenis pakan dengan rata-rata berat yang berbeda.\n(= 0,05).\n\n\nmodel_ck &lt;- aov(weight ~ feed, data = ck)\n\nsummary(model_ck)\n\n            Df Sum Sq Mean Sq F value   Pr(&gt;F)    \nfeed         5 231129   46226   15.37 5.94e-10 ***\nResiduals   65 195556    3009                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nInterpretasi: Berdasarkan hasil pada materi, nilai F sebesar 15,37 dengan p-value sebesar 5,94 × 10⁻¹⁰. Karena p-value lebih kecil dari 0,05, maka (H_0) ditolak. Artinya, terdapat perbedaan rata-rata berat anak ayam yang signifikan berdasarkan jenis pakan.\n\nss_ck &lt;- summary(model_ck)[[1]][[\"Sum Sq\"]]\n\nc(\n  eta_kuadrat = round(\n    ss_ck[1] / sum(ss_ck),\n    3\n  )\n)\n\neta_kuadrat \n      0.542 \n\n\nInterpretasi: Nilai eta squared sebesar 0,542 menunjukkan bahwa sekitar 54,2% variasi berat anak ayam dapat dijelaskan oleh jenis pakan. Dengan demikian, jenis pakan memberikan kontribusi yang cukup besar terhadap variasi berat pada data ini.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#langkah-3-pemeriksaan-asumsi",
+    "href": "chapters/bab-4.html#langkah-3-pemeriksaan-asumsi",
+    "title": "4  Masalah Uji Berganda",
+    "section": "11.3 Langkah 3: Pemeriksaan Asumsi",
+    "text": "11.3 Langkah 3: Pemeriksaan Asumsi\n\npar(mfrow = c(1, 2))\n\nqqnorm(\n  residuals(model_ck),\n  pch = 16,\n  col = \"#4C72B0\",\n  main = \"QQ-plot residual\"\n)\nqqline(\n  residuals(model_ck),\n  col = \"firebrick\",\n  lwd = 2\n)\n\nplot(\n  fitted(model_ck),\n  residuals(model_ck),\n  pch = 16,\n  col = \"#4C72B0\",\n  xlab = \"Fitted\",\n  ylab = \"Residual\",\n  main = \"Residual vs fitted\"\n)\nabline(h = 0, lty = 2)\n\n\n\n\n\n\n\npar(mfrow = c(1, 1))\n\nInterpretasi: QQ-plot digunakan untuk menilai normalitas residual. Pada materi, titik-titik residual secara umum mengikuti garis diagonal. Grafik residual terhadap nilai fitted digunakan untuk melihat apakah terdapat pola penyebaran tertentu. Kedua grafik membantu mengevaluasi kelayakan asumsi ANOVA.\n\nsd_ck &lt;- tapply(ck$weight, ck$feed, sd)\n\nround(\n  max(sd_ck) / min(sd_ck),\n  2\n)\n\n[1] 1.68\n\n\nInterpretasi: Rasio standar deviasi terbesar terhadap terkecil pada materi adalah 1,68. Nilai tersebut masih berada di bawah pedoman praktis 2, sehingga perbedaan varians antarkelompok tidak terlalu besar.\n\noneway.test(weight ~ feed, data = ck)\n\n\n    One-way analysis of means (not assuming equal variances)\n\ndata:  weight and feed\nF = 19.662, num df = 5.000, denom df = 29.952, p-value = 1.177e-08\n\n\nInterpretasi: Welch ANOVA digunakan sebagai pembanding karena tidak mensyaratkan kesamaan varians. Berdasarkan hasil pada materi, p-value sebesar 1,177 × 10⁻⁸ lebih kecil dari 0,05. Artinya, kesimpulan bahwa terdapat perbedaan rata-rata berat berdasarkan jenis pakan tetap didukung oleh Welch ANOVA.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#langkah-4-uji-lanjut-tukey-hsd",
+    "href": "chapters/bab-4.html#langkah-4-uji-lanjut-tukey-hsd",
+    "title": "4  Masalah Uji Berganda",
+    "section": "11.4 Langkah 4: Uji Lanjut Tukey HSD",
+    "text": "11.4 Langkah 4: Uji Lanjut Tukey HSD\n\ntk &lt;- TukeyHSD(model_ck)\n\ntk_tab &lt;- as.data.frame(tk$feed)\n\ntk_tab$signifikan &lt;- ifelse(\n  tk_tab$`p adj` &lt;= 0.05,\n  \"Ya\",\n  \"Tidak\"\n)\n\nknitr::kable(\n  round(\n    tk_tab[order(tk_tab$`p adj`), 1:4],\n    3\n  ),\n  caption = \"Hasil Tukey HSD untuk seluruh pasangan jenis pakan\"\n)\n\n\nHasil Tukey HSD untuk seluruh pasangan jenis pakan\n\n\n\ndiff\nlwr\nupr\np adj\n\n\n\n\nsunflower-horsebean\n168.717\n99.753\n237.680\n0.000\n\n\ncasein-horsebean\n163.383\n94.420\n232.347\n0.000\n\n\nsunflower-linseed\n110.167\n44.413\n175.921\n0.000\n\n\nmeatmeal-horsebean\n116.709\n46.335\n187.083\n0.000\n\n\ncasein-linseed\n104.833\n39.079\n170.587\n0.000\n\n\nsunflower-soybean\n82.488\n19.126\n145.850\n0.004\n\n\nsoybean-horsebean\n86.229\n19.542\n152.915\n0.004\n\n\ncasein-soybean\n77.155\n13.792\n140.517\n0.008\n\n\nmeatmeal-linseed\n58.159\n-9.073\n125.391\n0.128\n\n\nlinseed-horsebean\n58.550\n-10.414\n127.514\n0.141\n\n\nsunflower-meatmeal\n52.008\n-15.224\n119.240\n0.221\n\n\ncasein-meatmeal\n46.674\n-20.558\n113.906\n0.332\n\n\nmeatmeal-soybean\n30.481\n-34.414\n95.375\n0.739\n\n\nsoybean-linseed\n27.679\n-35.684\n91.041\n0.793\n\n\ncasein-sunflower\n-5.333\n-71.087\n60.421\n1.000\n\n\n\n\n\nInterpretasi: Hasil Tukey HSD menunjukkan pasangan jenis pakan yang berbeda secara signifikan berdasarkan nilai p adj. Pasangan dengan p-value terkoreksi lebih kecil atau sama dengan 0,05 dinyatakan berbeda signifikan. Pada materi, beberapa pasangan seperti sunflower-horsebean dan casein-horsebean menunjukkan perbedaan yang signifikan. Sementara itu, casein dan sunflower tidak menunjukkan perbedaan berat yang signifikan satu sama lain.\n\npar(mar = c(5, 12, 3, 2))\n\nplot(\n  tk,\n  las = 1,\n  cex.axis = 0.7\n)\n\n\n\n\n\n\n\npar(mar = c(5, 4, 4, 2) + 0.1)\n\nInterpretasi: Grafik Tukey HSD menunjukkan selisih rata-rata untuk seluruh pasangan jenis pakan beserta interval kepercayaannya. Interval yang tidak mencakup nol menunjukkan bahwa pasangan tersebut berbeda signifikan. Grafik ini membantu mengidentifikasi jenis pakan yang memiliki perbedaan berat anak ayam.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#pertanyaan-diskusi",
+    "href": "chapters/bab-4.html#pertanyaan-diskusi",
+    "title": "4  Masalah Uji Berganda",
+    "section": "11.5 Pertanyaan Diskusi",
+    "text": "11.5 Pertanyaan Diskusi\n1. Apakah jenis pakan berpengaruh terhadap berat anak ayam?\nYa. Hasil ANOVA menunjukkan nilai F(5, 65) sekitar 15,37 dengan p-value lebih kecil dari 0,001. Nilai eta squared sebesar 0,542 menunjukkan bahwa sekitar 54,2% variasi berat dapat dijelaskan oleh jenis pakan.\n2. Apakah asumsi ANOVA terpenuhi?\nBerdasarkan pemeriksaan pada materi, residual secara umum mendekati normal dan rasio standar deviasi terbesar terhadap terkecil sebesar 1,68. Oleh karena itu, asumsi ANOVA klasik dinilai cukup layak untuk digunakan.\n3. Jenis pakan mana yang menghasilkan berat tertinggi?\nSunflower dan casein menghasilkan rata-rata berat tertinggi. Hasil Tukey HSD menunjukkan bahwa keduanya tidak berbeda signifikan satu sama lain. Pemilihan di antara keduanya dapat mempertimbangkan faktor lain seperti harga dan ketersediaan.\n4. Mengapa tidak cukup hanya melaporkan hasil ANOVA signifikan?\nKarena ANOVA hanya menunjukkan bahwa setidaknya terdapat satu rata-rata kelompok yang berbeda. Uji lanjut diperlukan untuk mengetahui pasangan kelompok mana yang memiliki perbedaan signifikan.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#latihan-utama-dataset-plantgrowth",
+    "href": "chapters/bab-4.html#latihan-utama-dataset-plantgrowth",
+    "title": "4  Masalah Uji Berganda",
+    "section": "12.1 Latihan Utama: Dataset PlantGrowth",
+    "text": "12.1 Latihan Utama: Dataset PlantGrowth\nDataset PlantGrowth berisi berat kering tanaman pada tiga kelompok, yaitu kontrol (ctrl), perlakuan pertama (trt1), dan perlakuan kedua (trt2).\n\n12.1.1 Tugas 1: Ringkasan dan Visualisasi per Kelompok\n\ntapply(\n  PlantGrowth$weight,\n  PlantGrowth$group,\n  function(v) {\n    round(\n      c(\n        n = length(v),\n        Mean = mean(v),\n        SD = sd(v)\n      ),\n      3\n    )\n  }\n)\n\n$ctrl\n     n   Mean     SD \n10.000  5.032  0.583 \n\n$trt1\n     n   Mean     SD \n10.000  4.661  0.794 \n\n$trt2\n     n   Mean     SD \n10.000  5.526  0.443 \n\n\nInterpretasi: Ringkasan menunjukkan jumlah data, rata-rata, dan standar deviasi pada masing-masing kelompok. Berdasarkan materi, kelompok trt2 memiliki rata-rata berat kering tertinggi, sedangkan kelompok trt1 memiliki rata-rata terendah.\n\nboxplot(\n  weight ~ group,\n  data = PlantGrowth,\n  col = c(\"grey80\", \"#fdae6b\", \"#a1d99b\"),\n  ylab = \"Berat kering\",\n  main = \"PlantGrowth\"\n)\n\n\n\n\n\n\n\n\nInterpretasi: Boxplot digunakan untuk membandingkan distribusi berat kering tanaman pada ketiga kelompok. Grafik memperlihatkan perbedaan posisi median dan penyebaran data sehingga dapat digunakan sebagai eksplorasi awal sebelum melakukan ANOVA.\n\n\n12.1.2 Tugas 2: Menghitung SSB, SSW, SST, dan F secara Manual\n\nyp &lt;- PlantGrowth$weight\ngp &lt;- PlantGrowth$group\n\nmp &lt;- tapply(yp, gp, mean)\nnp &lt;- tapply(yp, gp, length)\ngm &lt;- mean(yp)\n\nSSBp &lt;- sum(np * (mp - gm)^2)\nSSWp &lt;- sum((yp - mp[gp])^2)\n\nFp &lt;- (SSBp / 2) / (SSWp / 27)\n\nround(\n  c(\n    SSB = SSBp,\n    SSW = SSWp,\n    SST = SSBp + SSWp,\n    F = Fp,\n    p = 1 - pf(Fp, 2, 27)\n  ),\n  4\n)\n\n    SSB     SSW     SST       F       p \n 3.7663 10.4921 14.2584  4.8461  0.0159 \n\n\nInterpretasi: Perhitungan manual menghasilkan nilai SSB, SSW, SST, statistik F, dan p-value. Berdasarkan hasil pada materi, nilai F sebesar 4,8461 dan p-value sebesar 0,0159. Karena p-value lebih kecil dari 0,05, terdapat perbedaan rata-rata berat kering yang signifikan pada setidaknya satu kelompok.\n\n\n12.1.3 Tugas 3: Memeriksa dengan aov() dan Memeriksa Asumsi\n\nmodel_pg &lt;- aov(\n  weight ~ group,\n  data = PlantGrowth\n)\n\nsummary(model_pg)\n\n            Df Sum Sq Mean Sq F value Pr(&gt;F)  \ngroup        2  3.766  1.8832   4.846 0.0159 *\nResiduals   27 10.492  0.3886                 \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nInterpretasi: Hasil ANOVA menghasilkan nilai F sebesar 4,846 dan p-value sebesar 0,0159. Karena p-value lebih kecil dari 0,05, maka (H_0) ditolak. Artinya, terdapat perbedaan rata-rata berat kering tanaman di antara ketiga kelompok.\n\nround(\n  max(tapply(yp, gp, sd)) /\n    min(tapply(yp, gp, sd)),\n  2\n)\n\n[1] 1.79\n\n\nInterpretasi: Rasio standar deviasi digunakan untuk melihat kesamaan penyebaran data antarkelompok. Berdasarkan hasil pada materi, rasio sebesar 1,79 menunjukkan bahwa perbedaan standar deviasi antarkelompok masih relatif wajar menurut pedoman praktis yang digunakan.\n\n\n12.1.4 Tugas 4: Uji Lanjut Tukey HSD\n\nTukeyHSD(model_pg)\n\n  Tukey multiple comparisons of means\n    95% family-wise confidence level\n\nFit: aov(formula = weight ~ group, data = PlantGrowth)\n\n$group\n            diff        lwr       upr     p adj\ntrt1-ctrl -0.371 -1.0622161 0.3202161 0.3908711\ntrt2-ctrl  0.494 -0.1972161 1.1852161 0.1979960\ntrt2-trt1  0.865  0.1737839 1.5562161 0.0120064\n\n\nInterpretasi: Tukey HSD menunjukkan bahwa pasangan trt2-trt1 memiliki perbedaan rata-rata yang signifikan dengan p adj sekitar 0,012. Sementara itu, pasangan trt1-ctrl dan trt2-ctrl tidak menunjukkan perbedaan signifikan karena nilai p adj lebih besar dari 0,05.\n\n\n12.1.5 Tugas 5: Kesimpulan\nBerdasarkan hasil ANOVA, terdapat perbedaan rata-rata berat kering tanaman antarkelompok dengan F(2, 27) = 4,85 dan p-value = 0,0159. Hasil Tukey HSD menunjukkan bahwa perbedaan signifikan hanya ditemukan antara kelompok trt1 dan trt2, dengan rata-rata kelompok trt2 lebih tinggi. Sementara itu, tidak ditemukan perbedaan signifikan antara kelompok kontrol dan masing-masing kelompok perlakuan. Dengan demikian, hasil ANOVA perlu dilengkapi dengan uji lanjut agar kesimpulan lebih jelas.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#tugas-6-tantangan-insectsprays-dan-pelanggaran-asumsi",
+    "href": "chapters/bab-4.html#tugas-6-tantangan-insectsprays-dan-pelanggaran-asumsi",
+    "title": "4  Masalah Uji Berganda",
+    "section": "12.2 Tugas 6 (Tantangan): InsectSprays dan Pelanggaran Asumsi",
+    "text": "12.2 Tugas 6 (Tantangan): InsectSprays dan Pelanggaran Asumsi\nDataset InsectSprays berisi jumlah serangga setelah penggunaan enam jenis insektisida.\n\nsd_is &lt;- tapply(\n  InsectSprays$count,\n  InsectSprays$spray,\n  sd\n)\n\nround(\n  c(Rasio_SD = max(sd_is) / min(sd_is)),\n  2\n)\n\nRasio_SD \n    3.59 \n\n\nInterpretasi: Rasio standar deviasi digunakan untuk melihat kesamaan varians antarkelompok. Berdasarkan hasil pada materi, rasio sebesar 3,59 menunjukkan perbedaan penyebaran yang cukup besar sehingga asumsi kesamaan varians pada ANOVA klasik perlu diperhatikan.\n\npar(mfrow = c(1, 2))\n\nboxplot(\n  count ~ spray,\n  data = InsectSprays,\n  col = \"#c6dbef\",\n  main = \"Skala asli\"\n)\n\nboxplot(\n  sqrt(count) ~ spray,\n  data = InsectSprays,\n  col = \"#a1d99b\",\n  main = \"Akar kuadrat\"\n)\n\n\n\n\n\n\n\npar(mfrow = c(1, 1))\n\nInterpretasi: Grafik skala asli menunjukkan penyebaran jumlah serangga yang berbeda antarkelompok. Setelah transformasi akar kuadrat, penyebaran data menjadi lebih seimbang. Transformasi ini dapat membantu menstabilkan varians pada data hitungan.\n\nround(\n  c(\n    Rasio_SD_akar =\n      max(\n        tapply(\n          sqrt(InsectSprays$count),\n          InsectSprays$spray,\n          sd\n        )\n      ) /\n      min(\n        tapply(\n          sqrt(InsectSprays$count),\n          InsectSprays$spray,\n          sd\n        )\n      )\n  ),\n  2\n)\n\nRasio_SD_akar \n         1.54 \n\n\nInterpretasi: Setelah transformasi akar kuadrat, rasio standar deviasi pada materi turun menjadi 1,54. Hal ini menunjukkan bahwa penyebaran data antarkelompok menjadi lebih seimbang dibandingkan skala asli.\n\noneway.test(\n  count ~ spray,\n  data = InsectSprays\n)\n\n\n    One-way analysis of means (not assuming equal variances)\n\ndata:  count and spray\nF = 36.065, num df = 5.000, denom df = 30.043, p-value = 7.999e-12\n\n\nInterpretasi: Welch ANOVA menghasilkan p-value yang sangat kecil, yaitu sekitar 7,999 × 10⁻¹² pada materi. Karena lebih kecil dari 0,05, terdapat perbedaan rata-rata jumlah serangga yang signifikan di antara jenis insektisida.\n\nsummary(\n  aov(\n    sqrt(count) ~ spray,\n    data = InsectSprays\n  )\n)\n\n            Df Sum Sq Mean Sq F value Pr(&gt;F)    \nspray        5  88.44  17.688    44.8 &lt;2e-16 ***\nResiduals   66  26.06   0.395                   \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nInterpretasi: ANOVA pada data yang telah ditransformasi menghasilkan nilai F sekitar 44,8 dengan p-value lebih kecil dari 0,001. Hasil tersebut menunjukkan bahwa perbedaan jumlah serangga antarkelompok tetap signifikan setelah transformasi akar kuadrat.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-4.html#latihan-tambahan-self-check",
+    "href": "chapters/bab-4.html#latihan-tambahan-self-check",
+    "title": "4  Masalah Uji Berganda",
+    "section": "12.3 Latihan Tambahan (Self-Check)",
+    "text": "12.3 Latihan Tambahan (Self-Check)\n\n12.3.1 Soal A: Melengkapi Tabel ANOVA\nDiketahui (k = 4), (N = 40), SSB = 360, dan SST = 1.260.\n\nSSB_A &lt;- 360\nSST_A &lt;- 1260\nk_A &lt;- 4\nN_A &lt;- 40\n\nSSW_A &lt;- SST_A - SSB_A\n\ndfB_A &lt;- k_A - 1\ndfW_A &lt;- N_A - k_A\ndfT_A &lt;- N_A - 1\n\nMSB_A &lt;- SSB_A / dfB_A\nMSW_A &lt;- SSW_A / dfW_A\n\nF_A &lt;- MSB_A / MSW_A\np_A &lt;- 1 - pf(F_A, dfB_A, dfW_A)\nF_kritis_A &lt;- qf(0.95, dfB_A, dfW_A)\n\nc(\n  SSW = SSW_A,\n  dfB = dfB_A,\n  dfW = dfW_A,\n  dfT = dfT_A,\n  MSB = MSB_A,\n  MSW = MSW_A,\n  F = F_A,\n  p_value = p_A,\n  F_kritis = F_kritis_A,\n  eta_kuadrat = SSB_A / SST_A\n)\n\n         SSW          dfB          dfW          dfT          MSB          MSW \n9.000000e+02 3.000000e+00 3.600000e+01 3.900000e+01 1.200000e+02 2.500000e+01 \n           F      p_value     F_kritis  eta_kuadrat \n4.800000e+00 6.499298e-03 2.866266e+00 2.857143e-01 \n\n\nInterpretasi: Nilai SSW diperoleh dari SST dikurangi SSB. Selanjutnya, derajat bebas digunakan untuk menghitung MSB dan MSW. Berdasarkan hasil perhitungan, F hitung sebesar 4,8 lebih besar daripada F kritis sekitar 2,87 dan p-value sekitar 0,0065. Dengan demikian, (H_0) ditolak pada taraf signifikansi 5%.\n\n\n12.3.2 Soal B: Penulisan Hipotesis Alternatif\nHipotesis alternatif ANOVA tidak boleh ditulis sebagai (_1 _2 _3), karena bentuk tersebut menyiratkan bahwa seluruh rata-rata berbeda satu sama lain. Hipotesis alternatif yang benar adalah setidaknya terdapat satu rata-rata kelompok yang berbeda.\n\n\n12.3.3 Soal C: Uji Kesamaan Dua Varians\nDiketahui (n_1 = 13), (s_1 = 8,2), (n_2 = 16), dan (s_2 = 4,9). Pengujian dilakukan dua arah dengan taraf signifikansi 5%.\n\nF_C &lt;- 8.2^2 / 4.9^2\n\ndf1_C &lt;- 13 - 1\ndf2_C &lt;- 16 - 1\n\nF_kritis_C &lt;- qf(0.975, df1_C, df2_C)\n\np_C &lt;- 2 * (\n  1 - pf(F_C, df1_C, df2_C)\n)\n\nc(\n  F = F_C,\n  df1 = df1_C,\n  df2 = df2_C,\n  F_kritis_atas = F_kritis_C,\n  p_value = p_C\n)\n\n            F           df1           df2 F_kritis_atas       p_value \n   2.80049979   12.00000000   15.00000000    2.96328240    0.06267292 \n\n\nInterpretasi: Nilai F hitung sekitar 2,80 dan p-value sekitar 0,063. Karena p-value lebih besar dari 0,05, maka (H_0) gagal ditolak. Artinya, belum terdapat bukti yang cukup untuk menyatakan bahwa kedua varians berbeda secara signifikan.\n\n\n12.3.4 Soal D: Kritik terhadap Uji Lanjut Tanpa Dasar ANOVA\nJika ANOVA menghasilkan p-value 0,21, maka hasil tersebut tidak signifikan pada taraf 5%. Melakukan banyak uji t tanpa koreksi setelah hasil ANOVA tidak signifikan dapat meningkatkan peluang kesalahan Tipe I. Melaporkan satu pasangan dengan p-value 0,03 sebagai temuan penting tanpa mempertimbangkan koreksi pengujian merupakan praktik yang tidak tepat dan dapat mengarah pada p-hacking.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Masalah Uji Berganda</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html",
+    "href": "chapters/bab-5.html",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "",
+    "text": "6 Efek Utama dan Efek Interaksi\nFaktor A adalah format iklan dengan dua taraf, sedangkan faktor B adalah platform dengan tiga taraf. Setiap kombinasi taraf disebut sel. Lima kampanye pada setiap sel menjadi replikasi, sehingga terdapat 2 × 3 × 5 = 30 observasi.\nInterpretasi: Data terdiri dari 30 observasi. Tabel frekuensi menunjukkan setiap kombinasi format dan platform memiliki lima kampanye. Dengan demikian, desain faktorial ini seimbang karena jumlah observasi pada setiap sel sama.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#tabel-mean-sel-dan-mean-marginal",
+    "href": "chapters/bab-5.html#tabel-mean-sel-dan-mean-marginal",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "6.1 Tabel mean sel dan mean marginal",
+    "text": "6.1 Tabel mean sel dan mean marginal\n\ntab_mean &lt;- tapply(\n  iklan$ctr,\n  list(iklan$format, iklan$platform),\n  mean\n)\n\ntab_lengkap &lt;- rbind(\n  cbind(tab_mean, Mean_format = rowMeans(tab_mean)),\n  Mean_platform = c(colMeans(tab_mean), mean(iklan$ctr))\n)\n\nknitr::kable(\n  round(tab_lengkap, 3),\n  caption = \"Mean sel dan mean marginal CTR (%)\"\n)\n\n\nMean sel dan mean marginal CTR (%)\n\n\n\nInstagram\nTikTok\nYouTube\nMean_format\n\n\n\n\nGambar\n2.350\n1.944\n1.902\n2.065\n\n\nVideo\n2.626\n3.774\n2.806\n3.069\n\n\nMean_platform\n2.488\n2.859\n2.354\n2.567\n\n\n\n\nround(tab_mean[\"Video\", ] - tab_mean[\"Gambar\", ], 3)\n\nInstagram    TikTok   YouTube \n    0.276     1.830     0.904 \n\n\nInterpretasi: Mean marginal format menunjukkan rata-rata CTR Video lebih tinggi daripada Gambar. Namun, selisih Video dan Gambar tidak sama pada setiap platform. Selisihnya sekitar 0,276 pada Instagram, 1,830 pada TikTok, dan 0,904 pada YouTube. Perbedaan selisih ini merupakan indikasi adanya interaksi antara format dan platform.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#plot-interaksi",
+    "href": "chapters/bab-5.html#plot-interaksi",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "6.2 Plot interaksi",
+    "text": "6.2 Plot interaksi\n\ninteraction.plot(\n  x.factor = iklan$platform,\n  trace.factor = iklan$format,\n  response = iklan$ctr,\n  type = \"b\",\n  pch = c(16, 17),\n  lwd = 2,\n  col = c(\"#4C72B0\", \"#DD8452\"),\n  xlab = \"Platform\",\n  ylab = \"Rata-rata CTR (%)\",\n  trace.label = \"Format\",\n  main = \"Plot Interaksi: Format x Platform\"\n)\n\n\n\n\n\n\n\n\nInterpretasi: Garis pada plot tidak sejajar. Jarak antara Video dan Gambar paling besar pada TikTok dan lebih kecil pada Instagram. Pola ini memperlihatkan bahwa pengaruh format iklan bergantung pada platform yang digunakan, sehingga terdapat indikasi interaksi.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#empat-pola-khas",
+    "href": "chapters/bab-5.html#empat-pola-khas",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "6.3 Empat pola khas",
+    "text": "6.3 Empat pola khas\n\npola &lt;- list(\n  \"Hanya efek utama A\" = rbind(c(5, 5, 5), c(8, 8, 8)),\n  \"Efek utama A dan B, tanpa interaksi\" = rbind(c(4, 6, 8), c(6, 8, 10)),\n  \"Interaksi (melebar)\" = rbind(c(5, 5.5, 6), c(5, 7.5, 10)),\n  \"Interaksi bersilangan\" = rbind(c(4, 6, 8), c(8, 6, 4))\n)\n\npar(mfrow = c(2, 2), mar = c(4, 4, 3, 1))\n\nfor (nm in names(pola)) {\n  matplot(\n    t(pola[[nm]]),\n    type = \"b\",\n    pch = c(16, 17),\n    lty = 1,\n    lwd = 2,\n    col = c(\"#4C72B0\", \"#DD8452\"),\n    xaxt = \"n\",\n    ylim = c(2, 11),\n    xlab = \"Faktor B\",\n    ylab = \"Mean\",\n    main = nm\n  )\n  axis(1, at = 1:3, labels = c(\"B1\", \"B2\", \"B3\"))\n  legend(\n    \"topleft\",\n    legend = c(\"A1\", \"A2\"),\n    col = c(\"#4C72B0\", \"#DD8452\"),\n    lwd = 2,\n    bty = \"n\",\n    cex = 0.8\n  )\n}\n\n\n\n\n\n\n\npar(mfrow = c(1, 1), mar = c(5, 4, 4, 2) + 0.1)\n\nInterpretasi: Garis sejajar menggambarkan tidak adanya interaksi, sedangkan garis yang tidak sejajar menunjukkan adanya interaksi. Pada pola bersilangan, rata-rata marginal kedua taraf faktor A dapat terlihat sama, walaupun pengaruh A sebenarnya berubah arah pada taraf faktor B yang berbeda. Oleh karena itu, interaksi harus diperiksa terlebih dahulu.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#perhitungan-manual",
+    "href": "chapters/bab-5.html#perhitungan-manual",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "8.1 Perhitungan manual",
+    "text": "8.1 Perhitungan manual\n\ny &lt;- iklan$ctr\nA &lt;- iklan$format\nB &lt;- iklan$platform\n\na &lt;- nlevels(A)\nb &lt;- nlevels(B)\nn &lt;- 5\n\ngm &lt;- mean(y)\nmA &lt;- tapply(y, A, mean)\nmB &lt;- tapply(y, B, mean)\nmAB &lt;- tapply(y, list(A, B), mean)\n\nSSA &lt;- b * n * sum((mA - gm)^2)\nSSB &lt;- a * n * sum((mB - gm)^2)\n\nSSAB &lt;- n * sum(\n  (mAB -\n     outer(mA, rep(1, b)) -\n     outer(rep(1, a), mB) +\n     gm)^2\n)\n\nSSE &lt;- sum(\n  (y - mAB[cbind(as.character(A), as.character(B))])^2\n)\n\nSST &lt;- sum((y - gm)^2)\n\nround(\n  c(\n    SSA = SSA,\n    SSB = SSB,\n    SSAB = SSAB,\n    SSE = SSE,\n    Jumlah = SSA + SSB + SSAB + SSE,\n    SST = SST\n  ),\n  4\n)\n\n    SSA     SSB    SSAB     SSE  Jumlah     SST \n 7.5501  1.3687  3.0556  2.4524 14.4268 14.4268 \n\ndf_ &lt;- c(a - 1, b - 1, (a - 1) * (b - 1), a * b * (n - 1))\nSS &lt;- c(SSA, SSB, SSAB, SSE)\nMS &lt;- SS / df_\nFv &lt;- MS[1:3] / MS[4]\npv &lt;- 1 - pf(Fv, df_[1:3], df_[4])\n\ntabel_anova_manual &lt;- data.frame(\n  Sumber = c(\"Format (A)\", \"Platform (B)\", \"Format x Platform\", \"Residual\"),\n  df = df_,\n  SS = SS,\n  MS = MS,\n  F = c(Fv, NA),\n  p_value = c(pv, NA)\n)\n\nknitr::kable(\n  tabel_anova_manual,\n  digits = 4,\n  caption = \"Tabel Two-Way ANOVA (perhitungan manual)\"\n)\n\n\nTabel Two-Way ANOVA (perhitungan manual)\n\n\nSumber\ndf\nSS\nMS\nF\np_value\n\n\n\n\nFormat (A)\n1\n7.5501\n7.5501\n73.8888\n0.0000\n\n\nPlatform (B)\n2\n1.3687\n0.6844\n6.6976\n0.0049\n\n\nFormat x Platform\n2\n3.0556\n1.5278\n14.9520\n0.0001\n\n\nResidual\n24\n2.4524\n0.1022\nNA\nNA\n\n\n\n\n\nInterpretasi: Nilai SSA, SSB, dan SSAB menunjukkan variasi yang diterangkan oleh format, platform, dan interaksi. Nilai SSE menunjukkan variasi yang belum dijelaskan model. Jumlah SSA, SSB, SSAB, dan SSE sama dengan SST, sehingga dekomposisi variasi telah sesuai.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#menggunakan-aov",
+    "href": "chapters/bab-5.html#menggunakan-aov",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "8.2 Menggunakan aov()",
+    "text": "8.2 Menggunakan aov()\n\nmodel_iklan &lt;- aov(ctr ~ format * platform, data = iklan)\nsummary(model_iklan)\n\n                Df Sum Sq Mean Sq F value   Pr(&gt;F)    \nformat           1  7.550   7.550  73.889 8.65e-09 ***\nplatform         2  1.369   0.684   6.698  0.00488 ** \nformat:platform  2  3.056   1.528  14.952 6.07e-05 ***\nResiduals       24  2.452   0.102                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nInterpretasi: Hasil ANOVA menunjukkan format berpengaruh signifikan terhadap CTR (p &lt; 0,05), platform juga berpengaruh signifikan (p &lt; 0,05), dan interaksi format × platform signifikan (p &lt; 0,05). Karena interaksi signifikan, pengaruh format perlu dijelaskan berdasarkan masing-masing platform, bukan hanya melalui rata-rata keseluruhan.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#partial-eta-squared",
+    "href": "chapters/bab-5.html#partial-eta-squared",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "8.3 Partial Eta Squared",
+    "text": "8.3 Partial Eta Squared\n\nround(\n  setNames(\n    SS[1:3] / (SS[1:3] + SSE),\n    c(\"Format\", \"Platform\", \"Interaksi\")\n  ),\n  3\n)\n\n   Format  Platform Interaksi \n    0.755     0.358     0.555 \n\n\nInterpretasi: Partial eta squared menunjukkan besarnya efek relatif terhadap variasi efek ditambah galat. Pada contoh ini, nilai efek format sekitar 0,755, platform 0,358, dan interaksi 0,555. Nilai tersebut menunjukkan efek format memiliki ukuran efek paling besar di antara ketiga komponen yang dihitung.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#simple-effects-efek-format-di-setiap-platform",
+    "href": "chapters/bab-5.html#simple-effects-efek-format-di-setiap-platform",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "9.1 Simple effects: efek format di setiap platform",
+    "text": "9.1 Simple effects: efek format di setiap platform\n\nMSE &lt;- MS[4]\ndf_E &lt;- df_[4]\n\nsimple &lt;- t(sapply(levels(B), function(pl) {\n  y_v &lt;- y[A == \"Video\" & B == pl]\n  y_g &lt;- y[A == \"Gambar\" & B == pl]\n\n  selisih &lt;- mean(y_v) - mean(y_g)\n  se &lt;- sqrt(MSE * (1 / length(y_v) + 1 / length(y_g)))\n  t_ &lt;- selisih / se\n\n  c(\n    Selisih_Video_Gambar = selisih,\n    t = t_,\n    p_value = 2 * pt(-abs(t_), df_E),\n    p_Bonferroni = min(1, 3 * 2 * pt(-abs(t_), df_E))\n  )\n}))\n\nknitr::kable(\n  round(simple, 4),\n  caption = \"Simple effects format di setiap platform (MSE model lengkap)\"\n)\n\n\nSimple effects format di setiap platform (MSE model lengkap)\n\n\n\nSelisih_Video_Gambar\nt\np_value\np_Bonferroni\n\n\n\n\nInstagram\n0.276\n1.3652\n0.1849\n0.5546\n\n\nTikTok\n1.830\n9.0518\n0.0000\n0.0000\n\n\nYouTube\n0.904\n4.4715\n0.0002\n0.0005\n\n\n\n\n\nInterpretasi: Pada Instagram, perbedaan CTR Video dan Gambar tidak signifikan setelah koreksi Bonferroni (p = 0,5546). Pada TikTok, Video menghasilkan CTR lebih tinggi secara signifikan (p &lt; 0,001). Pada YouTube, Video juga lebih tinggi secara signifikan (p = 0,0005). Dengan demikian, keunggulan format Video paling kuat terlihat pada TikTok.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#tukey-hsd-pada-kombinasi-sel",
+    "href": "chapters/bab-5.html#tukey-hsd-pada-kombinasi-sel",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "9.2 Tukey HSD pada kombinasi sel",
+    "text": "9.2 Tukey HSD pada kombinasi sel\n\ntk_sel &lt;- TukeyHSD(model_iklan, which = \"format:platform\")\ntk_tab &lt;- as.data.frame(tk_sel$`format:platform`)\n\nknitr::kable(\n  round(tk_tab[order(tk_tab$`p adj`), ][1:6, ], 4),\n  caption = \"Enam pasangan sel dengan p adj terkecil\"\n)\n\n\nEnam pasangan sel dengan p adj terkecil\n\n\n\ndiff\nlwr\nupr\np adj\n\n\n\n\nGambar:YouTube-Video:TikTok\n-1.872\n-2.4971\n-1.2469\n0e+00\n\n\nVideo:TikTok-Gambar:TikTok\n1.830\n1.2049\n2.4551\n0e+00\n\n\nVideo:TikTok-Gambar:Instagram\n1.424\n0.7989\n2.0491\n0e+00\n\n\nVideo:TikTok-Video:Instagram\n1.148\n0.5229\n1.7731\n1e-04\n\n\nVideo:YouTube-Video:TikTok\n-0.968\n-1.5931\n-0.3429\n9e-04\n\n\nVideo:YouTube-Gambar:YouTube\n0.904\n0.2789\n1.5291\n2e-03\n\n\n\n\n\nInterpretasi: Hasil Tukey membandingkan kombinasi format dan platform. Kombinasi Video–TikTok memiliki CTR tertinggi dan berbeda signifikan dari beberapa kombinasi lainnya. Pada Instagram, perbedaan antara Video dan Gambar relatif kecil. Artinya, format iklan yang paling baik dapat berbeda menurut platform.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#data-tidak-seimbang-pengaruh-urutan-faktor",
+    "href": "chapters/bab-5.html#data-tidak-seimbang-pengaruh-urutan-faktor",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "10.1 Data tidak seimbang: pengaruh urutan faktor",
+    "text": "10.1 Data tidak seimbang: pengaruh urutan faktor\n\nset.seed(1302)\n\niklan_ts &lt;- iklan[-sample(seq_len(nrow(iklan)), 7), ]\n\ntable(iklan_ts$format, iklan_ts$platform)\n\n        \n         Instagram TikTok YouTube\n  Gambar         2      4       4\n  Video          5      5       3\n\nss1 &lt;- summary(\n  aov(ctr ~ format * platform, data = iklan_ts)\n)[[1]][1:2, \"Sum Sq\"]\n\nss2 &lt;- summary(\n  aov(ctr ~ platform * format, data = iklan_ts)\n)[[1]][c(2, 1), \"Sum Sq\"]\n\nround(\n  rbind(\n    \"format ditulis dahulu\" = ss1,\n    \"platform ditulis dahulu\" = ss2\n  ),\n  4\n)\n\n                          [,1]   [,2]\nformat ditulis dahulu   5.8929 1.8014\nplatform ditulis dahulu 5.6143 2.0801\n\n\nInterpretasi: Setelah tujuh observasi dihilangkan, jumlah data pada setiap sel tidak lagi sama. Nilai Sum of Squares untuk efek utama dapat berubah ketika urutan faktor dalam formula ditukar. Hal ini terjadi karena aov() menggunakan Sum of Squares berurutan (Type I). Karena itu, desain seimbang lebih disarankan jika memungkinkan dan jenis Sum of Squares yang digunakan perlu dilaporkan.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#langkah-1-eksplorasi-data",
+    "href": "chapters/bab-5.html#langkah-1-eksplorasi-data",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "11.1 Langkah 1: Eksplorasi data",
+    "text": "11.1 Langkah 1: Eksplorasi data\n\ntg &lt;- ToothGrowth\ntg$dose &lt;- factor(tg$dose)\n\ntable(tg$supp, tg$dose)\n\n    \n     0.5  1  2\n  OJ  10 10 10\n  VC  10 10 10\n\nknitr::kable(\n  round(tapply(tg$len, list(tg$supp, tg$dose), mean), 2),\n  caption = \"Mean sel panjang odontoblas\"\n)\n\n\nMean sel panjang odontoblas\n\n\n\n0.5\n1\n2\n\n\n\n\nOJ\n13.23\n22.70\n26.06\n\n\nVC\n7.98\n16.77\n26.14\n\n\n\n\npar(mfrow = c(1, 2))\n\nboxplot(\n  len ~ supp + dose,\n  data = tg,\n  col = rep(c(\"#fdae6b\", \"#9ecae1\"), 3),\n  las = 2,\n  xlab = \"\",\n  ylab = \"Panjang\",\n  main = \"Distribusi per sel\"\n)\n\ninteraction.plot(\n  tg$dose,\n  tg$supp,\n  tg$len,\n  type = \"b\",\n  pch = c(16, 17),\n  lwd = 2,\n  col = c(\"#DD8452\", \"#4C72B0\"),\n  xlab = \"Dosis (mg/hari)\",\n  ylab = \"Rata-rata panjang\",\n  trace.label = \"Cara\",\n  main = \"Plot interaksi\"\n)\n\n\n\n\n\n\n\npar(mfrow = c(1, 1))\n\nInterpretasi: Jumlah observasi pada setiap kombinasi cara pemberian dan dosis adalah 10, sehingga desainnya seimbang. Rata-rata panjang odontoblas meningkat seiring kenaikan dosis. Pada dosis 0,5 dan 1 mg, rata-rata kelompok OJ lebih tinggi daripada VC, sedangkan pada dosis 2 mg rata-ratanya hampir sama.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#langkah-2-two-way-anova",
+    "href": "chapters/bab-5.html#langkah-2-two-way-anova",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "11.2 Langkah 2: Two-Way ANOVA",
+    "text": "11.2 Langkah 2: Two-Way ANOVA\n\nmodel_tg &lt;- aov(len ~ supp * dose, data = tg)\nsummary(model_tg)\n\n            Df Sum Sq Mean Sq F value   Pr(&gt;F)    \nsupp         1  205.4   205.4  15.572 0.000231 ***\ndose         2 2426.4  1213.2  92.000  &lt; 2e-16 ***\nsupp:dose    2  108.3    54.2   4.107 0.021860 *  \nResiduals   54  712.1    13.2                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nss_tg &lt;- summary(model_tg)[[1]][[\"Sum Sq\"]]\n\nround(\n  setNames(\n    ss_tg[1:3] / (ss_tg[1:3] + ss_tg[4]),\n    c(\"supp\", \"dose\", \"supp:dose\")\n  ),\n  3\n)\n\n     supp      dose supp:dose \n    0.224     0.773     0.132 \n\n\nInterpretasi: Cara pemberian vitamin C berpengaruh signifikan (p = 0,000231), dosis berpengaruh signifikan (p &lt; 0,001), dan interaksi cara pemberian × dosis juga signifikan (p = 0,021860). Karena interaksi signifikan, perbedaan cara pemberian perlu dilihat pada setiap dosis. Partial eta squared menunjukkan ukuran efek dosis paling besar, yaitu sekitar 0,773.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#langkah-3-pemeriksaan-asumsi",
+    "href": "chapters/bab-5.html#langkah-3-pemeriksaan-asumsi",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "11.3 Langkah 3: Pemeriksaan asumsi",
+    "text": "11.3 Langkah 3: Pemeriksaan asumsi\n\npar(mfrow = c(1, 2))\n\nqqnorm(residuals(model_tg), pch = 16, col = \"#4C72B0\")\nqqline(residuals(model_tg), col = \"firebrick\", lwd = 2)\n\nplot(\n  fitted(model_tg),\n  residuals(model_tg),\n  pch = 16,\n  col = \"#4C72B0\",\n  xlab = \"Fitted\",\n  ylab = \"Residual\"\n)\nabline(h = 0, lty = 2)\n\n\n\n\n\n\n\npar(mfrow = c(1, 1))\n\nround(\n  max(tapply(tg$len, list(tg$supp, tg$dose), sd)) /\n    min(tapply(tg$len, list(tg$supp, tg$dose), sd)),\n  2\n)\n\n[1] 1.91\n\n\nInterpretasi: QQ-plot dan plot residual digunakan untuk mengevaluasi normalitas residual serta pola sebarannya. Rasio simpangan baku terbesar terhadap terkecil antarsel adalah 1,91. Nilai ini memberikan gambaran perbandingan variasi antarsel, tetapi keputusan akhir tetap perlu mempertimbangkan pola grafik dan konteks data.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#langkah-4-simple-effects-cara-pemberian-pada-setiap-dosis",
+    "href": "chapters/bab-5.html#langkah-4-simple-effects-cara-pemberian-pada-setiap-dosis",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "11.4 Langkah 4: Simple effects cara pemberian pada setiap dosis",
+    "text": "11.4 Langkah 4: Simple effects cara pemberian pada setiap dosis\n\nMSE_tg &lt;- summary(model_tg)[[1]][[\"Mean Sq\"]][4]\ndfE_tg &lt;- summary(model_tg)[[1]][[\"Df\"]][4]\n\nsimple_tg &lt;- t(sapply(levels(tg$dose), function(ds) {\n  oj &lt;- tg$len[tg$supp == \"OJ\" & tg$dose == ds]\n  vc &lt;- tg$len[tg$supp == \"VC\" & tg$dose == ds]\n\n  se &lt;- sqrt(MSE_tg * (1 / 10 + 1 / 10))\n  t_ &lt;- (mean(oj) - mean(vc)) / se\n\n  c(\n    Selisih_OJ_VC = mean(oj) - mean(vc),\n    t = t_,\n    p_Bonferroni = min(1, 3 * 2 * pt(-abs(t_), dfE_tg))\n  )\n}))\n\nknitr::kable(\n  round(simple_tg, 4),\n  caption = \"Efek cara pemberian (OJ - VC) di setiap dosis\"\n)\n\n\nEfek cara pemberian (OJ - VC) di setiap dosis\n\n\n\nSelisih_OJ_VC\nt\np_Bonferroni\n\n\n\n\n0.5\n5.25\n3.2327\n0.0063\n\n\n1\n5.93\n3.6514\n0.0018\n\n\n2\n-0.08\n-0.0493\n1.0000\n\n\n\n\n\nInterpretasi: Pada dosis 0,5 mg/hari, rata-rata OJ lebih tinggi 5,25 dan perbedaannya signifikan setelah koreksi Bonferroni (p = 0,0063). Pada dosis 1 mg/hari, OJ lebih tinggi 5,93 dan juga signifikan (p = 0,0018). Pada dosis 2 mg/hari, selisih hanya -0,08 dan tidak signifikan (p = 1,0000). Jadi, perbedaan cara pemberian terlihat pada dosis rendah dan sedang, tetapi tidak terlihat pada dosis tertinggi.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#tugas-1-periksa-desain-dan-mean-sel",
+    "href": "chapters/bab-5.html#tugas-1-periksa-desain-dan-mean-sel",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "12.1 Tugas 1: Periksa desain dan mean sel",
+    "text": "12.1 Tugas 1: Periksa desain dan mean sel\n\ntable(warpbreaks$wool, warpbreaks$tension)\n\n   \n    L M H\n  A 9 9 9\n  B 9 9 9\n\nround(\n  tapply(\n    warpbreaks$breaks,\n    list(warpbreaks$wool, warpbreaks$tension),\n    mean\n  ),\n  2\n)\n\n      L     M     H\nA 44.56 24.00 24.56\nB 28.22 28.78 18.78\n\n\nInterpretasi: Setiap kombinasi jenis wol dan tingkat tegangan memiliki sembilan observasi. Rata-rata benang putus tertinggi terdapat pada wol A dengan tegangan rendah (44,56), sedangkan rata-rata terendah terdapat pada wol B dengan tegangan tinggi (18,78).",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#tugas-2-plot-interaksi",
+    "href": "chapters/bab-5.html#tugas-2-plot-interaksi",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "12.2 Tugas 2: Plot interaksi",
+    "text": "12.2 Tugas 2: Plot interaksi\n\ninteraction.plot(\n  warpbreaks$tension,\n  warpbreaks$wool,\n  warpbreaks$breaks,\n  type = \"b\",\n  pch = c(16, 17),\n  lwd = 2,\n  col = c(\"#4C72B0\", \"#DD8452\"),\n  xlab = \"Tegangan\",\n  ylab = \"Rata-rata benang putus\",\n  trace.label = \"Wol\"\n)\n\n\n\n\n\n\n\n\nInterpretasi: Garis pada plot tidak sejajar. Pada tegangan rendah, wol A memiliki rata-rata benang putus jauh lebih tinggi daripada wol B. Pada tegangan sedang, rata-rata wol B sedikit lebih tinggi daripada wol A. Pola ini menunjukkan indikasi interaksi antara jenis wol dan tegangan.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#tugas-3-two-way-anova-dan-partial-eta-squared",
+    "href": "chapters/bab-5.html#tugas-3-two-way-anova-dan-partial-eta-squared",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "12.3 Tugas 3: Two-Way ANOVA dan Partial Eta Squared",
+    "text": "12.3 Tugas 3: Two-Way ANOVA dan Partial Eta Squared\n\nmodel_wb &lt;- aov(breaks ~ wool * tension, data = warpbreaks)\nsummary(model_wb)\n\n             Df Sum Sq Mean Sq F value   Pr(&gt;F)    \nwool          1    451   450.7   3.765 0.058213 .  \ntension       2   2034  1017.1   8.498 0.000693 ***\nwool:tension  2   1003   501.4   4.189 0.021044 *  \nResiduals    48   5745   119.7                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nss_wb &lt;- summary(model_wb)[[1]][[\"Sum Sq\"]]\n\nround(\n  setNames(\n    ss_wb[1:3] / (ss_wb[1:3] + ss_wb[4]),\n    c(\"wool\", \"tension\", \"wool:tension\")\n  ),\n  3\n)\n\n        wool      tension wool:tension \n       0.073        0.261        0.149 \n\n\nInterpretasi: Jenis wol tidak menunjukkan pengaruh utama yang signifikan pada taraf 5% (p = 0,058213). Tegangan berpengaruh signifikan (p = 0,000693), dan interaksi jenis wol × tegangan juga signifikan (p = 0,021044). Karena interaksi signifikan, pengaruh tegangan perlu dijelaskan secara terpisah untuk setiap jenis wol.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#tugas-4-pemeriksaan-asumsi",
+    "href": "chapters/bab-5.html#tugas-4-pemeriksaan-asumsi",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "12.4 Tugas 4: Pemeriksaan asumsi",
+    "text": "12.4 Tugas 4: Pemeriksaan asumsi\n\npar(mfrow = c(1, 2))\n\nqqnorm(residuals(model_wb), pch = 16, col = \"#4C72B0\")\nqqline(residuals(model_wb), col = \"firebrick\", lwd = 2)\n\nplot(\n  fitted(model_wb),\n  residuals(model_wb),\n  pch = 16,\n  col = \"#4C72B0\",\n  xlab = \"Fitted\",\n  ylab = \"Residual\"\n)\nabline(h = 0, lty = 2)\n\n\n\n\n\n\n\npar(mfrow = c(1, 1))\n\nround(\n  max(tapply(\n    warpbreaks$breaks,\n    list(warpbreaks$wool, warpbreaks$tension),\n    sd\n  )) /\n    min(tapply(\n      warpbreaks$breaks,\n      list(warpbreaks$wool, warpbreaks$tension),\n      sd\n    )),\n  2\n)\n\n[1] 3.7\n\n\nInterpretasi: Berdasarkan pemeriksaan grafik pada materi, residual agak menjulur ke kanan dan sebarannya membesar pada nilai fitted yang besar. Rasio simpangan baku antarsel sebesar 3,7, sehingga kesamaan varians perlu diperhatikan. Hasil analisis sebaiknya dikonfirmasi dengan transformasi data, misalnya akar kuadrat atau log.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#tugas-5-tukey-hsd-untuk-tegangan-pada-setiap-jenis-wol",
+    "href": "chapters/bab-5.html#tugas-5-tukey-hsd-untuk-tegangan-pada-setiap-jenis-wol",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "12.5 Tugas 5: Tukey HSD untuk tegangan pada setiap jenis wol",
+    "text": "12.5 Tugas 5: Tukey HSD untuk tegangan pada setiap jenis wol\n\ntk_wb &lt;- TukeyHSD(model_wb, which = \"wool:tension\")\n\nround(\n  tk_wb$`wool:tension`[\n    c(\"A:M-A:L\", \"A:H-A:L\", \"A:H-A:M\",\n      \"B:M-B:L\", \"B:H-B:L\", \"B:H-B:M\"),\n  ],\n  4\n)\n\n            diff      lwr     upr  p adj\nA:M-A:L -20.5556 -35.8619 -5.2492 0.0030\nA:H-A:L -20.0000 -35.3063 -4.6937 0.0041\nA:H-A:M   0.5556 -14.7508 15.8619 1.0000\nB:M-B:L   0.5556 -14.7508 15.8619 1.0000\nB:H-B:L  -9.4444 -24.7508  5.8619 0.4561\nB:H-B:M -10.0000 -25.3063  5.3063 0.3919\n\n\nInterpretasi: Pada wol A, tegangan sedang dan tinggi menghasilkan jumlah benang putus yang secara signifikan lebih rendah dibanding tegangan rendah. Pada wol B, tidak terdapat perbedaan antartingkat tegangan yang signifikan karena seluruh p-value terkoreksi lebih besar dari 0,05. Hasil ini mendukung bahwa pengaruh tegangan bergantung pada jenis wol.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#tugas-6-transformasi-log",
+    "href": "chapters/bab-5.html#tugas-6-transformasi-log",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "12.6 Tugas 6: Transformasi log",
+    "text": "12.6 Tugas 6: Transformasi log\n\nsummary(aov(log(breaks) ~ wool * tension, data = warpbreaks))\n\n             Df Sum Sq Mean Sq F value  Pr(&gt;F)   \nwool          1  0.313  0.3125   2.234 0.14151   \ntension       2  2.176  1.0881   7.779 0.00118 **\nwool:tension  2  0.913  0.4566   3.264 0.04686 * \nResiduals    48  6.714  0.1399                   \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nInterpretasi: Setelah transformasi log, efek tegangan tetap signifikan (p = 0,00118) dan interaksi wol × tegangan tetap signifikan pada taraf 5% (p = 0,04686). Efek utama wol tidak signifikan (p = 0,14151). Temuan utama masih terlihat, tetapi bukti interaksi menjadi lebih lemah dibandingkan skala asli.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#soal-a-derajat-bebas-desain-faktorial-3-4-dengan-5-ulangan",
+    "href": "chapters/bab-5.html#soal-a-derajat-bebas-desain-faktorial-3-4-dengan-5-ulangan",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "13.1 Soal A: Derajat bebas desain faktorial 3 × 4 dengan 5 ulangan",
+    "text": "13.1 Soal A: Derajat bebas desain faktorial 3 × 4 dengan 5 ulangan\n\ndf_A &lt;- 3 - 1\ndf_B &lt;- 4 - 1\ndf_AB &lt;- (3 - 1) * (4 - 1)\ndf_error &lt;- 3 * 4 * (5 - 1)\ndf_total &lt;- 3 * 4 * 5 - 1\n\nc(A = df_A, B = df_B, Interaksi = df_AB,\n  Residual = df_error, Total = df_total)\n\n        A         B Interaksi  Residual     Total \n        2         3         6        48        59 \n\n\nInterpretasi: Derajat bebas faktor A adalah 2, faktor B adalah 3, interaksi adalah 6, residual adalah 48, dan total adalah 59. Jumlah derajat bebas komponen model sesuai dengan derajat bebas total.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#soal-b-menghitung-ms-f-dan-p-value",
+    "href": "chapters/bab-5.html#soal-b-menghitung-ms-f-dan-p-value",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "13.2 Soal B: Menghitung MS, F, dan p-value",
+    "text": "13.2 Soal B: Menghitung MS, F, dan p-value\n\nMSE &lt;- 540 / 24\nF &lt;- c(A = 120 / 1, B = 300 / 2, AB = 90 / 2) / MSE\n\nround(F, 4)\n\n     A      B     AB \n5.3333 6.6667 2.0000 \n\nround(1 - pf(F, c(1, 2, 2), 24), 4)\n\n     A      B     AB \n0.0298 0.0050 0.1573 \n\n\nInterpretasi: p-value untuk faktor A sekitar 0,0299 dan faktor B sekitar 0,0050, sehingga keduanya signifikan pada taraf 5%. Interaksi memiliki p-value sekitar 0,1573, sehingga tidak signifikan. Karena interaksi tidak signifikan, efek utama A dan B dapat ditafsirkan secara langsung.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#soal-c-mean-marginal-dan-interaksi",
+    "href": "chapters/bab-5.html#soal-c-mean-marginal-dan-interaksi",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "13.3 Soal C: Mean marginal dan interaksi",
+    "text": "13.3 Soal C: Mean marginal dan interaksi\n\nmean_A1 &lt;- mean(c(10, 20))\nmean_A2 &lt;- mean(c(20, 10))\nmean_B1 &lt;- mean(c(10, 20))\nmean_B2 &lt;- mean(c(20, 10))\n\nc(A1 = mean_A1, A2 = mean_A2,\n  B1 = mean_B1, B2 = mean_B2)\n\nA1 A2 B1 B2 \n15 15 15 15 \n\n\nInterpretasi: Mean marginal A1 dan A2 sama-sama 15. Mean marginal B1 dan B2 juga sama-sama 15, sehingga tidak terlihat efek utama. Namun, pola mean sel membentuk garis bersilangan, yang menunjukkan adanya interaksi. Karena itu, menyimpulkan bahwa kedua faktor sama sekali tidak berpengaruh akan menyesatkan.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-5.html#soal-d-mengapa-satu-observasi-per-sel-tidak-dapat-menguji-interaksi",
+    "href": "chapters/bab-5.html#soal-d-mengapa-satu-observasi-per-sel-tidak-dapat-menguji-interaksi",
+    "title": "5  Konsep Desain Faktorial",
+    "section": "13.4 Soal D: Mengapa satu observasi per sel tidak dapat menguji interaksi?",
+    "text": "13.4 Soal D: Mengapa satu observasi per sel tidak dapat menguji interaksi?\nInterpretasi: Jika hanya ada satu observasi pada setiap sel, tidak tersedia variasi dalam sel untuk menghitung galat secara terpisah. Derajat bebas galat menjadi nol, sehingga interaksi tidak dapat diuji secara terpisah dari galat. Oleh karena itu, replikasi diperlukan untuk menguji interaksi.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Konsep Desain Faktorial</span>"
+    ]
   }
 ]
